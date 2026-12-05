@@ -45,7 +45,9 @@
 	"types": "dist/index.d.ts",
 	"files": [
 		"dist",
-		"src"
+		"src",
+		"!src/**/*.spec.ts",
+		"!src/**/*.bench.ts"
 	],
 	"scripts": {
 		"bench": "vitest bench --run",

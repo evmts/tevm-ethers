@@ -43,7 +43,21 @@ describe(TevmProvider.name, () => {
 	})
 
 	it('rejects clients without the Tevm JSON-RPC transport', () => {
+		expect(() => new TevmProvider(null as never)).toThrow(TypeError)
+		expect(() => new TevmProvider(undefined as never)).toThrow(TypeError)
 		expect(() => new TevmProvider({ tevm: {} } as never)).toThrow(TypeError)
+		expect(() => new TevmProvider({ send: async () => ({}) } as never)).toThrow(TypeError)
+	})
+
+	it('shares EVM state when wrapping a client exposing a .tevm node', async () => {
+		const wrapped = new TevmProvider({ tevm: provider.tevm })
+		const address = `0x${'77'.repeat(20)}` as const
+		try {
+			await provider.tevm.setAccount({ address, balance: 12345n })
+			expect(await wrapped.getBalance(address)).toBe(12345n)
+		} finally {
+			wrapped.destroy()
+		}
 	})
 
 	describe('should be able to do tevm specific requests', () => {

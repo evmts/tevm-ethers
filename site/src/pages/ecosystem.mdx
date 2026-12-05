@@ -12,9 +12,9 @@ node to the ethers API and adds ABI-level types.
 
 | Layer                | Package(s)                                                        | Repo                                                            |
 | -------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- |
-| EVM + node           | `@tevm/node`, `@tevm/evm`, `@tevm/state`, `@tevm/blockchain`, `tevm` | [evmts/tevm-monorepo](https://github.com/evmts/tevm-monorepo)   |
-| Actions & JSON-RPC   | `@tevm/actions`, `@tevm/decorators`                               | evmts/tevm-monorepo                                              |
-| Contract & utils     | `@tevm/contract`, `@tevm/utils`, `@tevm/common`                   | evmts/tevm-monorepo                                              |
+| EVM + node           | `@tevm/node`, `@tevm/evm`, `@tevm/state`, `@tevm/blockchain`, `tevm` | [evmts/tevm](https://github.com/evmts/tevm)                     |
+| Actions & JSON-RPC   | `@tevm/actions`, `@tevm/decorators`, `@tevm/common`, `@tevm/utils` | [evmts/tevm](https://github.com/evmts/tevm)                     |
+| Contract kernel      | `@tevm/contract`                                                  | [evmts/tevm-contract](https://github.com/evmts/tevm-contract)   |
 | **ethers adapter**   | **`@tevm/ethers`**                                                | **[evmts/tevm-ethers](https://github.com/evmts/tevm-ethers)** (this repo) |
 
 Tevm's own client (`createMemoryClient` from `tevm`) is a **viem** client. `@tevm/ethers` is the
