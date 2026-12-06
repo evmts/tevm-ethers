@@ -50,7 +50,9 @@
 		"!src/**/*.bench.ts"
 	],
 	"scripts": {
+		"audit:safety": "python3 scripts/check-safety-audit.py --stats",
 		"bench": "vitest bench --run",
+		"bench:stats": "node bench/stats.mjs",
 		"build": "pnpm run build:dist && pnpm run build:types",
 		"build:dist": "tsup",
 		"build:types": "tsup --dts-only",
@@ -64,9 +66,12 @@
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"test:e2e": "node --test test/e2e/package.test.mjs",
+		"test:differential": "node test/differential/lean-oracle.mjs",
 		"test:fuzz": "vitest run .fuzz.spec.ts",
 		"test:ui": "vitest --ui",
 		"typecheck": "tsc --noEmit",
+		"verify:lean": "cd verify/lean && lake build",
+		"verify:smt": "python3 verify/smt/run_smt_suite.py --check",
 		"version-packages": "changeset version"
 	},
 	"dependencies": {

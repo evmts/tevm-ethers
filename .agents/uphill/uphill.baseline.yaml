@@ -1,0 +1,53 @@
+# Each measurement's `baseline`, the size, count, or check `uphill --update` accepted, and its
+# `target`. Edit a target here, and each run reports what changed since the baseline.
+
+verification:
+  lean-no-sorry:
+    "*": { baseline: pass }
+  lean-audited:
+    "*": { baseline: pass }
+  lean-theorems: { baseline: 68, target: 100 }
+  smt-proofs: { baseline: 17, target: 30 }
+  smt-pins:
+    "*": { baseline: pass }
+  fuzz-properties: { baseline: 21, target: 30 }
+
+safety:
+  safety-audit:
+    "*": { baseline: pass }
+  any-types:
+    src/TevmProvider.js: { baseline: 2 }
+    src/contract/BaseContractMethod.ts: { baseline: 3 }
+    src/contract/Contract.d.ts: { baseline: 0 }
+    src/contract/Contract.js: { baseline: 0 }
+    src/contract/ContractMethodArgs.ts: { baseline: 1 }
+    src/contract/TypesafeEthersContract.ts: { baseline: 2 }
+    src/contract/index.js: { baseline: 0 }
+    src/contract/index.ts: { baseline: 0 }
+    src/index.js: { baseline: 0 }
+    src/index.ts: { baseline: 0 }
+  type-casts:
+    src/TevmProvider.js: { baseline: 7 }
+    src/contract/BaseContractMethod.ts: { baseline: 0 }
+    src/contract/Contract.d.ts: { baseline: 0 }
+    src/contract/Contract.js: { baseline: 3 }
+    src/contract/ContractMethodArgs.ts: { baseline: 0 }
+    src/contract/TypesafeEthersContract.ts: { baseline: 0 }
+    src/contract/index.js: { baseline: 0 }
+    src/contract/index.ts: { baseline: 0 }
+    src/index.js: { baseline: 0 }
+    src/index.ts: { baseline: 0 }
+  no-checker-suppressions:
+    "*": { baseline: pass }
+  no-todo-markers:
+    "*": { baseline: pass }
+
+quality:
+  spec-beside-module:
+    "*": { baseline: pass }
+  fuzz-beside-module:
+    "*": { baseline: pass }
+  broken-links:
+    "*": { baseline: pass }
+  workflow-present:
+    "*": { baseline: pass }

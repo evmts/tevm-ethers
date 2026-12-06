@@ -49,6 +49,82 @@ describe(TevmProvider.name, () => {
 		expect(() => new TevmProvider({ send: async () => ({}) } as never)).toThrow(TypeError)
 	})
 
+	it('rejects every primitive client with the documented TypeError', () => {
+		const message = 'Expected a Tevm node extended with tevmActions() and tevmSend()'
+		// Regression: truthy primitives used to reach the `in` operator and raise an engine-specific TypeError.
+		for (const client of [1, 'tevm', true, 1n, Symbol('tevm'), 0, '', false, Number.NaN, null, undefined]) {
+			expect(() => new TevmProvider(client as never)).toThrow(new TypeError(message))
+		}
+		expect(() => new TevmProvider({ tevm: 'node', send: async () => ({}), sendBulk: async () => [] } as never)).toThrow(
+			new TypeError(message),
+		)
+	})
+
+	it('accepts a callable client and a node inherited through the prototype chain', () => {
+		const callable = Object.assign(() => undefined, { send: provider.tevm.send, sendBulk: provider.tevm.sendBulk })
+		const inherited = Object.create({ tevm: provider.tevm })
+		const fromCallable = new TevmProvider(callable as never)
+		const fromInherited = new TevmProvider(inherited)
+		try {
+			expect(fromCallable.tevm).toBe(callable)
+			expect(fromInherited.tevm).toBe(provider.tevm)
+		} finally {
+			fromCallable.destroy()
+			fromInherited.destroy()
+		}
+	})
+
+	it('sends every request as its own single payload and never caches a read', async () => {
+		const methods: string[] = []
+		let bulkCalls = 0
+		const recording = new TevmProvider({
+			send: async (request: { id: number; method: string }) => {
+				methods.push(request.method)
+				return provider.tevm.send(request as never)
+			},
+			sendBulk: async (requests: never[]) => {
+				bulkCalls++
+				return provider.tevm.sendBulk(requests)
+			},
+		} as never)
+		const address = `0x${'55'.repeat(20)}` as const
+		try {
+			expect(
+				await Promise.all([recording.getBlockNumber(), recording.getBlockNumber(), recording.getBalance(address)]),
+			).toEqual([0, 0, 0n])
+			await provider.tevm.setAccount({ address, balance: 9n })
+			expect(await recording.getBalance(address)).toBe(9n)
+			expect(bulkCalls).toBe(0)
+			expect(methods.filter((method) => method === 'eth_blockNumber')).toHaveLength(2)
+			expect(methods.filter((method) => method === 'eth_getBalance')).toHaveLength(2)
+			expect(methods.filter((method) => method === 'eth_chainId')).toHaveLength(1)
+		} finally {
+			recording.destroy()
+		}
+	})
+
+	it('returns a JSON-RPC error for a single payload whose handler throws, exactly as a batch does', async () => {
+		// Regression: the node throws on invalid params for a single request but reports an error entry in a batch.
+		const invalid = { jsonrpc: '2.0', id: 11, method: 'eth_getBalance', params: [] } as const
+		const single = await provider._send(invalid)
+		expect(single).toEqual([
+			{ id: 11, method: 'eth_getBalance', jsonrpc: '2.0', error: { code: -32000, message: expect.any(String) } },
+		])
+		expect(await provider._send([invalid])).toEqual(single)
+		await expect(provider.send('eth_getBalance', [])).rejects.toMatchObject({
+			code: 'UNKNOWN_ERROR',
+			error: { code: -32000 },
+			payload: { method: 'eth_getBalance' },
+		})
+		expect(await provider.send('eth_chainId', [])).toBe('0x384')
+	})
+
+	it('forwards an empty batch and returns one array entry for a single payload', async () => {
+		expect(await provider._send([])).toEqual([])
+		const single = await provider._send({ jsonrpc: '2.0', id: 7, method: 'eth_chainId', params: [] })
+		expect(single).toEqual([expect.objectContaining({ id: 7, result: '0x384' })])
+	})
+
 	it('shares EVM state when wrapping a client exposing a .tevm node', async () => {
 		const wrapped = new TevmProvider({ tevm: provider.tevm })
 		const address = `0x${'77'.repeat(20)}` as const

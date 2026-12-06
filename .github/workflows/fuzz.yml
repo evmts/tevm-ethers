@@ -1,0 +1,69 @@
+name: Continuous Fuzzing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Nightly deep campaign at 03:00 UTC with a fresh seed.
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      runs_multiplier:
+        description: 'Multiplier on every property run count (FUZZ_RUNS)'
+        required: false
+        default: '20'
+      seed:
+        description: 'fast-check seed (empty: fixed seed on push/PR, run id on schedule)'
+        required: false
+        default: ''
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  property-fuzz:
+    name: Property, adversarial & differential fuzzing
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Push and pull request: fixed seed, 4x the unit-test run counts. Nightly and manual: deep, new seed.
+      FUZZ_RUNS: ${{ github.event_name == 'schedule' && '20' || inputs.runs_multiplier || '4' }}
+      FUZZ_SEED: ${{ inputs.seed || (github.event_name == 'schedule' && github.run_id) || '20261206' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.9
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Provider and ABI fuzz properties
+        run: pnpm test:fuzz
+      - name: Install elan & pinned Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache Lean 4 .lake build & elan toolchains
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.elan/toolchains
+            verify/lean/.lake
+          key: ${{ runner.os }}-lean-${{ hashFiles('verify/lean/lean-toolchain', 'verify/lean/lakefile.toml', 'verify/lean/**/*.lean') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-
+      - name: Build the Lean oracle
+        working-directory: verify/lean
+        run: lake build tevm-ethers-lean-ref
+      - name: Lean <-> TypeScript differential oracle campaign
+        run: node test/differential/lean-oracle.mjs --runs $((500 * FUZZ_RUNS)) --seed "$FUZZ_SEED"

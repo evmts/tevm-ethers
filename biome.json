@@ -74,7 +74,11 @@
 			"!**/fixtures",
 			"!**/tevm.json",
 			"!**/fixtures/*",
-			"!**/__rpc_snapshots__"
+			"!**/__rpc_snapshots__",
+			"!**/verify",
+			"!**/bench/results",
+			"!**/.uphill",
+			"!**/.lake"
 		]
 	},
 	"formatter": {

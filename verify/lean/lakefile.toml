@@ -1,0 +1,19 @@
+name = "TevmEthersVerify"
+defaultTargets = ["TevmEthersSpec", "TevmEthersVerify", "tevm-ethers-lean-ref"]
+
+# Executable reference models of the @tevm/ethers adapter boundaries (client
+# resolution, JSON-RPC framing/demultiplexing, QUANTITY codec, ABI words).
+# `TevmEthersSpec.Main` is the differential-fuzz oracle's root.
+[[lean_lib]]
+name = "TevmEthersSpec"
+globs = ["TevmEthersSpec.+"]
+
+# Machine-checked proofs about the models above, each closed by `#audit_proof`.
+[[lean_lib]]
+name = "TevmEthersVerify"
+globs = ["TevmEthersVerify.+"]
+
+# Streaming differential-fuzz oracle: `lake exe tevm-ethers-lean-ref`.
+[[lean_exe]]
+name = "tevm-ethers-lean-ref"
+root = "TevmEthersSpec.Main"

@@ -1,0 +1,75 @@
+# .agents/uphill/uphill.yaml: continuous metrics for evmts/tevm-ethers.
+# Scripts run from the repository root with Node and Python 3 only (no install step needed).
+
+verification:
+  title: Verification & Fuzzing
+  description: Lean 4 and SMT-LIB2 proofs about the adapter boundaries, their source pins, and fuzz properties.
+  run: node .agents/uphill/metrics/verification.mjs
+  # Each Lean file under verify/lean/ is free of sorry, admit, axiom, native_decide, and implemented_by.
+  lean-no-sorry:
+    description: Never commit sorry, admit, axiom, native_decide, or implemented_by in verify/lean/**/*.lean; close every proof in the kernel.
+    weight: 2
+  # Each proof module closes every theorem it declares with #audit_proof (standard axioms only).
+  lean-audited:
+    description: "End every theorem in verify/lean/TevmEthersVerify/ with a matching `#audit_proof` line."
+    weight: 2
+  # Number of theorems in verify/lean/TevmEthersVerify/. The target is the count this suite shipped with.
+  lean-theorems:
+    description: Add a Lean 4 theorem in verify/lean/TevmEthersVerify/ for every new decision or wire-format rule in src/.
+    better: higher
+    poor: 34
+  # Number of SMT-LIB2 theorem files in verify/smt/proofs/ (vacuity and witness companions excluded).
+  smt-proofs:
+    description: Add an SMT-LIB2 theorem to verify/smt/run_smt_suite.py for every new bit-precise or bounded invariant.
+    better: higher
+    poor: 9
+  # verify/smt/model_pins.json matches every modeled source span and dependency tarball; proof files match the generator.
+  smt-pins:
+    description: After changing a pinned function in src/ or a pinned dependency, re-review the Lean and SMT models, then run verify/smt/run_smt_suite.py --update-pins.
+    weight: 2
+  # fast-check properties in src/**/*.fuzz.spec.ts plus request kinds in test/differential/lean-oracle.mjs.
+  fuzz-properties:
+    description: Add a fast-check property or a Lean differential request kind for every new adapter behavior.
+    better: higher
+    poor: 10
+
+safety:
+  title: Safety Audit
+  description: SAFETY.md registry drift and the type-safety holes the audit tracks.
+  run: node .agents/uphill/metrics/safety.mjs
+  # scripts/check-safety-audit.py exits 0: every (file, scope) operation signature in src/ matches SAFETY.md.
+  safety-audit:
+    description: Update the SAFETY.md registry row and its safety argument whenever a production scope gains or loses a cast, any, await, catch, throw, backend call, or export.
+    weight: 3
+  # Count of `any` types per production file, from the audit scanner. A tripwire: the baseline records each count.
+  any-types:
+    description: Do not add `any` to production source; narrow with unknown and a runtime guard instead.
+  # Count of type assertions per production file, from the audit scanner. A tripwire.
+  type-casts:
+    description: Do not add type assertions to production source; each one must be argued in SAFETY.md.
+  # No @ts-ignore, @ts-expect-error, @ts-nocheck, biome-ignore, or eslint-disable in a production file.
+  no-checker-suppressions:
+    description: Never suppress the type checker or linter in production source under src/.
+    weight: 2
+  # No TODO, FIXME, XXX, or HACK marker in a production file.
+  no-todo-markers:
+    description: Resolve TODO, FIXME, XXX, and HACK markers in production source instead of deferring work.
+
+quality:
+  title: Tests & Docs
+  description: Test presence beside each runtime module, documentation links, and CI wiring.
+  run: node .agents/uphill/metrics/quality.mjs
+  # Each runtime module src/**/X.js has a sibling X.spec.ts.
+  spec-beside-module:
+    description: Keep a deterministic spec file beside every runtime module in src/.
+    weight: 2
+  # Each runtime module src/**/X.js has a sibling X.fuzz.spec.ts.
+  fuzz-beside-module:
+    description: Keep a fast-check fuzz spec beside every runtime module in src/.
+    weight: 2
+  # Relative links in root Markdown files resolve to files in the repository.
+  broken-links:
+    description: Fix broken relative links in root Markdown files.
+  # The CI, verify, fuzz, and uphill workflows exist.
+  workflow-present:
+    description: Keep .github/workflows/ci.yml, verify.yml, fuzz.yml, and uphill.yml in place; the README numbers depend on them.

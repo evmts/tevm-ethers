@@ -3,6 +3,51 @@ import { createTevmNode } from '@tevm/node'
 import { JsonRpcApiProvider } from 'ethers'
 
 /**
+ * Resolves the Tevm JSON-RPC transport a {@link TevmProvider} forwards to.
+ *
+ * An object or function carrying a `tevm` key is a wrapper: its `tevm` value is the candidate and
+ * the wrapper's own `send`/`sendBulk` are ignored. Every other value is its own candidate. The
+ * candidate is accepted only when both `send` and `sendBulk` are functions. The `in` operator runs
+ * only on objects and functions, so primitives are rejected with the same `TypeError` as every
+ * other invalid client instead of an engine-specific `in`-operator error.
+ *
+ * Modeled by `verify/lean/TevmEthersSpec/ClientResolution.lean` and pinned in
+ * `verify/smt/model_pins.json`.
+ *
+ * @param {unknown} client The constructor argument.
+ * @returns {import('@tevm/decorators').TevmSendApi & import('@tevm/decorators').TevmActionsApi} The accepted transport.
+ * @throws {TypeError} If the candidate does not implement both `send` and `sendBulk`.
+ */
+const resolveTevmNode = (client) => {
+	const isObjectLike = (typeof client === 'object' && client !== null) || typeof client === 'function'
+	const node = /** @type {any} */ (
+		isObjectLike && 'tevm' in /** @type {object} */ (client) ? /** @type {any} */ (client).tevm : client
+	)
+	if (typeof node?.send !== 'function' || typeof node.sendBulk !== 'function') {
+		throw new TypeError('Expected a Tevm node extended with tevmActions() and tevmSend()')
+	}
+	return node
+}
+
+/**
+ * Converts an exception thrown by the node's `send` into the JSON-RPC error response for `payload`.
+ *
+ * The mapping is the one the node's own `sendBulk` applies to a failed batch entry (`code` from the
+ * thrown value, `-32000` when it has none), so a request fails the same way alone and in a batch.
+ * The response always carries the request id, which is what lets ethers route it to that request.
+ *
+ * @param {import('ethers').JsonRpcPayload} payload The request that failed.
+ * @param {any} reason The thrown value.
+ * @returns {import('ethers').JsonRpcError & { method: string, jsonrpc: '2.0' }} The error response.
+ */
+const toJsonRpcError = (payload, reason) => ({
+	id: payload.id,
+	method: payload.method,
+	jsonrpc: '2.0',
+	error: { code: reason?.code ?? -32000, message: reason?.message ?? 'UnexpectedRequestError' },
+})
+
+/**
  * An [ethers JsonRpcApiProvider](https://docs.ethers.org/v6/api/providers/jsonrpc/#JsonRpcApiProvider) backed by a Tevm node.
  *
  * ## TevmProvider
@@ -189,16 +234,13 @@ export class TevmProvider extends JsonRpcApiProvider {
 	 * ```
 	 */
 	constructor(client) {
+		const node = resolveTevmNode(client)
 		super(undefined, {
 			staticNetwork: true,
 			batchMaxCount: 1,
 			batchStallTime: 0,
 			cacheTimeout: -1,
 		})
-		const node = client && ('tevm' in client ? client.tevm : client)
-		if (typeof node?.send !== 'function' || typeof node.sendBulk !== 'function') {
-			throw new TypeError('Expected a Tevm node extended with tevmActions() and tevmSend()')
-		}
 		this.tevm = node
 		this._start()
 	}
@@ -217,8 +259,13 @@ export class TevmProvider extends JsonRpcApiProvider {
 	 * Called by ethers internals; prefer `provider.send(method, params)` in application code.
 	 *
 	 * @type {import('ethers').JsonRpcApiProvider['_send']}
-	 * @throws {Error} If the underlying node rejects the request (transport-level failure). Method-level
-	 * failures are returned as JSON-RPC error objects rather than thrown.
+	 * Never throws for a single payload: a method-level failure reported by the node is returned as a
+	 * JSON-RPC error object, and an exception thrown by the node's handler is converted to one
+	 * (`code` from the thrown value, `-32000` when it has none), exactly as the node does for a batch
+	 * entry. ethers then rejects `provider.send` with an error that carries `error.code`,
+	 * `error.message`, and the request payload.
+	 *
+	 * @throws {Error} If the node's `sendBulk` rejects an array payload as a whole.
 	 * @example
 	 * ```ts
 	 * import { TevmProvider } from '@tevm/ethers'
@@ -239,10 +286,16 @@ export class TevmProvider extends JsonRpcApiProvider {
 				)
 			)
 		}
-		return /** @type {[import('ethers').JsonRpcResult | import('ethers').JsonRpcError]}*/ ([
-			await this.tevm.send(
-				/** @type {import('@tevm/actions').TevmJsonRpcRequest | import('@tevm/actions').EthJsonRpcRequest}*/ (payload),
-			),
-		])
+		try {
+			return /** @type {[import('ethers').JsonRpcResult | import('ethers').JsonRpcError]}*/ ([
+				await this.tevm.send(
+					/** @type {import('@tevm/actions').TevmJsonRpcRequest | import('@tevm/actions').EthJsonRpcRequest}*/ (
+						payload
+					),
+				),
+			])
+		} catch (reason) {
+			return [toJsonRpcError(payload, reason)]
+		}
 	}
 }
