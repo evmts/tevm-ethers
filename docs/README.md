@@ -66,7 +66,7 @@ console.log(request.data) // ABI-encoded balanceOf calldata
 
 ## Development
 
-This repository uses Node 24 and pnpm 9.
+This repository uses Node 26.15.1 and pnpm 12.30.1.
 
 ```sh
 pnpm install --frozen-lockfile

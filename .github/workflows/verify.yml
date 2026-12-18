@@ -76,11 +76,11 @@ jobs:
           rm build.log
       - uses: pnpm/action-setup@v6
         with:
-          version: 9.15.9
+          version: 12.30.1
           run_install: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Lean <-> TypeScript differential oracle (0-tolerance)

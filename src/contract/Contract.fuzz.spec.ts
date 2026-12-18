@@ -9,7 +9,7 @@ import {
 	Result,
 	type TransactionRequest,
 } from 'ethers'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { type Abi, decodeFunctionData, decodeFunctionResult, encodeFunctionData, parseAbi } from 'viem'
 import { afterAll, describe, expect, it } from 'vitest'
 import { Contract, Interface } from './Contract.js'

@@ -1,5 +1,5 @@
 import { type JsonRpcPayload, toQuantity } from 'ethers'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { TevmProvider } from './TevmProvider.js'
 
