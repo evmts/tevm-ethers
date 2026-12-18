@@ -90,7 +90,7 @@
 		"@tevm/tsconfig": "^1.0.0-next.142",
 		"@tevm/tsupconfig": "^1.0.0-next.148",
 		"@tevm/tx": "^1.0.0-next.148",
-		"@vitest/coverage-v8": "^5.1.2",
+		"@vitest/coverage-v8": "^4.1.12",
 		"ethers": "^6.17.0",
 		"fast-check": "^5.0.1",
 		"tevm": "^1.0.0-next.149",
@@ -99,7 +99,7 @@
 		"typedoc-plugin-markdown": "^4.14.1",
 		"typescript": "^6.0.3",
 		"viem": "2.46.0",
-		"vitest": "^5.1.2"
+		"vitest": "^4.1.12"
 	},
 	"peerDependencies": {
 		"ethers": ">=6.0.0 <7",
