@@ -58,7 +58,7 @@ const uint256 = fc.oneof(
 	fc.integer({ min: 0, max: 255 }).map((bits) => 2n ** BigInt(bits)),
 	fc.constantFrom(0n, 1n, 9n, 10n, 15n, 16n, 900n),
 )
-for (const n of sample(uint256)) add('Q', `Q ${n}`, agree(`Q ${n}`, [toQuantity(n), numberToHex(n)]))
+for (const n of await sample(uint256)) add('Q', `Q ${n}`, agree(`Q ${n}`, [toQuantity(n), numberToHex(n)]))
 
 // P: lenient QUANTITY parsing as ethers performs it on node responses. Leading zeros and both digit
 // cases parse; a missing digit or a non-hex character is rejected.
@@ -72,7 +72,7 @@ const malformed = fc.oneof(
 				`0x${digits.slice(0, at % (digits.length + 1))}${bad}${digits.slice(at % (digits.length + 1))}`,
 		),
 )
-for (const text of sample(
+for (const text of await sample(
 	fc.oneof({ weight: 3, arbitrary: hexDigits.map((digits) => `0x${digits}`) }, { weight: 1, arbitrary: malformed }),
 )) {
 	let expected
@@ -91,7 +91,7 @@ const canonicalish = fc.oneof(
 	uint256.map((n) => `0x${n.toString(16).toUpperCase()}`),
 	malformed,
 )
-for (const text of sample(canonicalish)) {
+for (const text of await sample(canonicalish)) {
 	const canonical = /^0x(0|[1-9a-f][0-9a-f]*)$/.test(text)
 	if (canonical) agree(`C ${text}`, [text, toQuantity(BigInt(text)), numberToHex(BigInt(text))])
 	add('C', `C ${text}`, canonical ? '1' : '0')
@@ -118,16 +118,16 @@ const construct = (client, inner) => {
 const bit = (value) => (value ? '1' : '0')
 const primitives = [null, undefined, 0, '', false, Number.NaN, 0n, 1, 'tevm', true, 1n, Symbol('tevm')]
 for (const value of primitives) add('R', `R p ${bit(Boolean(value))}`, construct(value))
-for (const [s, b] of sample(fc.tuple(fc.boolean(), fc.boolean()), Math.ceil(runs / 4))) {
+for (const [s, b] of await sample(fc.tuple(fc.boolean(), fc.boolean()), Math.ceil(runs / 4))) {
 	add('R', `R d ${bit(s)} ${bit(b)}`, construct(transport(s, b)))
 	add('R', `R d ${bit(s)} ${bit(b)}`, construct(Object.assign(() => undefined, transport(s, b))))
-	const empty = fc.sample(fc.constantFrom(null, undefined, 0, 'node', 7n), {
+	const [empty] = await fc.sample(fc.constantFrom(null, undefined, 0, 'node', 7n), {
 		seed: seed + vectors.length,
 		numRuns: 1,
-	})[0]
+	})
 	add('R', `R w n ${bit(s)} ${bit(b)}`, construct({ ...transport(s, b), tevm: empty }, empty))
 }
-for (const [is, ib, s, b] of sample(
+for (const [is, ib, s, b] of await sample(
 	fc.tuple(fc.boolean(), fc.boolean(), fc.boolean(), fc.boolean()),
 	Math.ceil(runs / 4),
 )) {
@@ -149,7 +149,7 @@ class Recorder extends JsonRpcApiProvider {
 		return batch.map((request) => ({ jsonrpc: '2.0', id: request.id, result: null }))
 	}
 }
-for (const [max, n] of sample(
+for (const [max, n] of await sample(
 	fc.tuple(fc.integer({ min: 1, max: 9 }), fc.integer({ min: 0, max: 24 })),
 	Math.ceil(runs / 4),
 )) {
@@ -158,7 +158,7 @@ for (const [max, n] of sample(
 	recorder.destroy()
 	add('D', `D ${max} ${n}`, recorder.sizes.length ? recorder.sizes.join(',') : '-')
 }
-for (const n of sample(fc.integer({ min: 0, max: 24 }), Math.ceil(runs / 4))) {
+for (const n of await sample(fc.integer({ min: 0, max: 24 }), Math.ceil(runs / 4))) {
 	const sizes = []
 	let bulk = 0
 	const provider = new TevmProvider({
@@ -180,7 +180,7 @@ for (const n of sample(fc.integer({ min: 0, max: 24 }), Math.ceil(runs / 4))) {
 
 // X: response routing of the real ethers demultiplexer through TevmProvider._send.
 const routing = fc.tuple(fc.integer({ min: 0, max: 5 }), fc.array(fc.integer({ min: 0, max: 5 }), { maxLength: 6 }))
-for (const [target, ids] of sample(routing)) {
+for (const [target, ids] of await sample(routing)) {
 	const provider = new TevmProvider({
 		send: async (request) => chainId(request),
 		sendBulk: async (requests) => {
@@ -216,7 +216,7 @@ const signed = fc.oneof(
 	fc.integer({ min: 0, max: 255 }).map((bits) => 2n ** BigInt(bits) - 1n),
 	fc.constantFrom(0n, -1n, 1n, 2n ** 255n, -(2n ** 255n) - 1n, 2n ** 256n, -(2n ** 256n)),
 )
-for (const x of sample(signed)) {
+for (const x of await sample(signed)) {
 	let expected
 	try {
 		const viaMaths = toBeHex(toTwos(x, 256), 32).slice(2)
@@ -226,7 +226,7 @@ for (const x of sample(signed)) {
 	}
 	add('T', `T ${x}`, expected)
 }
-for (const bytes of sample(fc.uint8Array({ minLength: 32, maxLength: 32 }))) {
+for (const bytes of await sample(fc.uint8Array({ minLength: 32, maxLength: 32 }))) {
 	const word = Buffer.from(bytes).toString('hex')
 	const viaMaths = fromTwos(BigInt(`0x${word}`), 256)
 	const viaInterface = int256.decodeFunctionResult('f', `0x${word}`)[0]
@@ -234,7 +234,9 @@ for (const bytes of sample(fc.uint8Array({ minLength: 32, maxLength: 32 }))) {
 }
 
 // L: padded length of a dynamic payload as the real ABI coder emits it.
-for (const n of sample(fc.oneof(fc.integer({ min: 0, max: 400 }), fc.constantFrom(0, 1, 31, 32, 33, 63, 64, 65)))) {
+for (const n of await sample(
+	fc.oneof(fc.integer({ min: 0, max: 400 }), fc.constantFrom(0, 1, 31, 32, 33, 63, 64, 65)),
+)) {
 	const encoded = coder.encode(['bytes'], [new Uint8Array(n)])
 	add('L', `L ${n}`, (encoded.length - 2) / 2 - 64)
 }
