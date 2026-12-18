@@ -17,7 +17,7 @@ import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { AbiCoder, fromTwos, getBigInt, JsonRpcApiProvider, Network, toBeHex, toQuantity, toTwos } from 'ethers'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { numberToHex } from 'viem'
 import { Interface, TevmProvider } from '../../src/index.js'
 
