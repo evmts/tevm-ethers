@@ -39,13 +39,13 @@ export function TypedContractDemo() {
 
 	return (
 		<div className="tevm-typed-demo">
-			<div className="tevm-typed-methods">
+			<div className="tevm-typed-methods" role="group" aria-label="Token method">
 				{METHODS.map((m, i) => (
 					<button
 						key={m.name}
 						type="button"
 						className="tevm-typed-method"
-						data-active={i === active}
+						aria-pressed={i === active}
 						onClick={() => setActive(i)}
 					>
 						{m.name}

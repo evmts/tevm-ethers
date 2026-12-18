@@ -43,7 +43,7 @@ function Lane({ kind, title, steps, state }: { kind: string; title: string; step
 					</div>
 				))}
 			</div>
-			<div className="tevm-provider-result" data-done={state.done}>
+			<div className="tevm-provider-result" aria-live="polite" data-done={state.done}>
 				<span>{state.done ? '0x0000…0de0b6b3a7640000' : 'waiting…'}</span>
 				<span className="tevm-provider-latency">{state.done ? `${total} ms total` : ''}</span>
 			</div>
@@ -70,6 +70,17 @@ export function ProviderComparison() {
 
 	const run = () => {
 		if (running) return
+		timers.current = []
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			const finish = (steps: Step[]) => ({
+				step: steps.length,
+				done: true,
+				elapsed: steps.reduce((sum, s) => sum + s.ms, 0),
+			})
+			setRemote(finish(REMOTE_STEPS))
+			setTevm(finish(TEVM_STEPS))
+			return
+		}
 		setRunning(true)
 		setRemote(IDLE)
 		setTevm(IDLE)
@@ -86,7 +97,7 @@ export function ProviderComparison() {
 					{running ? 'Calling balanceOf…' : 'Run balanceOf(0xVitalik)'}
 				</button>
 				<span style={{ fontSize: '0.8rem', color: 'var(--tevm-text-muted)' }}>
-					The same ethers call, once through a remote RPC and once through TevmProvider's in-memory EVM.
+					Simulated timings for the same call over remote RPC and through the in-memory TevmProvider.
 				</span>
 			</div>
 			<div className="tevm-provider-lanes">
