@@ -76,8 +76,8 @@ const decide = (spec: ClientSpec): 'client' | 'inner' | 'reject' => {
 describe('client resolution', () => {
 	it(
 		'accepts exactly the clients the model accepts and stores the selected transport',
-		() => {
-			fc.assert(
+		async () => {
+			await fc.assert(
 				fc.property(clientSpec, (spec) => {
 					vectors++
 					let client: unknown

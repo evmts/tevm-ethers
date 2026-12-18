@@ -70,8 +70,8 @@ describe('ABI adapter properties', () => {
 
 	it(
 		'decodes indexed event hashes and typed custom errors',
-		() => {
-			fc.assert(
+		async () => {
+			await fc.assert(
 				fc.property(label, fc.integer({ min: 0, max: 255 }), bytes, signed256, (text, amount, payload, delta) => {
 					vectors++
 					const topics = [id('Updated(string,uint8,bytes)'), id(text)]
