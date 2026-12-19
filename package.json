@@ -78,7 +78,7 @@
 		"@tevm/actions": "^1.0.0-next.149",
 		"@tevm/client-types": "^1.0.0-next.148",
 		"@tevm/common": "^1.0.0-next.148",
-		"@tevm/contract": "^1.0.0",
+		"@tevm/contract": "^1.0.1",
 		"@tevm/decorators": "^1.0.0-next.148",
 		"@tevm/node": "^1.0.0-next.148",
 		"@tevm/utils": "^1.0.0-next.148"

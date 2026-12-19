@@ -195,8 +195,8 @@ importers:
         specifier: ^1.0.0-next.148
         version: 1.0.0-next.148(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)
       '@tevm/contract':
-        specifier: ^1.0.0
-        version: 1.0.0(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)
+        specifier: ^1.0.1
+        version: 1.0.1(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)
       '@tevm/decorators':
         specifier: ^1.0.0-next.148
         version: 1.0.0-next.148(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)
@@ -2258,6 +2258,10 @@ packages:
   '@tevm/contract@1.0.0':
     resolution: {integrity: sha512-NEobfHlqR/T+HIyvK2xRTaadR4WV0Crzqh0zrAZyz5u7X0VEO03GuwGR1QqtVa6VwFAlI7uTpiaLsol1Ydw52Q==}
     engines: {node: ^24.0.0}
+
+  '@tevm/contract@1.0.1':
+    resolution: {integrity: sha512-L97Tjx8/j4qT2hRByqrQJQQUpoaTwAxdECeiOTCtfirrLSpJRn4nPJG+2VTYmWqr5zgVz1G4PmgUuPgQKqYfSw==}
+    engines: {node: ^24.24.0 || ^26.15.1}
 
   '@tevm/decorators@1.0.0-next.148':
     resolution: {integrity: sha512-gopWEBlub28wBDZ0XZb3O5bFtblh+lBNE/Srf1hSvr2sYrt6xTLXf098vnJMQbCZAV/nRlTRjZg1kKlXVCa9+A==}
@@ -9082,6 +9086,16 @@ snapshots:
       - viem
       - zod
 
+  '@tevm/contract@1.0.1(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)':
+    dependencies:
+      '@tevm/errors': 1.0.0-next.148(supports-color@8.1.1)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))
+      '@tevm/utils': 1.0.0-next.148(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
   '@tevm/decorators@1.0.0-next.148(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)':
     dependencies:
       '@tevm/actions': 1.0.0-next.149(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.4.3))(zod@4.4.3)
@@ -10586,7 +10600,7 @@ snapshots:
       '@vue/shared': 3.5.40
       estree-walker: 2.0.2
       magic-string: 0.30.21
-      postcss: 8.5.24
+      postcss: 8.5.35
       source-map-js: 1.2.1
 
   '@vue/compiler-ssr@3.5.40':
