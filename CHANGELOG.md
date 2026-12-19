@@ -1,5 +1,15 @@
 # @tevm/ethers
 
+## 1.0.0
+
+### Patch Changes
+
+- [`18e9957`](https://github.com/evmts/tevm-ethers/commit/18e99574e59ea7533e7378bcccaac45a46067ee9) Thanks [@roninjin10](https://github.com/roninjin10)! - Report a request whose Tevm handler throws as a JSON-RPC error instead of a raw exception. `provider.send('eth_getBalance', [])` and other requests with invalid parameters now reject with an ethers error that carries `error.code`, `error.message`, and the request payload, exactly as the same request does inside a batch. Reject every primitive passed to `new TevmProvider(...)` with the documented `TypeError`; truthy primitives previously raised an engine-specific `in`-operator error.
+
+- [`9b84f29`](https://github.com/evmts/tevm-ethers/commit/9b84f29c8674f541884a2c89e7f43a5bbc7e08f5) Thanks [@roninjin10](https://github.com/roninjin10)! - Fix and expand JSDoc across `TevmProvider`, `Contract`, `Interface`, and the contract types: the examples now use APIs that exist (`provider.tevm.contract` instead of the removed `script`, `createTevmNode(...).extend(...)` instead of the removed http client), include their imports, and document `@throws`.
+
+- [`a16d906`](https://github.com/evmts/tevm-ethers/commit/a16d906b98436ae527604a0bfa95064c48af482e) Thanks [@roninjin10](https://github.com/roninjin10)! - Wait for Tevm node initialization before returning a memory provider. Expose a request API compatible with ethers `BrowserProvider`, preserve ethers `Interface` fragments while inferring contract types, and distinguish transaction responses from decoded static calls.
+
 ## 1.0.0-rc.151
 
 ### Patch Changes
