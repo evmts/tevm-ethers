@@ -7,3 +7,6 @@ allowBuilds:
   es5-ext: false
   esbuild: true
   vue-demi: false
+
+minimumReleaseAgeExclude:
+  - "@tevm/contract@1.0.1"
