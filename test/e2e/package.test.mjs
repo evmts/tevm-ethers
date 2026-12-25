@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { ERC20 } from '@tevm/contract'
 import * as esm from '@tevm/ethers'
 import { PREFUNDED_PRIVATE_KEYS } from '@tevm/utils'
-import { ContractFactory, Wallet } from 'ethers'
+import { ContractFactory, verifyMessage, Wallet } from 'ethers'
 
 const require = createRequire(import.meta.url)
 const recipient = '0x0000000000000000000000000000000000001234'
@@ -35,6 +35,12 @@ for (const [format, { Contract, Interface, TevmProvider }] of [
 			const [event] = await token.queryFilter(token.filters.Approval(wallet.address, recipient), receipt.blockNumber)
 			assert.equal(event.transactionHash, approval.hash)
 			assert.deepEqual(event.args.toArray(), [wallet.address, recipient, 42n])
+
+			const signer = await provider.getSigner(1)
+			const transfer = await (await signer.sendTransaction({ to: recipient, value: 1n })).wait()
+			assert.equal(transfer.from, signer.address)
+			assert.equal(await provider.getBalance(recipient), 1n)
+			assert.equal(verifyMessage('hello', await signer.signMessage('hello')), signer.address)
 		} finally {
 			provider.destroy()
 		}

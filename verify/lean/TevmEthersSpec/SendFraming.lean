@@ -31,7 +31,8 @@ inductive Payload where
   | batch (rs : List Request)
   deriving Repr, DecidableEq
 
-/-- The two transport entry points `TevmProvider` requires of a Tevm node.
+/-- The two transport entry points `TevmProvider._send` calls: a Tevm node's, extended by
+    `withDevAccounts`, which answers account requests with the id of the request.
     `send r = none` models `send` throwing (a handler exception). -/
 structure Backend where
   send : Request → Option Response
@@ -42,7 +43,7 @@ structure Backend where
 def thrown (r : Request) : Response := ⟨r.id, true, 0⟩
 
 /-- The one response `_send` produces for a single payload:
-    `try { await this.tevm.send(payload) } catch (reason) { toJsonRpcError(payload, reason) }`. -/
+    `try { await this.#transport.send(payload) } catch (reason) { toJsonRpcError(payload, reason) }`. -/
 def answer (b : Backend) (r : Request) : Response :=
   match b.send r with
   | some x => x

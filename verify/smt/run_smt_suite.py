@@ -512,12 +512,12 @@ def build_theorems() -> List[Theorem]:
         Theorem(
             name="send_frame_single_response_carries_request_id",
             logic="QF_LIA",
-            doc="Single payload: `_send` returns `[await this.tevm.send(payload)]`, or `[toJsonRpcError(payload, "
+            doc="Single payload: `_send` returns `[await transport.send(payload)]`, or `[toJsonRpcError(payload, "
             "reason)]` when the handler throws. Either way the one response carries the request id, so ethers "
             "finds it; a thrown exception always settles the request as an error and never as a result.",
             refs=(SEND, TO_ERROR, DEP_ETHERS, DEP_ACTIONS),
             decls="(declare-const req_id Int)        ; payload.id"
-            "\n(declare-const threw Bool)        ; this.tevm.send(payload) threw"
+            "\n(declare-const threw Bool)        ; transport.send(payload) threw"
             "\n(declare-const backend_id Int)    ; id of the response the backend returned"
             "\n(declare-const backend_error Bool) ; 'error' in the backend's response"
             "\n; try { [await send(payload)] } catch (reason) { [toJsonRpcError(payload, reason)] }"
@@ -935,7 +935,7 @@ def self_test(timeout: int, z3: Optional[str]) -> int:
             any("model drift" in e and "::constructor" in e for e in errors),
             "editing batchMaxCount in the constructor is reported as model drift",
         )
-        provider.write_text(original.replace("this.tevm.sendBulk(", "this.tevm.send("))
+        provider.write_text(original.replace("this.#transport.sendBulk(", "this.#transport.send("))
         errors = check_pins(sandbox, pins_file)[1]
         expect(any("model drift" in e and "::_send" in e for e in errors), "editing `_send` is reported as model drift")
         provider.write_text(original.replace("reason?.code ?? -32000", "-32603"))

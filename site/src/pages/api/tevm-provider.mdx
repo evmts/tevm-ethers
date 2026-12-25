@@ -136,7 +136,8 @@ try {
 **Type** `JsonRpcApiProvider['_send']`
 
 Ethers' transport hook. Forwards a single payload to `provider.tevm.send` and a batch to
-`provider.tevm.sendBulk`. Called by ethers internals — application code should use
+`provider.tevm.sendBulk`, and answers [development account methods](#development-account-methods)
+itself. Called by ethers internals — application code should use
 `provider.send(method, params)`.
 
 **Throws** `Error` — on transport-level failure. Method-level failures come back as JSON-RPC error
@@ -150,6 +151,23 @@ const provider = await TevmProvider.createMemoryProvider({})
 
 console.log(await provider.send('eth_chainId', [])) // '0x384'
 ```
+
+## Development account methods
+
+`getSigner`, `listAccounts`, and the signers they return use these methods. The provider answers them
+for the ten prefunded accounts, unless the node behind it answers `eth_accounts` itself. Calls made
+through `provider.tevm` go straight to the node and do not include them.
+
+| Method                                  | Result                                                                     |
+| --------------------------------------- | -------------------------------------------------------------------------- |
+| `eth_accounts`, `eth_requestAccounts`   | The ten addresses.                                                         |
+| `personal_sign`, `eth_sign`             | An EIP-191 signature of hex-encoded bytes.                                 |
+| `eth_signTypedData_v4`                  | An EIP-712 signature.                                                      |
+| `eth_signTransaction`                   | The signed transaction, with missing fields filled in.                     |
+| `eth_sendTransaction`                   | The hash of the signed and broadcast transaction. Concurrent sends get consecutive nonces. |
+
+Signing for any other address fails with code `-32602`. `eth_sendTransaction` from any other address
+is forwarded to the node.
 
 ## Supported JSON-RPC methods
 

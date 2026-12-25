@@ -5,7 +5,7 @@
 ; request.
 ;
 ; Models (source span @ pin):
-;   src/TevmProvider.js::_send @ cdf6ef2b58581a78
+;   src/TevmProvider.js::_send @ c35416a28bd8b3bf
 ;   pnpm-lock.yaml::ethers @ e0242438605d0bdc
 ;   pnpm-lock.yaml::@tevm/actions @ bec85b1c64dc39f8
 ; Unbounded Lean 4 counterpart (verify/lean/TevmEthersVerify):
