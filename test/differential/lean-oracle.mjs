@@ -192,7 +192,7 @@ for (const [target, ids] of await sample(routing)) {
 			}))
 		},
 	})
-	provider.on('error', () => {})
+	await provider.on('error', () => {})
 	// Route one request through the array branch of `_send`, then let ethers pick its response.
 	const single = provider._send
 	provider._send = (payload) =>
