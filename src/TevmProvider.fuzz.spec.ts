@@ -217,7 +217,7 @@ describe('JSON-RPC framing and response routing', () => {
 						sendBulk: async () => [],
 					} as never)
 					const errors: unknown[] = []
-					provider.on('error', (error) => errors.push(error))
+					await provider.on('error', (error) => errors.push(error))
 					try {
 						await expect(provider.send('probe', [])).rejects.toMatchObject({
 							code: 'BAD_DATA',
