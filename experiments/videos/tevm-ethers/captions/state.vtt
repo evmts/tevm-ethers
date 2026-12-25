@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.292
+@tevm/ethers runs ethers v6 code against an in-memory EVM.
+
+2
+00:00:04.292 --> 00:00:07.667
+This is where it stands on 25 December 2026.
+
+3
+00:00:08.167 --> 00:00:13.083
+The project's guide shows one pattern: a new provider for each test.
+
+4
+00:00:13.083 --> 00:00:17.708
+There is no node to start, no port, and no process to clean up.
+
+5
+00:00:18.208 --> 00:00:22.833
+Publishing peaked at 38 versions in the second quarter of 2024.
+
+6
+00:00:22.833 --> 00:00:25.708
+Since July 2025 there have been two.
+
+7
+00:00:26.208 --> 00:00:30.708
+npm still serves next.148 from October 2025. Main says 1.0.0.
+
+8
+00:00:30.708 --> 00:00:38.083
+We ran the same probe on all three builds. Only main
+has the README's request method and both error fixes.
+
+9
+00:00:38.583 --> 00:00:43.958
+We ran the README's install command in an empty project. The import failed.
+
+10
+00:00:43.958 --> 00:00:49.042
+A dependency released on 17 December dropped an export that Tevm uses.
+
+11
+00:00:49.042 --> 00:00:53.958
+The repository's lockfile holds the earlier version, and that works.
+
+12
+00:00:54.458 --> 00:01:00.125
+Anvil and Hardhat both had stable releases in 2026. Ganache's last was in 2023.
+
+13
+00:01:00.125 --> 00:01:05.250
+Tevm also caps viem at a February version, well behind the current one.
+
+14
+00:01:05.750 --> 00:01:11.542
+Downloads, stars, dependents and named users were unavailable, so none are shown.
+
+15
+00:01:11.542 --> 00:01:14.167
+Release counts are not adoption.
+
+16
+00:01:14.667 --> 00:01:19.542
+To try it now, build main with its lockfile, or pin those packages.
+
+17
+00:01:19.542 --> 00:01:22.625
+Otherwise, wait for 1.0.0 to reach npm.

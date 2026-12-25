@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.750
+We will approve a spender for 42 units and prove the limit holds.
+
+2
+00:00:04.750 --> 00:00:07.875
+Everything runs inside one Node process.
+
+3
+00:00:08.375 --> 00:00:12.875
+Clone, install from the lockfile, build, then run the script.
+
+4
+00:00:12.875 --> 00:00:18.583
+Use the lockfile for now. A fresh install from npm breaks on a newer dependency.
+
+5
+00:00:19.083 --> 00:00:23.708
+One call creates the chain. It reports chain 900 at block zero.
+
+6
+00:00:23.708 --> 00:00:29.417
+Tevm's prefunded keys give ordinary ethers wallets that can already pay for gas.
+
+7
+00:00:29.917 --> 00:00:33.875
+Deployment uses the standard ethers contract factory.
+
+8
+00:00:33.875 --> 00:00:38.792
+The typed contract reads the token's name, and an allowance of zero.
+
+9
+00:00:39.292 --> 00:00:43.708
+Now the owner approves 42. The transaction is mined at once.
+
+10
+00:00:43.708 --> 00:00:49.042
+Status one, an allowance of 42, and an Approval event with the same value.
+
+11
+00:00:49.542 --> 00:00:54.458
+A passing test should also show what fails. The spender asks for 43.
+
+12
+00:00:54.458 --> 00:00:59.917
+The contract refuses, and its error decodes to the allowance and the amount.
+
+13
+00:01:00.417 --> 00:01:03.083
+The whole run fits on one screen.
+
+14
+00:01:03.083 --> 00:01:09.458
+Look for these five signs. If any assertion fails, the script exits with an error instead.

@@ -1,0 +1,6 @@
+== fresh
+@ethereumjs+evm@10.2.0
+SyntaxError: The requested module '@ethereumjs/evm' does not provide an export named 'EOFContainer'
+== pinned
+@ethereumjs+evm@10.1.2
+{ chainId: '0x384', blockNumber: 0 }
