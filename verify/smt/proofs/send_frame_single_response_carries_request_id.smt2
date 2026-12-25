@@ -1,11 +1,11 @@
 ; theorem send_frame_single_response_carries_request_id
 ;
-; Single payload: `_send` returns `[await this.tevm.send(payload)]`, or `[toJsonRpcError(payload,
+; Single payload: `_send` returns `[await transport.send(payload)]`, or `[toJsonRpcError(payload,
 ; reason)]` when the handler throws. Either way the one response carries the request id, so ethers
 ; finds it; a thrown exception always settles the request as an error and never as a result.
 ;
 ; Models (source span @ pin):
-;   src/TevmProvider.js::_send @ cdf6ef2b58581a78
+;   src/TevmProvider.js::_send @ c35416a28bd8b3bf
 ;   src/TevmProvider.js::toJsonRpcError @ 22ea2104026e6b46
 ;   pnpm-lock.yaml::ethers @ e0242438605d0bdc
 ;   pnpm-lock.yaml::@tevm/actions @ bec85b1c64dc39f8
@@ -18,7 +18,7 @@
 ; The hypotheses and the negated claim are asserted; `unsat` means no counterexample exists.
 (set-logic QF_LIA)
 (declare-const req_id Int)        ; payload.id
-(declare-const threw Bool)        ; this.tevm.send(payload) threw
+(declare-const threw Bool)        ; transport.send(payload) threw
 (declare-const backend_id Int)    ; id of the response the backend returned
 (declare-const backend_error Bool) ; 'error' in the backend's response
 ; try { [await send(payload)] } catch (reason) { [toJsonRpcError(payload, reason)] }

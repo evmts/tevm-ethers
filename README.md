@@ -40,6 +40,21 @@ try {
 
 `TevmProvider` supports ethers provider APIs and exposes Tevm actions on `provider.tevm`. Its `request({ method, params })` method also works with ethers `BrowserProvider` in Node.js tests.
 
+## Signers
+
+The ten prefunded development accounts are available as ethers signers, as they are with Hardhat and Anvil:
+
+```ts
+import { TevmProvider } from '@tevm/ethers'
+import { parseEther } from 'ethers'
+
+const provider = await TevmProvider.createMemoryProvider({ miningConfig: { type: 'auto' } })
+const [alice, bob] = await provider.listAccounts()
+
+const transaction = await alice.sendTransaction({ to: bob.address, value: parseEther('1') })
+await transaction.wait()
+```
+
 ## Typed contracts
 
 ```ts

@@ -4,7 +4,7 @@
   "pnpm-lock.yaml::@tevm/node": "20912b81a9422491",
   "pnpm-lock.yaml::ethers": "e0242438605d0bdc",
   "pnpm-lock.yaml::viem": "e09b20b7a72b7c37",
-  "src/TevmProvider.js::_send": "cdf6ef2b58581a78",
+  "src/TevmProvider.js::_send": "c35416a28bd8b3bf",
   "src/TevmProvider.js::constructor": "6d58deb8515f8900",
   "src/TevmProvider.js::createMemoryProvider": "d320f9ffd4802775",
   "src/TevmProvider.js::request": "cad5c56f5e7688bb",

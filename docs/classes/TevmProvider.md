@@ -6,7 +6,7 @@
 
 # Class: TevmProvider
 
-Defined in: [src/TevmProvider.js:155](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L155)
+Defined in: [src/TevmProvider.js:156](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L156)
 
 An [ethers JsonRpcApiProvider](https://docs.ethers.org/v6/api/providers/jsonrpc/#JsonRpcApiProvider) backed by a Tevm node.
 
@@ -121,7 +121,7 @@ console.log(account.balance) // '0x1a4'
 
 > **new TevmProvider**(`client`): `TevmProvider`
 
-Defined in: [src/TevmProvider.js:236](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L236)
+Defined in: [src/TevmProvider.js:237](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L237)
 
 Wraps an existing Tevm node (or any object exposing one on a `tevm` property) in an ethers provider.
 
@@ -163,7 +163,7 @@ console.log(await provider.getBlockNumber()) // 0
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="tevm"></a> `tevm` | `TevmSendApi` & `TevmActionsApi` | The Tevm action + JSON-RPC API of the underlying node. Every Tevm action handler is available here: `call`, `contract`, `deploy`, `deal`, `mine`, `getAccount`, `setAccount`, `dumpState`, `loadState`, plus `send`/`sendBulk` for raw JSON-RPC. **Example** `import { TevmProvider } from '@tevm/ethers' const provider = await TevmProvider.createMemoryProvider({}) await provider.tevm.setAccount({ address: `0x${'69'.repeat(20)}`, balance: 420n }) const account = await provider.tevm.getAccount({ address: `0x${'69'.repeat(20)}` }) console.log(account.balance) // 420n` **See** [Tevm actions reference](https://node.tevm.sh/api/actions) | [src/TevmProvider.js:214](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L214) |
+| <a id="tevm"></a> `tevm` | `TevmSendApi` & `TevmActionsApi` | The Tevm action + JSON-RPC API of the underlying node. Every Tevm action handler is available here: `call`, `contract`, `deploy`, `deal`, `mine`, `getAccount`, `setAccount`, `dumpState`, `loadState`, plus `send`/`sendBulk` for raw JSON-RPC. **Example** `import { TevmProvider } from '@tevm/ethers' const provider = await TevmProvider.createMemoryProvider({}) await provider.tevm.setAccount({ address: `0x${'69'.repeat(20)}`, balance: 420n }) const account = await provider.tevm.getAccount({ address: `0x${'69'.repeat(20)}` }) console.log(account.balance) // 420n` **See** [Tevm actions reference](https://node.tevm.sh/api/actions) | [src/TevmProvider.js:215](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L215) |
 
 ## Accessors
 
@@ -724,9 +724,12 @@ If a [[Subscriber]] fails and needs to replace itself, this
 
 > **\_send**(`payload`): `Promise`\<(`JsonRpcResult` \| `JsonRpcError`)[]\>
 
-Defined in: [src/TevmProvider.js:279](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L279)
+Defined in: [src/TevmProvider.js:286](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L286)
 
 Sends a JSON-RPC payload (or a batch) to the underlying Tevm node.
+
+Requests for the prefunded development accounts (`eth_accounts`, `eth_sendTransaction` from one of them, message
+and typed-data signing) are answered here, because the node does not manage accounts. Everything else is forwarded.
 
 Called by ethers internals; prefer `provider.send(method, params)` in application code.
 
@@ -1890,7 +1893,7 @@ Alias for [[off]].
 
 > **request**(`request`): `Promise`\<`any`\>
 
-Defined in: [src/TevmProvider.js:252](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L252)
+Defined in: [src/TevmProvider.js:253](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L253)
 
 See [[link-eip-1193]] for details on this method.
 
@@ -2045,7 +2048,7 @@ Waits until the transaction %%hash%% is mined and has %%confirms%%
 
 > `readonly` `static` **createMemoryProvider**(`options?`): `Promise`\<`TevmProvider`\>
 
-Defined in: [src/TevmProvider.js:188](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L188)
+Defined in: [src/TevmProvider.js:189](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L189)
 
 Creates a `TevmProvider` backed by a brand new in-memory Tevm node.
 
