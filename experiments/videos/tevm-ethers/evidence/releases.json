@@ -1,0 +1,90 @@
+[
+	{
+		"version": "1.0.0-next.148",
+		"ethers": "6.18.0",
+		"send_chainId": {
+			"ok": true,
+			"value": "0x384"
+		},
+		"getBlockNumber": {
+			"ok": true,
+			"value": "0"
+		},
+		"readme_request": {
+			"ok": false,
+			"name": "TypeError",
+			"code": null,
+			"message": "provider.request is not a function"
+		},
+		"primitive_client": {
+			"ok": false,
+			"name": "TypeError",
+			"code": null,
+			"message": "Cannot use 'in' operator to search for 'tevm' in 1"
+		},
+		"invalid_params": {
+			"ok": false,
+			"name": "Error",
+			"code": null,
+			"message": "getBalanceProcedure received invalid parameters: Block parameter (req.params[1]) is missin"
+		}
+	},
+	{
+		"version": "1.0.0-rc.151",
+		"ethers": "6.18.0",
+		"send_chainId": {
+			"ok": true,
+			"value": "0x384"
+		},
+		"getBlockNumber": {
+			"ok": true,
+			"value": "0"
+		},
+		"readme_request": {
+			"ok": false,
+			"name": "TypeError",
+			"code": null,
+			"message": "provider.request is not a function"
+		},
+		"primitive_client": {
+			"ok": false,
+			"name": "TypeError",
+			"code": null,
+			"message": "Cannot use 'in' operator to search for 'tevm' in 1"
+		},
+		"invalid_params": {
+			"ok": false,
+			"name": "Error",
+			"code": null,
+			"message": "getBalanceProcedure received invalid parameters: Block parameter (req.params[1]) is missin"
+		}
+	},
+	{
+		"version": "1.0.0",
+		"ethers": "6.17.0",
+		"send_chainId": {
+			"ok": true,
+			"value": "0x384"
+		},
+		"getBlockNumber": {
+			"ok": true,
+			"value": "0"
+		},
+		"readme_request": {
+			"ok": true,
+			"value": "0x384"
+		},
+		"primitive_client": {
+			"ok": false,
+			"name": "TypeError",
+			"code": null,
+			"message": "Expected a Tevm node extended with tevmActions() and tevmSend()"
+		},
+		"invalid_params": {
+			"ok": false,
+			"name": "Error",
+			"code": "UNKNOWN_ERROR",
+			"message": "could not coalesce error (error={ \"code\": -32000, \"message\": \"getBalanceProcedure received"
+		}
+	}
+]

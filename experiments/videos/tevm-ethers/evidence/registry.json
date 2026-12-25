@@ -1,0 +1,74 @@
+{
+	"retrieved_utc": "2026-12-25T05:54Z",
+	"packages": {
+		"@tevm/ethers": {
+			"url": "https://registry.npmjs.org/@tevm%2Fethers",
+			"latest": "1.0.0-next.148",
+			"latest_published": "2025-10-04T11:26:04.486Z",
+			"description": "A collection of ethers.js utilities for working with Tevm",
+			"dist_tags": {
+				"next": "1.0.0-next.5",
+				"latest": "1.0.0-next.148",
+				"rc": "1.0.0-rc.151"
+			},
+			"versions": 102,
+			"first_published": "2023-12-06T04:54:40.350Z",
+			"rc_published": "2026-05-22T16:41:09.669Z",
+			"has_1_0_0": false,
+			"per_quarter": {
+				"2023Q4": 1,
+				"2024Q1": 12,
+				"2024Q2": 38,
+				"2024Q3": 27,
+				"2024Q4": 7,
+				"2025Q1": 8,
+				"2025Q2": 7,
+				"2025Q4": 1,
+				"2026Q2": 1
+			}
+		},
+		"@foundry-rs/anvil": {
+			"url": "https://registry.npmjs.org/@foundry-rs%2Fanvil",
+			"latest": "1.7.1",
+			"latest_published": "2026-05-08T09:02:00.630Z",
+			"description": "Anvil is a fast local Ethereum development node"
+		},
+		"hardhat": {
+			"url": "https://registry.npmjs.org/hardhat",
+			"latest": "3.25.0",
+			"latest_published": "2026-12-09T17:06:23.154Z",
+			"description": "Hardhat is an extensible developer tool that helps smart contract developers increase productivity by reliably bringing together the tools they want."
+		},
+		"@nomicfoundation/hardhat-ethers": {
+			"url": "https://registry.npmjs.org/@nomicfoundation%2Fhardhat-ethers",
+			"latest": "4.2.3",
+			"latest_published": "2026-11-26T16:40:11.772Z",
+			"description": "Hardhat plugin for ethers"
+		},
+		"ganache": {
+			"url": "https://registry.npmjs.org/ganache",
+			"latest": "7.9.2",
+			"latest_published": "2023-12-21T00:19:56.347Z",
+			"description": "A library and cli to create a local blockchain for fast Ethereum development."
+		},
+		"viem": {
+			"url": "https://registry.npmjs.org/viem",
+			"latest": "2.58.15",
+			"latest_published": "2026-12-21T20:29:24.549Z",
+			"description": "TypeScript Interface for Ethereum",
+			"2.46.0_published": "2026-02-15T04:02:45.482Z"
+		},
+		"ethers": {
+			"url": "https://registry.npmjs.org/ethers",
+			"latest": "6.18.0",
+			"latest_published": "2026-12-19T07:09:27.105Z",
+			"description": "A complete and compact Ethereum library, for dapps, wallets and any other tools."
+		},
+		"@ethereumjs/evm": {
+			"url": "https://registry.npmjs.org/@ethereumjs%2Fevm",
+			"latest": "10.2.0",
+			"latest_published": "2026-12-17T17:51:36.027Z",
+			"description": "JavaScript Ethereum Virtual Machine (EVM) implementation"
+		}
+	}
+}

@@ -1,0 +1,18 @@
+[package]
+name = "port4019-sweep"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+revm = { version = "=43.0.3", default-features = false, features = ["optional_balance_check", "optional_no_base_fee", "optional_eip3607", "optional_block_gas_limit"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
