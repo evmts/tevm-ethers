@@ -118,8 +118,14 @@ console.log(logs[0].args.value) // 100n
 console.log(logs[0].args.to) // '0x4242424242424242424242424242424242424242'
 ```
 
-`queryFilter` narrows `args` for every event name in the ABI. Unknown event names still work and
-fall back to `EventLog | Log`.
+With a const ABI, `queryFilter('Transfer')` gives you both `args.value` and `args[2]` as
+`bigint`. Indexed strings, dynamic bytes, arrays and tuples are represented by ethers
+`Indexed` objects. A wildcard query returns the broader `EventLog | Log` type.
+
+`TevmProvider.getLogs` checks all indexed positions, including those after a wildcard.
+It requests the concrete prefix before the first wildcard and checks the remaining positions
+locally. Use smaller block ranges if that prefix matches more logs than the backend can return.
+Raw JSON-RPC requests still use the backend's own filter behavior.
 
 ## `Interface`
 

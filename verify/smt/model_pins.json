@@ -7,6 +7,7 @@
   "src/TevmProvider.js::_send": "cdf6ef2b58581a78",
   "src/TevmProvider.js::constructor": "6d58deb8515f8900",
   "src/TevmProvider.js::createMemoryProvider": "d320f9ffd4802775",
+  "src/TevmProvider.js::getLogs": "8a1b67256d0ae87a",
   "src/TevmProvider.js::request": "cad5c56f5e7688bb",
   "src/TevmProvider.js::resolveTevmNode": "e0dbbf263d7ad8b2",
   "src/TevmProvider.js::toJsonRpcError": "22ea2104026e6b46",

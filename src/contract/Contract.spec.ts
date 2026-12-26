@@ -1,5 +1,5 @@
 import { ERC20 } from '@tevm/contract'
-import { type ContractTransactionResponse, type ethers, FunctionFragment, type Result } from 'ethers'
+import { type ContractTransactionResponse, type ethers, FunctionFragment, Indexed, type Result } from 'ethers'
 import { assertType, describe, expect, expectTypeOf, test } from 'vitest'
 import { TevmProvider } from '../TevmProvider.js'
 import { Contract, Interface } from './Contract.js'
@@ -320,5 +320,69 @@ describe('ethers.Contract', () => {
 		} finally {
 			provider.destroy()
 		}
+	})
+})
+
+describe('ABI results and class compatibility', () => {
+	const target = '0x0000000000000000000000000000000000001234'
+	const iface = new Interface([
+		'function matrix() view returns (uint256[2][])',
+		'function pairs() view returns (tuple(int32 delta,bool active)[][])',
+		'event Changed(address indexed owner,uint256 value,string indexed label,bool)',
+	])
+	test('Interface.from preserves an existing instance', () => {
+		expect(Interface.from(iface)).toBe(iface)
+	})
+	test('Contract.from retains the supplied ABI and target', async () => {
+		const instance: Contract = Contract.from(target, iface)
+		expect(instance.interface).toBe(iface)
+		expect(await instance.getAddress()).toBe(target)
+	})
+	test('buildClass instances share the ABI but have separate targets', async () => {
+		const Token = Contract.buildClass(iface)
+		const a = new Token(target)
+		const b = new Token(addresses[10])
+		expect(a.interface.getFunction('matrix')?.format()).toBe('matrix()')
+		expect(await b.getAddress()).not.toEqual(await a.getAddress())
+	})
+	test('keeps an empty outer dimension', () => {
+		const data = iface.encodeFunctionResult('matrix', [[]])
+		expect(iface.decodeFunctionResult('matrix', data).toArray(true)).toEqual([[]])
+	})
+	test('does not flatten fixed width rows', () => {
+		const rows = [
+			[1n, 2n],
+			[3n, 4n],
+		]
+		const data = iface.encodeFunctionResult('matrix', [rows])
+		expect(iface.decodeFunctionResult('matrix', data).toArray(true)).toEqual([rows])
+	})
+	test('rejects rows with a missing fixed-width element', () => {
+		expect(() => iface.encodeFunctionResult('matrix', [[[1n]]])).toThrow()
+	})
+	test('retains named tuple fields inside ragged arrays', () => {
+		const data = iface.encodeFunctionResult('pairs', [[[], [[-9n, true]]]])
+		const [groups] = iface.decodeFunctionResult('pairs', data)
+		expect(groups[0]).toHaveLength(0)
+		expect(groups[1][0].delta).toBe(-9n)
+		expect(groups[1][0].active).toBe(true)
+	})
+	const event = iface.getEvent('Changed')
+	if (!event) throw new Error('missing Changed event')
+	const encoded = iface.encodeEventLog(event, [target, 42n, 'memo', true])
+	test('resolves both indexed addresses and non-indexed integers by name', () => {
+		const args = iface.parseLog(encoded)?.args
+		expect(args?.['owner']).toEqual(target)
+		expect(args?.['value']).toBe(42n)
+	})
+	test('returns the topic placeholder for an indexed string', () => {
+		const label = iface.parseLog(encoded)?.args['label']
+		expect(Indexed.isIndexed(label)).toBe(true)
+		expect(label.hash).toBe(encoded.topics[2])
+	})
+	test('includes unnamed fields by position without replacing Result methods', () => {
+		const args = iface.parseLog(encoded)?.args
+		expect(args?.[3]).toBe(true)
+		expect(args?.toArray()).toHaveLength(4)
 	})
 })

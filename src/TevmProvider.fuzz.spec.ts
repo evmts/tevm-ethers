@@ -455,3 +455,60 @@ describe('against an in-memory Tevm node', () => {
 		timeout,
 	)
 })
+
+it(
+	'checks every topic position even when the transport only returns candidates',
+	async () => {
+		const topic = fc.constantFrom('a', 'b', 'c')
+		const rule = fc.oneof(fc.constant(null), topic, fc.array(topic, { maxLength: 3 }))
+		const word = (value: string) => `0x${value.repeat(64)}`
+		const provider = await TevmProvider.createMemoryProvider({})
+		try {
+			await fc.assert(
+				fc.asyncProperty(
+					fc.array(rule, { maxLength: 4 }),
+					fc.array(fc.array(topic, { maxLength: 4 }), { minLength: 1, maxLength: 8 }),
+					async (filter, rows) => {
+						vectors++
+						const query = filter.map((r) =>
+							r === null ? null : typeof r === 'string' ? word(r.toUpperCase()) : r.map(word),
+						)
+						const expected = rows.flatMap((row, index) => {
+							if (row.length < filter.length) return []
+							for (const [i, value] of row.entries()) {
+								const pattern = filter[i]
+								if (pattern?.length && !pattern.includes(value)) return []
+							}
+							return [index]
+						})
+						const sent: unknown[] = []
+						provider.send = async (method, params) => {
+							if (method === 'eth_chainId') return '0x1'
+							if (method !== 'eth_getLogs') throw new Error(method)
+							sent.push(params)
+							return rows.map((row, index) => ({
+								address: `0x${'11'.repeat(20)}`,
+								blockHash: word('1'),
+								transactionHash: word('2'),
+								blockNumber: '0x1',
+								transactionIndex: '0x0',
+								data: '0x',
+								removed: false,
+								logIndex: toQuantity(index),
+								topics: row.map(word),
+							}))
+						}
+						const logs = await provider.getLogs({ topics: query, fromBlock: 1, toBlock: 1 })
+						expect(logs.map((log) => log.index)).toEqual(expected)
+						expect(sent).toHaveLength(1)
+						expect(JSON.stringify(sent)).not.toContain('null')
+					},
+				),
+				runs(300),
+			)
+		} finally {
+			provider.destroy()
+		}
+	},
+	timeout,
+)

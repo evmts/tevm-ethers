@@ -4,17 +4,8 @@ import type {
 	ExtractAbiEventNames,
 	ExtractAbiFunction,
 	ExtractAbiFunctionNames,
-	GetEventArgs,
 } from '@tevm/utils'
-import type {
-	BaseContract,
-	BlockTag,
-	ContractEventName,
-	ContractTransactionResponse,
-	EventLog,
-	Log,
-	Result,
-} from 'ethers'
+import type { BaseContract, BlockTag, ContractTransactionResponse, EventLog, Indexed, Log, Result } from 'ethers'
 import type { BaseContractMethod } from './BaseContractMethod.js'
 
 type EthersAbiParameter = {
@@ -23,11 +14,11 @@ type EthersAbiParameter = {
 }
 
 type EthersAbiParameterToPrimitiveType<TParameter> = TParameter extends {
-	readonly type: `${infer TType}[${string}]`
+	readonly type: `${infer TType}[${string}]${infer TRest}`
 }
 	? TParameter extends { readonly components: infer TComponents extends readonly EthersAbiParameter[] }
-		? Array<EthersAbiParameterToPrimitiveType<{ readonly type: TType; readonly components: TComponents }>>
-		: Array<EthersAbiParameterToPrimitiveType<{ readonly type: TType }>>
+		? Array<EthersAbiParameterToPrimitiveType<{ readonly type: `${TType}${TRest}`; readonly components: TComponents }>>
+		: Array<EthersAbiParameterToPrimitiveType<{ readonly type: `${TType}${TRest}` }>>
 	: TParameter extends { readonly type: `uint${string}` | `int${string}` | 'uint' | 'int' }
 		? bigint
 		: TParameter extends { readonly type: 'bool' }
@@ -53,9 +44,29 @@ type EthersFunctionOutput<TAbi extends Abi, TFunctionName extends ExtractAbiFunc
 			: Result & TOutputs
 		: never
 
-type EthersEventLog<TAbi extends Abi, TContractEventName extends ExtractAbiEventNames<TAbi>> = EventLog & {
-	args: GetEventArgs<TAbi, TContractEventName>
+// Indexed dynamic values and aggregates have no decoded value in the log.
+type EthersEventValue<TInput> = TInput extends {
+	readonly indexed: true
+	readonly type: 'string' | 'bytes' | 'tuple' | `${string}[${string}]`
 }
+	? Indexed
+	: EthersAbiParameterToPrimitiveType<TInput>
+
+type EventFieldName<TInput> = TInput extends { readonly name: infer TName extends string }
+	? Exclude<TName, '' | keyof unknown[] | 'getValue' | 'toArray' | 'toObject'>
+	: never
+
+type EthersEventLog<TEvent> = TEvent extends { readonly inputs: infer TInputs extends readonly EthersAbiParameter[] }
+	? EventLog & {
+			readonly args: {
+				readonly [K in keyof TInputs]: EthersEventValue<TInputs[K]>
+			} & {
+				readonly [Name in EventFieldName<TInputs[number]>]: EthersEventValue<
+					Extract<TInputs[number], { readonly name: Name }>
+				>
+			}
+		}
+	: never
 
 /**
  * An ethers `BaseContract` with methods and events derived from a const ABI.
@@ -85,31 +96,31 @@ type EthersEventLog<TAbi extends Abi, TContractEventName extends ExtractAbiEvent
  * console.log(logs.length) // 0
  * ```
  */
-export type TypesafeEthersContract<TAbi extends Abi> = BaseContract & {
-	// readonly methods
-	[TFunctionName in ExtractAbiFunctionNames<TAbi, 'pure' | 'view'>]: BaseContractMethod<
-		AbiParametersToPrimitiveTypes<ExtractAbiFunction<TAbi, TFunctionName>['inputs']> & any[],
-		EthersFunctionOutput<TAbi, TFunctionName>,
-		EthersFunctionOutput<TAbi, TFunctionName>
-	>
-} & {
-	// write methods
-	[TFunctionName in ExtractAbiFunctionNames<TAbi, 'nonpayable' | 'payable'>]: BaseContractMethod<
-		AbiParametersToPrimitiveTypes<ExtractAbiFunction<TAbi, TFunctionName>['inputs']> & any[],
-		EthersFunctionOutput<TAbi, TFunctionName>,
-		ContractTransactionResponse
-	>
-} & {
-	// events
-	queryFilter: <
-		TContractEventName extends Omit<ContractEventName, ExtractAbiEventNames<TAbi>> | ExtractAbiEventNames<TAbi>,
-	>(
-		event: TContractEventName,
+export type TypesafeEthersContract<TAbi extends Abi> = {
+	// Match known names before the broad BaseContract overload.
+	queryFilter<TName extends ExtractAbiEventNames<TAbi>>(
+		event: TName,
 		fromBlock?: BlockTag,
 		toBlock?: BlockTag,
-	) => Promise<
+	): Promise<
 		Array<
-			TContractEventName extends ExtractAbiEventNames<TAbi> ? EthersEventLog<TAbi, TContractEventName> : EventLog | Log
+			string extends TName
+				? EventLog | Log
+				: EthersEventLog<Extract<TAbi[number], { readonly type: 'event'; readonly name: TName }>>
 		>
 	>
-}
+} & BaseContract & {
+		// readonly methods
+		[TFunctionName in ExtractAbiFunctionNames<TAbi, 'pure' | 'view'>]: BaseContractMethod<
+			AbiParametersToPrimitiveTypes<ExtractAbiFunction<TAbi, TFunctionName>['inputs']>,
+			EthersFunctionOutput<TAbi, TFunctionName>,
+			EthersFunctionOutput<TAbi, TFunctionName>
+		>
+	} & {
+		// write methods
+		[TFunctionName in ExtractAbiFunctionNames<TAbi, 'nonpayable' | 'payable'>]: BaseContractMethod<
+			AbiParametersToPrimitiveTypes<ExtractAbiFunction<TAbi, TFunctionName>['inputs']>,
+			EthersFunctionOutput<TAbi, TFunctionName>,
+			ContractTransactionResponse
+		>
+	}

@@ -1,6 +1,7 @@
 import type { Abi } from '@tevm/utils'
 import type {
 	Addressable,
+	BaseContract,
 	ContractRunner,
 	Contract as EthersContract,
 	Interface as EthersInterface,
@@ -24,11 +25,13 @@ type TypesafeEthersInterface<TAbi extends Abi> = EthersInterface & { readonly [i
  * console.log(iface.getFunction('totalSupply')?.name) // 'totalSupply'
  * ```
  */
-type TypesafeEthersInterfaceConstructor = {
+type TypesafeEthersInterfaceConstructor = Pick<typeof EthersInterface, 'from'> & {
 	new <TAbi extends Abi>(abi: TAbi): TypesafeEthersInterface<TAbi>
 	new (abi: InterfaceAbi): EthersInterface
 }
 
+/** Instance type of the ethers Interface class. */
+export type Interface = EthersInterface
 export const Interface: TypesafeEthersInterfaceConstructor
 
 /**
@@ -44,7 +47,7 @@ export const Interface: TypesafeEthersInterfaceConstructor
  * console.log((await contract.totalSupply.populateTransaction()).data) // '0x18160ddd'
  * ```
  */
-type TypesafeEthersContractConstructor = {
+type TypesafeEthersContractConstructor = Pick<typeof BaseContract, 'from' | 'buildClass'> & {
 	new <TAbi extends Abi>(
 		target: string | Addressable,
 		abi: TypesafeEthersInterface<TAbi> | TAbi,
@@ -59,4 +62,6 @@ type TypesafeEthersContractConstructor = {
 	): EthersContract
 }
 
+/** Instance type of the ethers Contract class. */
+export type Contract = EthersContract
 export const Contract: TypesafeEthersContractConstructor

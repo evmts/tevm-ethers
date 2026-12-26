@@ -16,7 +16,7 @@ import type { ContractMethodArgs } from './ContractMethodArgs.js'
  * const provider = await TevmProvider.createMemoryProvider({})
  * const token = new Contract('0x0000000000000000000000000000000000000001', abi, provider)
  *
- * const transfer: BaseContractMethod<[string, bigint], boolean> = token.transfer
+ * const transfer: BaseContractMethod<[`0x${string}`, bigint], boolean> = token.transfer
  * console.log(transfer.name) // 'transfer'
  * ```
  */

@@ -120,14 +120,14 @@ const abi = [
 const provider = await TevmProvider.createMemoryProvider({})
 const token = new Contract('0x0000000000000000000000000000000000000001', abi, provider)
 
-const transfer: BaseContractMethod<[string, bigint], boolean> = token.transfer
+const transfer: BaseContractMethod<[`0x${string}`, bigint], boolean> = token.transfer
 console.log(transfer.name) // 'transfer'
 ```
 
 ## `ContractMethodArgs<A>`
 
 ```ts
-type ContractMethodArgs<A extends ReadonlyArray<any>> = [...A, Overrides] | A
+type ContractMethodArgs<A extends readonly unknown[]> = [...A, Overrides] | [...A]
 ```
 
 The argument tuple a contract method accepts: the ABI-derived arguments, optionally followed by an

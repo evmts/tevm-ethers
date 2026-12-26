@@ -246,6 +246,30 @@ export class TevmProvider extends JsonRpcApiProvider {
 	}
 
 	/**
+	 * Tevm next.149 rejects null topics and its receipt manager checks only the first
+	 * position. Send the longest concrete prefix, then verify every position on the
+	 * returned logs, including the ones after a wildcard. Leave raw RPC forwarding alone.
+	 *
+	 * @override
+	 * @param {import('ethers').Filter | import('ethers').FilterByBlockHash} filter
+	 * @returns {Promise<import('ethers').Log[]>}
+	 */
+	async getLogs(filter) {
+		const rules = (filter.topics ?? []).map((topic) =>
+			topic === null ? [] : (Array.isArray(topic) ? topic : [topic]).map((value) => value.toLowerCase()),
+		)
+		const wildcard = rules.findIndex((rule) => rule.length === 0)
+		const candidateFilter = wildcard < 0 ? filter : { ...filter, topics: filter.topics?.slice(0, wildcard) ?? [] }
+		const logs = await super.getLogs(candidateFilter)
+		return logs.filter((log) =>
+			rules.every((rule, index) => {
+				const actual = log.topics[index]
+				return actual !== undefined && (rule.length === 0 || rule.includes(actual.toLowerCase()))
+			}),
+		)
+	}
+
+	/**
 	 * Sends a request using the EIP-1193 calling convention.
 	 * @type {import('ethers').Eip1193Provider['request']}
 	 */

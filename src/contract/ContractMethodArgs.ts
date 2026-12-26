@@ -15,4 +15,4 @@ import type { Overrides } from 'ethers'
  * console.log(withoutOverrides.length, withOverrides.length) // 2 3
  * ```
  */
-export type ContractMethodArgs<A extends ReadonlyArray<any>> = [...A, Overrides] | A
+export type ContractMethodArgs<A extends readonly unknown[]> = [...A, Overrides] | [...A]
