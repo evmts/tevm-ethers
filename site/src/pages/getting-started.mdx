@@ -10,22 +10,54 @@ description: Install @tevm/ethers and create your first in-memory ethers provide
 `@tevm/ethers` is published to npm as [`@tevm/ethers`](https://www.npmjs.com/package/@tevm/ethers).
 `ethers`, `tevm`, and `viem` are **peer dependencies** so your application picks the versions.
 
+For a fresh project, keep `@ethereumjs/vm` and `@ethereumjs/evm` on the
+compatible pair used by this workspace. With the Tevm versions below,
+10.2.0 can cause an `EOFContainer` import error, and pinning only the EVM
+can leave the VM looking for `txExceedsAvailableBlockGas8037`.
+
+Before installing with pnpm 12, merge these settings into
+`pnpm-workspace.yaml`. This also allows esbuild's installation script.
+
+```yaml
+overrides:
+  "@ethereumjs/vm": 10.1.2
+  "@ethereumjs/evm": 10.1.2
+allowBuilds:
+  esbuild: true
+```
+
+For npm or Bun, put the two pins in `package.json` under `overrides`.
+For Yarn, use `resolutions`. With Bun also pin `@tevm/actions` to
+`1.0.0-next.149` to avoid a missing `NoSignerAvailableError` export.
+Here is the Bun configuration for a fresh project.
+
+```json
+{
+  "type": "module",
+  "overrides": {
+    "@ethereumjs/vm": "10.1.2",
+    "@ethereumjs/evm": "10.1.2",
+    "@tevm/actions": "1.0.0-next.149"
+  }
+}
+```
+
 :::code-group
 
 ```bash [pnpm]
-pnpm add @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
+pnpm add @tevm/ethers@1.0.0-next.148 ethers@6 tevm@1.0.0-next.149 viem@2.46.0
 ```
 
 ```bash [npm]
-npm install @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
+npm install @tevm/ethers@1.0.0-next.148 ethers@6 tevm@1.0.0-next.149 viem@2.46.0
 ```
 
 ```bash [yarn]
-yarn add @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
+yarn add @tevm/ethers@1.0.0-next.148 ethers@6 tevm@1.0.0-next.149 viem@2.46.0
 ```
 
 ```bash [bun]
-bun add @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
+bun add @tevm/ethers@1.0.0-next.148 ethers@6 tevm@1.0.0-next.149 viem@2.46.0
 ```
 
 :::
@@ -38,9 +70,13 @@ bun add @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
 | `tevm`          | `>=1.0.0-next.149 <2`    | Use the Tevm 1.x line.                                  |
 | `viem`          | `>=2.37.9 <=2.46.0`      | Pinned upper bound: current Tevm packages reference chain definitions removed after viem 2.46.0. |
 
-Use Node 26; the package is ESM-first and also ships a CommonJS build.
+This checkout supports Node.js `^24.24.0` or `^26.15.1` and declares pnpm
+`^12.30.1`. It ships both ESM and CommonJS builds.
 
 ## Your first provider
+
+Save this as `provider.ts` and run `node provider.ts` in an ESM project.
+The provider runs in memory, so you don't need an RPC endpoint.
 
 ```ts twoslash
 // @noErrors
@@ -50,18 +86,32 @@ const provider = await TevmProvider.createMemoryProvider({
 	miningConfig: { type: 'auto' },
 })
 
-const chainId = await provider.send('eth_chainId', [])
-const blockNumber = await provider.getBlockNumber()
-
-console.log({ chainId, blockNumber }) // { chainId: '0x384', blockNumber: 0 }
+const reportError = (error: unknown) => console.error(error)
+try {
+	await provider.on('error', reportError)
+	const chainId = await provider.send('eth_chainId', [])
+	const blockNumber = await provider.getBlockNumber()
+	console.log({ chainId, blockNumber }) // { chainId: '0x384', blockNumber: 0 }
+} finally {
+	await provider.off('error', reportError)
+	provider.destroy()
+}
 ```
 
 `createMemoryProvider` creates a fresh in-memory Tevm node and wraps it in an ethers provider. The
 default chain id is `900` (`0x384`), the Tevm default devnet chain.
+In ethers v6, `on` and `off` are asynchronous. Await registration before the
+first request and remove the same listener when finished. Call `destroy()`
+once you're done with the provider.
 
 ## Reading a balance and sending a transaction
 
-Tevm ships prefunded accounts, so you can sign and send a real transaction immediately.
+The next example imports Tevm's prefunded test accounts. Add the package
+directly to your project so it resolves with pnpm.
+
+```bash
+pnpm add @tevm/utils@1.0.0-next.148
+```
 
 ```ts twoslash
 // @noErrors
@@ -91,6 +141,12 @@ resolves without any extra step. Without it, mine manually with `await provider.
 
 ## Reusing an existing Tevm node
 
+Install the additional imports for the node examples.
+
+```bash
+pnpm add @tevm/node@1.0.0-next.148 @tevm/decorators@1.0.0-next.148
+```
+
 If you already created a Tevm node, pass it straight to the constructor rather than creating a
 second EVM. The node must be extended with `tevmActions()` and `tevmSend()` — that is exactly what
 `createMemoryProvider` does internally.
@@ -102,10 +158,12 @@ import { tevmActions, tevmSend } from '@tevm/decorators'
 import { createTevmNode } from '@tevm/node'
 
 const node = createTevmNode().extend(tevmActions()).extend(tevmSend())
+await node.ready()
 
 const provider = new TevmProvider(node)
 
 console.log(await provider.getBlockNumber()) // 0
+provider.destroy()
 ```
 
 A viem `MemoryClient` from `tevm` exposes its node at `client.transport.tevm`, so you can share one
@@ -123,6 +181,7 @@ await client.tevmReady()
 const provider = new TevmProvider(client.transport.tevm.extend(tevmActions()).extend(tevmSend()))
 
 console.log(await provider.getBlockNumber()) // 0
+provider.destroy()
 ```
 
 ## Next steps
