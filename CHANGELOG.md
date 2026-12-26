@@ -1,5 +1,13 @@
 # @tevm/ethers
 
+## 1.0.1
+
+### Patch Changes
+
+- [`8852cb1`](https://github.com/evmts/tevm-ethers/commit/8852cb13a4cb68776b9bd556944768735a9d93d8) Thanks [@roninjin10](https://github.com/roninjin10)! - Export the documented contract helper types in ESM and CommonJS declarations. Expose the ethers Contract and Interface instance types and static methods. Preserve argument checking with overrides, decoded event fields for named queries, and nested array dimensions in method results.
+  
+  Support wildcard queries and respect all indexed event filters in order in TevmProvider.getLogs and Contract.queryFilter.
+
 ## 1.0.0
 
 ### Patch Changes
