@@ -86,7 +86,7 @@ console.log(request.data) // ABI-encoded balanceOf calldata
 
 ## Development
 
-This repository uses Node 26 and pnpm 12.
+For development, use Node.js 26.15.1 from `.nvmrc` and pnpm 12.30.1 from `package.json`. The package supports Node.js `^24.24.0 || ^26.15.1`.
 
 ```sh
 pnpm install --frozen-lockfile
