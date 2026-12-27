@@ -6,3 +6,5 @@ export const MANAGERS = {
 	yarn: `yarn add ${packages}`,
 	bun: `bun add ${packages}`,
 } as const
+
+export const DEFAULT_MANAGER = 'pnpm' satisfies keyof typeof MANAGERS

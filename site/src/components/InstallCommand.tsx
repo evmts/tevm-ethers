@@ -1,12 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { MANAGERS } from './installCommands'
+import { DEFAULT_MANAGER, MANAGERS } from './installCommands'
 
 type Manager = keyof typeof MANAGERS
 
 export function InstallCommand() {
-	const [manager, setManager] = useState<Manager>('pnpm')
+	const [manager, setManager] = useState<Manager>(DEFAULT_MANAGER)
 
 	return (
 		<span className="tevm-install">
