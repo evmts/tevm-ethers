@@ -47,6 +47,20 @@ theorem filter_exact (rs : List Rule) (logs : List (List Nat)) :
     · simp [List.filter, ok, prefix_complete rs xs ok, ih]
     · by_cases pre : accepts (concrete rs) xs = true <;> simp [List.filter, ok, pre, ih]
 
+/-- After every rule has a position, extra topics cannot change either verdict. -/
+theorem accepts_ignores_extra_topics (rs : List Rule) (xs ys : List Nat)
+    (hlen : rs.length ≤ xs.length) :
+    accepts rs (xs ++ ys) = accepts rs xs := by
+  induction rs generalizing xs with
+  | nil => rfl
+  | cons r rs ih =>
+    cases xs with
+    | nil => simp at hlen
+    | cons x xs =>
+      simp only [List.cons_append, accepts]
+      rw [ih xs (Nat.le_of_succ_le_succ hlen)]
+
+#audit_proof accepts_ignores_extra_topics
 #audit_proof wildcard_keeps_suffix
 #audit_proof positional_match
 #audit_proof enough_topics

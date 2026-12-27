@@ -208,6 +208,64 @@ for (const [target, ids] of await sample(routing)) {
 	add('X', `X ${target} ${ids.length ? ids.join(',') : '-'}`, expected)
 }
 
+// G: compare the concrete RPC prefix and the final positional match independently.
+// Return one candidate even when the transport would normally exclude it.
+const topicId = fc.integer({ min: 10, max: 12 })
+const positions = fc.array(fc.array(topicId, { maxLength: 3 }), { maxLength: 4 })
+const topicWord = (id) => `0x${id.toString(16).repeat(64)}`
+const topicProvider = new TevmProvider({
+	send: chainId,
+	sendBulk: async (requests) => Promise.all(requests.map(chainId)),
+})
+try {
+	const boundaries = [
+		[[], []],
+		[[[]], []],
+		[
+			[[10], [], [11, 12]],
+			[10, 10, 11, 12],
+		],
+		[
+			[[10], [], [11, 12]],
+			[10, 10, 10, 12],
+		],
+	]
+	for (const [rules, topics] of [
+		...boundaries,
+		...(await sample(fc.tuple(positions, fc.array(topicId, { maxLength: 4 })))),
+	]) {
+		const query = rules.map((r) => {
+			if (!r.length) return null
+			if (r.length === 1) return `0x${topicWord(r[0]).slice(2).toUpperCase()}`
+			return r.map(topicWord)
+		})
+		let prefix
+		topicProvider.send = async (method, params) => {
+			if (method === 'eth_chainId') return '0x1'
+			if (method !== 'eth_getLogs' || prefix !== undefined) throw new Error(`Unexpected call: ${method}`)
+			prefix = params[0].topics?.length ?? 0
+			return [
+				{
+					address: `0x${'11'.repeat(20)}`,
+					blockHash: topicWord(1),
+					transactionHash: topicWord(2),
+					blockNumber: '0x1',
+					transactionIndex: '0x0',
+					data: '0x',
+					removed: false,
+					logIndex: '0x0',
+					topics: topics.map(topicWord),
+				},
+			]
+		}
+		const logs = await topicProvider.getLogs({ topics: query, fromBlock: 1, toBlock: 1 })
+		const encoded = rules.map((r) => r.join(',') || '*').join(':') || '-'
+		add('G', `G ${encoded} ${topics.join(',') || '-'}`, `${prefix}:${logs.length}`)
+	}
+} finally {
+	topicProvider.destroy()
+}
+
 // T / F: int256 words, through ethers' maths and through the exported Interface.
 const signed = fc.oneof(
 	fc.bigInt({ min: -(2n ** 255n), max: 2n ** 255n - 1n }),

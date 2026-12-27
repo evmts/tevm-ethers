@@ -17,6 +17,9 @@
     D <max> <n>               -> comma-separated batch sizes for `n` queued requests, `-` if none
     X <target> <ids>          -> index of the response ethers selects, or `missing`;
                                  `<ids>` is comma-separated, `-` for an empty array
+    G <rules> <topics>        -> concrete prefix length and match bit, separated by a colon
+                                 rules use colon-separated positions, comma-separated alternatives,
+                                 * for wildcard and - for no positions. Topics use the <ids> syntax.
     T <int>                   -> 64-digit int256 word, or `range`
     F <hex64>                 -> signed decimal value of an int256 word
     L <n>                     -> padded length of an `n`-byte dynamic payload
@@ -25,6 +28,7 @@ import TevmEthersSpec.ClientResolution
 import TevmEthersSpec.SendFraming
 import TevmEthersSpec.Quantity
 import TevmEthersSpec.AbiWord
+import TevmEthersSpec.LogTopics
 
 namespace TevmEthersSpec
 namespace Oracle
@@ -61,6 +65,11 @@ def bool? : List Char → Option Bool
 
 def natList? (cs : List Char) : Option (List Nat) :=
   if cs = ['-'] then some [] else (splitOn ',' cs).mapM nat?
+
+def rules? (cs : List Char) : Option (List LogTopics.Rule) :=
+  if cs = ['-'] then some []
+  else (splitOn ':' cs).mapM fun r =>
+    if r = ['*'] then some [] else (splitOn ',' r).mapM nat?
 
 def text (cs : List Char) : String := String.ofList cs
 
@@ -120,6 +129,11 @@ def answer (tokens : List (List Char)) : String :=
       | .resolved i => toString i
       | .rpcError i => toString i
       | .missing => "missing"
+    | _, _ => bad
+  | [['G'], rules, topics] =>
+    match rules? rules, natList? topics with
+    | some rs, some xs =>
+      toString (LogTopics.concrete rs).length ++ ":" ++ (if LogTopics.accepts rs xs then "1" else "0")
     | _, _ => bad
   | [['T'], x] =>
     match int? x with
