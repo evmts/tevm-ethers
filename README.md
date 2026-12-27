@@ -20,6 +20,26 @@ pnpm add @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
 
 `ethers`, `tevm`, and `viem` are peer dependencies, so applications choose the versions they use. The current published Tevm packages require viem 2.46.0 or earlier because they reference chain definitions removed in later viem releases.
 
+### npm compatibility with Tevm 1.0.0-next.149
+
+If importing `@tevm/ethers` fails with a missing `EOFContainer` export, check
+`npm ls @evmts/zevm @ethereumjs/evm`. The `@evmts/zevm@0.0.0` dependency imports
+that symbol, which `@ethereumjs/evm@10.2.0` no longer exports. Add this override
+to the application’s root `package.json` and run `npm install` again.
+
+```json
+{
+  "overrides": {
+    "@evmts/zevm@0.0.0": {
+      "@ethereumjs/evm": "10.1.2"
+    }
+  }
+}
+```
+
+The override applies only to that ZEVM version. Other consumers, including
+`@ethereumjs/vm`, can still install their own compatible EVM versions.
+
 ## In-memory provider
 
 ```ts
