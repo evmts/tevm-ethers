@@ -521,3 +521,155 @@ it(
 	},
 	timeout,
 )
+
+describe('adapter boundary invariants', () => {
+	const request = (id: number): JsonRpcPayload => ({ id, method: 'probe', params: [], jsonrpc: '2.0' })
+	const ids = fc.array(fc.nat(), { minLength: 1, maxLength: 16 })
+
+	it(
+		'preserves defined JSON error data without copying nested values',
+		async () => {
+			await fc.assert(
+				fc.asyncProperty(fc.nat(), fc.integer(), fc.string(), fc.jsonValue(), async (id, code, message, data) => {
+					vectors++
+					const provider = new TevmProvider({
+						send: (req: JsonRpcPayload) =>
+							req.method === 'eth_chainId' ? answerChainId(req) : Promise.reject({ code, message, data }),
+						sendBulk: async () => [],
+					} as never)
+					try {
+						const [reply] = await provider._send(request(id))
+						expect(reply).toStrictEqual({ id, method: 'probe', jsonrpc: '2.0', error: { code, message, data } })
+						expect(reply && 'error' in reply && reply.error.data).toBe(data)
+					} finally {
+						provider.destroy()
+					}
+				}),
+				runs(100),
+			)
+		},
+		timeout,
+	)
+
+	it(
+		'forwards out-of-order mixed bulk responses without normalizing their sequence',
+		async () => {
+			await fc.assert(
+				fc.asyncProperty(ids, async (values) => {
+					vectors++
+					const batch = values.map(request)
+					const replies = values
+						.map((id, index) =>
+							index % 2 === 0 ? { id, result: index } : { id, error: { code: -32000, message: String(index) } },
+						)
+						.reverse()
+					const provider = new TevmProvider({
+						send: answerChainId,
+						sendBulk: async (received: JsonRpcPayload[]) => {
+							expect(received).toBe(batch)
+							return replies
+						},
+					} as never)
+					try {
+						expect(await provider._send(batch)).toBe(replies)
+					} finally {
+						provider.destroy()
+					}
+				}),
+				runs(100),
+			)
+		},
+		timeout,
+	)
+
+	it(
+		'propagates a bulk rejection by identity without retrying individual requests',
+		async () => {
+			await fc.assert(
+				fc.asyncProperty(ids, fc.jsonValue(), async (values, data) => {
+					vectors++
+					const failure = { data }
+					const attempts: string[] = []
+					const provider = new TevmProvider({
+						send: (req: JsonRpcPayload) => {
+							if (req.method !== 'eth_chainId') attempts.push(req.method)
+							return answerChainId(req)
+						},
+						sendBulk: () => {
+							attempts.push('bulk')
+							throw failure
+						},
+					} as never)
+					try {
+						await expect(provider._send(values.map(request))).rejects.toBe(failure)
+						expect(attempts).toEqual(['bulk'])
+					} finally {
+						provider.destroy()
+					}
+				}),
+				runs(80),
+			)
+		},
+		timeout,
+	)
+
+	it(
+		'preserves named EIP-1193 params across overlapping calls',
+		async () => {
+			const provider = new TevmProvider({
+				send: (req: JsonRpcPayload) =>
+					req.method === 'eth_chainId' ? answerChainId(req) : { id: req.id, result: req.params },
+				sendBulk: async () => [],
+			} as never)
+			try {
+				const params = fc.record({ address: fc.string(), options: fc.jsonValue() })
+				await fc.assert(
+					fc.asyncProperty(fc.array(params, { minLength: 2, maxLength: 6 }), async (inputs) => {
+						vectors++
+						const replies = await Promise.all(inputs.map((params) => provider.request({ method: 'probe', params })))
+						expect(replies).toStrictEqual(inputs)
+					}),
+					runs(80),
+				)
+			} finally {
+				provider.destroy()
+			}
+		},
+		timeout,
+	)
+
+	it(
+		'sends exactly the concrete prefix despite arbitrary suffix constraints',
+		async () => {
+			const sent: unknown[] = []
+			const provider = new TevmProvider({
+				send: (req: JsonRpcPayload) => {
+					if (req.method === 'eth_chainId') return answerChainId(req)
+					sent.push(req.params)
+					return { id: req.id, result: [] }
+				},
+				sendBulk: async () => [],
+			} as never)
+			try {
+				const word = fc.nat().map((n) => `0x${n.toString(16).padStart(64, '0')}`)
+				const prefix = fc.array(word, { maxLength: 2 })
+				const suffix = fc.oneof(word, fc.array(word, { maxLength: 3 }))
+				await fc.assert(
+					fc.asyncProperty(prefix, fc.boolean(), suffix, fc.nat(10000), async (pre, empty, post, block) => {
+						vectors++
+						sent.length = 0
+						const topics = [...pre, empty ? [] : null, post]
+						await provider.getLogs({ fromBlock: block, toBlock: block + 1, topics })
+						// Ethers omits the topics field for a fully unconstrained prefix.
+						const range = { fromBlock: toQuantity(block), toBlock: toQuantity(block + 1) }
+						expect(sent).toEqual([[pre.length ? { ...range, topics: pre } : range]])
+					}),
+					runs(120),
+				)
+			} finally {
+				provider.destroy()
+			}
+		},
+		timeout,
+	)
+})

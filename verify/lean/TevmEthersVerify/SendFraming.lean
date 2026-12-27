@@ -34,6 +34,47 @@ def BulkFaithful (b : Backend) (rs : List Request) : Prop :=
 
 /-! ### `_send` framing -/
 
+/-- A duplicate response cannot replace the first matching answer. -/
+theorem demux_first (r : Response) (tail : List Response) :
+    demux (r :: tail) r.id = some r := by
+  simp [demux]
+
+/-- Interleaved responses belonging to other callers are transparent. -/
+theorem demux_skip_foreign (pre tail : List Response) (id : Nat)
+    (h : ∀ r ∈ pre, r.id ≠ id) : demux (pre ++ tail) id = demux tail id := by
+  have empty : pre.filter (fun r => r.id == id) = [] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro r hr
+    simpa using h r hr
+  simp [demux, empty]
+
+/-- A returned error is delivered with its original payload, even when a
+    later response for the same id would succeed. -/
+theorem settle_first_error (id value : Nat) (tail : List Response) :
+    settle (⟨id, true, value⟩ :: tail) id = .rpcError value := by
+  simp [settle, demux]
+
+/-- A wrong-id response to a singleton cannot settle the originating caller. -/
+theorem misrouted_single (b : Backend) (r : Request) (x : Response)
+    (sent : b.send r = some x) (foreign : x.id ≠ r.id) :
+    settle (frame b (.single r)) r.id = .missing := by
+  simp [settle, demux, frame, answer, sent, foreign]
+
+/-- Splitting a queue does not change ids when the second queue resumes the counter. -/
+theorem stamp_append (ms ns : List Nat) (next : Nat) :
+    stamp next (ms ++ ns) = stamp next ms ++ stamp (next + ms.length) ns := by
+  induction ms generalizing next with
+  | nil => simp [stamp]
+  | cons m ms ih =>
+    simp only [List.cons_append, stamp, ih, List.length_cons]
+    rw [show next + 1 + ms.length = next + (ms.length + 1) by omega]
+
+#audit_proof demux_first
+#audit_proof demux_skip_foreign
+#audit_proof settle_first_error
+#audit_proof misrouted_single
+#audit_proof stamp_append
+
 /-- A single payload always comes back as a one-element array, which is the shape
     ethers requires from `_send`. -/
 theorem frame_single_length (b : Backend) (r : Request) :
