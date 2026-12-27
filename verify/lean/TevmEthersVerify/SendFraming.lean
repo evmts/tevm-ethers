@@ -270,6 +270,27 @@ theorem failing_delivers_error (q : List Request) :
     ∀ r ∈ q, ∃ c ∈ drain 1 q, r ∈ c ∧ deliver failing c r = some (thrown r) :=
   provider_delivers_exact_response failing failing_idPreserving q
 
+theorem failing_bulkFaithful (rs : List Request) : BulkFaithful failing rs := by
+  intro y
+  constructor
+  · intro hy
+    obtain ⟨r, hr, hry⟩ := List.mem_map.mp hy
+    exact ⟨r, hr, hry.symm⟩
+  · rintro ⟨r, hr, hry⟩
+    apply List.mem_map.mpr
+    exact ⟨r, hr, hry.symm⟩
+
+/-- Every stamped request in a failing batch settles with the synthesized handler error. -/
+theorem failing_batch_settles_each_error (ms : List Nat) (next : Nat) :
+    ∀ r ∈ stamp next ms,
+      settle (frame failing (.batch (stamp next ms))) r.id = .rpcError 0 := by
+  intro r hr
+  have hroute := demux_batch failing failing_idPreserving (stamp next ms)
+    (stamp_unique ms next) (failing_bulkFaithful (stamp next ms)) r hr
+  unfold settle
+  rw [hroute]
+  rfl
+
 theorem echo_bulkFaithful (rs : List Request) : BulkFaithful echo rs := by
   intro y
   constructor
@@ -312,6 +333,8 @@ theorem reversed_batch_delivers (ms : List Nat) (next : Nat) :
 #audit_proof thrown_send_isolated
 #audit_proof failing_idPreserving
 #audit_proof failing_delivers_error
+#audit_proof failing_bulkFaithful
+#audit_proof failing_batch_settles_each_error
 #audit_proof demux_of_unique
 #audit_proof demux_missing
 #audit_proof settle_missing

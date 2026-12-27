@@ -222,9 +222,10 @@ describe('TevmProvider.createMemoryProvider with a fork', () => {
 		expect(readsOfStore()).toBe(afterFirstRead)
 	})
 
-	it('restores a dumped fork into a provider that has no upstream', async () => {
+	it('restores the latest fork writes and untouched upstream fields without an upstream', async () => {
 		const source = await createFork(createUpstream())
 		await source.tevm.setAccount({ address: store, balance: 5n, stateDiff: { [slotKey(0)]: slotKey(77) } })
+		await source.tevm.setAccount({ address: store, balance: 6n, stateDiff: { [slotKey(0)]: slotKey(88) } })
 		const { state } = await source.tevm.dumpState()
 
 		const restored = await TevmProvider.createMemoryProvider({})
@@ -232,8 +233,8 @@ describe('TevmProvider.createMemoryProvider with a fork', () => {
 		await restored.tevm.loadState({ state })
 
 		// The balance and slot were written locally; the nonce and bytecode were only ever upstream.
-		expect(await restored.getBalance(store)).toBe(5n)
-		expect(await new Contract(store, storeAbi, restored).value()).toBe(77n)
+		expect(await restored.getBalance(store)).toBe(6n)
+		expect(await new Contract(store, storeAbi, restored).value()).toBe(88n)
 		expect(await restored.getTransactionCount(store)).toBe(9)
 	})
 })
