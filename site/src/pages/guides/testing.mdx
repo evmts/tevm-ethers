@@ -11,9 +11,12 @@ provider or signer.
 
 ## Setup
 
+For a fresh project, first add the [required dependency overrides](/getting-started#install).
+
 ```bash
 pnpm add -D vitest
-pnpm add @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
+pnpm add @tevm/ethers@1.0.0-next.148 ethers@6 tevm@1.0.0-next.149 viem@2.46.0
+pnpm add @tevm/utils@1.0.0-next.148 @tevm/contract@1.0.1
 ```
 
 ```ts twoslash
@@ -125,8 +128,9 @@ describe('ERC20', () => {
 
 ## Forked tests without repeated RPC cost
 
-Fork once, dump the state, and reload it in each test. After the first run nothing touches the
-network.
+Fork once per run, dump the state, and reload it in each test. Only `beforeAll` uses the network.
+The snapshot lives in memory, so each new run forks again. To reuse it across runs,
+[save it to disk](/guides/tevm-actions#persisting-and-restoring-state).
 
 ```ts twoslash
 // @noErrors
@@ -134,8 +138,10 @@ import { TevmProvider } from '@tevm/ethers'
 import { http } from 'viem'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-describe('forked mainnet', () => {
+describe('forked Optimism', () => {
+	const account = `0x${'42'.repeat(20)}` as const
 	let snapshot: Awaited<ReturnType<TevmProvider['tevm']['dumpState']>>
+	let expectedBalance: bigint
 	let provider: TevmProvider
 
 	beforeAll(async () => {
@@ -146,19 +152,24 @@ describe('forked mainnet', () => {
 			},
 		})
 
-		// Touch the state the tests need so it is captured in the dump.
-		await source.getBalance('0x0000000000000000000000000000000000000001')
-
-		snapshot = await source.tevm.dumpState()
+		try {
+			// Add one wei locally so a missing account cannot pass as a zero balance.
+			expectedBalance = (await source.getBalance(account)) + 1n
+			await source.tevm.setAccount({ address: account, balance: expectedBalance })
+			snapshot = await source.tevm.dumpState()
+		} finally {
+			source.destroy()
+		}
 	})
 
 	beforeEach(async () => {
 		provider = await TevmProvider.createMemoryProvider({ miningConfig: { type: 'auto' } })
 		await provider.tevm.loadState({ state: snapshot.state })
+		return () => provider.destroy()
 	})
 
-	it('sees forked balances', async () => {
-		expect(typeof (await provider.getBalance('0x0000000000000000000000000000000000000001'))).toBe('bigint')
+	it('restores the funded account', async () => {
+		expect(await provider.getBalance(account)).toBe(expectedBalance)
 	})
 })
 ```

@@ -122,10 +122,11 @@ With a const ABI, `queryFilter('Transfer')` gives you both `args.value` and `arg
 `bigint`. Indexed strings, dynamic bytes, arrays and tuples are represented by ethers
 `Indexed` objects. A wildcard query returns the broader `EventLog | Log` type.
 
-`TevmProvider.getLogs` checks all indexed positions, including those after a wildcard.
-It requests the concrete prefix before the first wildcard and checks the remaining positions
-locally. Use smaller block ranges if that prefix matches more logs than the backend can return.
-Raw JSON-RPC requests still use the backend's own filter behavior.
+The Getting Started version (`1.0.0-next.148`) inherits ethers' filtering behavior.
+On `main`, [`TevmProvider.getLogs`](/api/tevm-provider) checks all indexed positions,
+including those after a wildcard. Use smaller block ranges if the topics before the first
+wildcard match more logs than the backend can return. Raw JSON-RPC requests still use
+the backend's own filter behavior.
 
 ## `Interface`
 

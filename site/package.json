@@ -5,6 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vocs dev",
+		"test": "node --test test/docs-check.mjs",
 		"build": "vocs build",
 		"build:app": "vocs build",
 		"preview": "vocs preview"
