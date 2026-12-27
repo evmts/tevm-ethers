@@ -106,7 +106,9 @@ GitHub requires maintainer approval for checks on pull requests created by `GITH
 
 ## Verification, testing, safety audit, and benchmarks
 
-Every number in this section comes from one run of the full gate suite in a 4-vCPU Linux container (Node v26.5.0, Lean 4.35.0, Z3 4.8.12) on 2026-12-06. The workflows named in the last column reproduce them.
+The table and benchmark results below record a historical run of the full gate suite in a 4-vCPU Linux container (Node v26.5.0, Lean 4.35.0, Z3 4.8.12) on 2026-12-06. The workflows in the last column run the checks against current source.
+
+The current audit covers 24 scopes and 83 operations in 10 files. The property tests configure 3,100 default cases, including 300 log filter cases. Run `pnpm audit:safety` and `pnpm test:fuzz` to check this checkout.
 
 | Gate | What it checks | Result | Workflow |
 | --- | --- | --- | --- |

@@ -8,6 +8,11 @@ theorem wildcard_keeps_suffix (rs : List Rule) (x : Nat) (xs : List Nat) :
     accepts ([] :: rs) (x :: xs) = accepts rs xs := by
   simp [accepts]
 
+theorem undefined_matches_null (rs : List Rule) (xs : List Nat) :
+    concrete (normalize .absent :: rs) = [] ∧
+    accepts (normalize .absent :: rs) xs = accepts (normalize .nullValue :: rs) xs := by
+  constructor <;> rfl
+
 theorem positional_match (r : Rule) (rs : List Rule) (x : Nat) (xs : List Nat) :
     accepts (r :: rs) (x :: xs) = true ↔
       (r = [] ∨ x ∈ r) ∧ accepts rs xs = true := by
@@ -62,6 +67,7 @@ theorem accepts_ignores_extra_topics (rs : List Rule) (xs ys : List Nat)
 
 #audit_proof accepts_ignores_extra_topics
 #audit_proof wildcard_keeps_suffix
+#audit_proof undefined_matches_null
 #audit_proof positional_match
 #audit_proof enough_topics
 #audit_proof prefix_complete

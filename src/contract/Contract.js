@@ -2,7 +2,7 @@ import { Contract as EthersContract, Interface as EthersInterface } from 'ethers
 
 /**
  * A drop-in replacement for the ethers [`Interface`](https://docs.ethers.org/v6/api/abi/#Interface)
- * class that preserves the const ABI in its `fragments` property.
+ * class that preserves the const ABI through a type-only brand. Its `fragments` are standard ethers fragments.
  *
  * It is the same runtime value as `ethers.Interface` — only the type is narrowed — so there is no
  * behavioral difference and no code generation step.

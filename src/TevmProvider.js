@@ -32,8 +32,8 @@ const resolveTevmNode = (client) => {
 /**
  * Converts an exception thrown by the node's `send` into the JSON-RPC error response for `payload`.
  *
- * The mapping is the one the node's own `sendBulk` applies to a failed batch entry (`code` from the
- * thrown value, `-32000` when it has none), so a request fails the same way alone and in a batch.
+ * Match the node's `sendBulk` fallback code and message. Preserve defined error data
+ * on the single-request path so ethers can decode contract reverts.
  * The response always carries the request id, which is what lets ethers route it to that request.
  *
  * @param {import('ethers').JsonRpcPayload} payload The request that failed.
@@ -44,7 +44,11 @@ const toJsonRpcError = (payload, reason) => ({
 	id: payload.id,
 	method: payload.method,
 	jsonrpc: '2.0',
-	error: { code: reason?.code ?? -32000, message: reason?.message ?? 'UnexpectedRequestError' },
+	error: {
+		code: reason?.code ?? -32000,
+		message: reason?.message ?? 'UnexpectedRequestError',
+		...(reason?.data === undefined ? {} : { data: reason.data }),
+	},
 })
 
 /**
@@ -255,8 +259,10 @@ export class TevmProvider extends JsonRpcApiProvider {
 	 * @returns {Promise<import('ethers').Log[]>}
 	 */
 	async getLogs(filter) {
-		const rules = (filter.topics ?? []).map((topic) =>
-			topic === null ? [] : (Array.isArray(topic) ? topic : [topic]).map((value) => value.toLowerCase()),
+		const rules = Array.from(filter.topics ?? [], (topic) =>
+			topic === null || topic === undefined
+				? []
+				: (Array.isArray(topic) ? topic : [topic]).map((value) => value.toLowerCase()),
 		)
 		const wildcard = rules.findIndex((rule) => rule.length === 0)
 		const candidateFilter = wildcard < 0 ? filter : { ...filter, topics: filter.topics?.slice(0, wildcard) ?? [] }
@@ -285,9 +291,9 @@ export class TevmProvider extends JsonRpcApiProvider {
 	 * @type {import('ethers').JsonRpcApiProvider['_send']}
 	 * Never throws for a single payload: a method-level failure reported by the node is returned as a
 	 * JSON-RPC error object, and an exception thrown by the node's handler is converted to one
-	 * (`code` from the thrown value, `-32000` when it has none), exactly as the node does for a batch
-	 * entry. ethers then rejects `provider.send` with an error that carries `error.code`,
-	 * `error.message`, and the request payload.
+	 * with the original code (default `-32000`), message and any defined error data.
+	 * ethers can then decode a revert reason from the data. Batch entries use the
+	 * node's own error mapping.
 	 *
 	 * @throws {Error} If the node's `sendBulk` rejects an array payload as a whole.
 	 * @example

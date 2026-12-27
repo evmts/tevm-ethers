@@ -6,6 +6,6 @@
 
 # Variable: Interface
 
-> `const` **Interface**: [`TypesafeEthersInterfaceConstructor`](../type-aliases/TypesafeEthersInterfaceConstructor.md)
+> **Interface**: [`TypesafeEthersInterfaceConstructor`](../type-aliases/TypesafeEthersInterfaceConstructor.md)
 
-Defined in: [src/contract/Contract.d.ts:32](https://github.com/evmts/tevm-ethers/blob/main/contract/Contract.d.ts#L32)
+Defined in: [src/contract/Contract.d.ts:34](https://github.com/evmts/tevm-ethers/blob/main/src/contract/Contract.d.ts#L34)

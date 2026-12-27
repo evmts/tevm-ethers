@@ -6,11 +6,12 @@
 ;
 ; Models (source span @ pin):
 ;   src/TevmProvider.js::_send @ cdf6ef2b58581a78
-;   src/TevmProvider.js::toJsonRpcError @ 22ea2104026e6b46
+;   src/TevmProvider.js::toJsonRpcError @ 61ebef72208132cb
 ;   pnpm-lock.yaml::ethers @ e0242438605d0bdc
 ;   pnpm-lock.yaml::@tevm/actions @ bec85b1c64dc39f8
 ; Unbounded Lean 4 counterpart (verify/lean/TevmEthersVerify):
 ;   SendFraming.answer_id
+;   SendFraming.thrown_preserves_data
 ;   SendFraming.demux_single
 ;   SendFraming.thrown_send_settles_as_error
 ;   SendFraming.provider_delivers_exact_response

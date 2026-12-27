@@ -6,40 +6,12 @@
 
 # Type Alias: TypesafeEthersInterfaceConstructor
 
-> **TypesafeEthersInterfaceConstructor** = \{new \<`TAbi`\>(`abi`): [`TypesafeEthersInterface`](TypesafeEthersInterface.md)\<`TAbi`\>; new (`abi`): `Interface`; \}
+> **TypesafeEthersInterfaceConstructor** = `Pick`\<*typeof* `EthersInterface`, `"from"`\> & \{new \<`TAbi`\>(`abi`): `TypesafeEthersInterface`\<`TAbi`\>; new (`abi`): `Interface`; \}
 
-Defined in: [src/contract/Contract.d.ts:27](https://github.com/evmts/tevm-ethers/blob/main/contract/Contract.d.ts#L27)
+Defined in: [src/contract/Contract.d.ts:28](https://github.com/evmts/tevm-ethers/blob/main/src/contract/Contract.d.ts#L28)
 
 Constructor type for the typesafe [Interface](../variables/Interface.md). Carries the const ABI type through to a
 [Contract](../variables/Contract.md) constructed with the interface.
-
-## Call Signature
-
-> **new TypesafeEthersInterfaceConstructor**\<`TAbi`\>(`abi`): [`TypesafeEthersInterface`](TypesafeEthersInterface.md)\<`TAbi`\>
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `abi` | `TAbi` |
-
-### Returns
-
-[`TypesafeEthersInterface`](TypesafeEthersInterface.md)\<`TAbi`\>
-
-## Call Signature
-
-> **new TypesafeEthersInterfaceConstructor**(`abi`): `Interface`
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `abi` | `InterfaceAbi` |
-
-### Returns
-
-`Interface`
 
 ## Example
 

@@ -244,7 +244,7 @@ describe('JSON-RPC framing and response routing', () => {
 					const provider = new TevmProvider({
 						send: (request: JsonRpcPayload) => {
 							if (request.method === 'eth_chainId' || !fail) return answerChainId(request)
-							if (synchronous) throw new Error(message)
+							if (synchronous) throw Object.assign(new Error(message), { data: message })
 							return Promise.reject(new Error(message))
 						},
 						sendBulk: async () => [],
@@ -256,7 +256,12 @@ describe('JSON-RPC framing and response routing', () => {
 							payload: { method: 'probe' },
 						})
 						expect(await provider._send({ jsonrpc: '2.0', id: 77, method: 'probe', params: [] })).toEqual([
-							{ id: 77, method: 'probe', jsonrpc: '2.0', error: { code: -32000, message } },
+							{
+								id: 77,
+								method: 'probe',
+								jsonrpc: '2.0',
+								error: { code: -32000, message, ...(synchronous ? { data: message } : {}) },
+							},
 						])
 						fail = false
 						await expect(provider.send('probe', [])).resolves.toBe('0x1')
@@ -460,7 +465,7 @@ it(
 	'checks every topic position even when the transport only returns candidates',
 	async () => {
 		const topic = fc.constantFrom('a', 'b', 'c')
-		const rule = fc.oneof(fc.constant(null), topic, fc.array(topic, { maxLength: 3 }))
+		const rule = fc.oneof(fc.constant(null), fc.constant(undefined), topic, fc.array(topic, { maxLength: 3 }))
 		const word = (value: string) => `0x${value.repeat(64)}`
 		const provider = await TevmProvider.createMemoryProvider({})
 		try {
@@ -471,7 +476,7 @@ it(
 					async (filter, rows) => {
 						vectors++
 						const query = filter.map((r) =>
-							r === null ? null : typeof r === 'string' ? word(r.toUpperCase()) : r.map(word),
+							r === null || r === undefined ? r : typeof r === 'string' ? word(r.toUpperCase()) : r.map(word),
 						)
 						const expected = rows.flatMap((row, index) => {
 							if (row.length < filter.length) return []
@@ -498,7 +503,11 @@ it(
 								topics: row.map(word),
 							}))
 						}
-						const logs = await provider.getLogs({ topics: query, fromBlock: 1, toBlock: 1 })
+						const logs = await provider.getLogs({
+							topics: query as (string | string[] | null)[],
+							fromBlock: 1,
+							toBlock: 1,
+						})
 						expect(logs.map((log) => log.index)).toEqual(expected)
 						expect(sent).toHaveLength(1)
 						expect(JSON.stringify(sent)).not.toContain('null')
