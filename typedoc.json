@@ -4,8 +4,8 @@
 	"entryPoints": ["./src/index.ts"],
 	"plugin": ["typedoc-plugin-markdown"],
 	"disableGit": true,
-	"intentionallyNotExported": ["EthersFunctionOutput", "EthersEventLog"],
-	"sourceLinkTemplate": "https://github.com/evmts/tevm-ethers/blob/main/{path}#L{line}",
+	"intentionallyNotExported": ["EthersFunctionOutput", "EthersEventLog", "TypesafeEthersInterface"],
+	"sourceLinkTemplate": "https://github.com/evmts/tevm-ethers/blob/main/src/{path}#L{line}",
 	"parametersFormat": "table",
 	"propertiesFormat": "table"
 }

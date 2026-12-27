@@ -6,6 +6,6 @@
 
 # Variable: Contract
 
-> `const` **Contract**: [`TypesafeEthersContractConstructor`](../type-aliases/TypesafeEthersContractConstructor.md)
+> **Contract**: [`TypesafeEthersContractConstructor`](../type-aliases/TypesafeEthersContractConstructor.md)
 
-Defined in: [src/contract/Contract.d.ts:62](https://github.com/evmts/tevm-ethers/blob/main/contract/Contract.d.ts#L62)
+Defined in: [src/contract/Contract.d.ts:66](https://github.com/evmts/tevm-ethers/blob/main/src/contract/Contract.d.ts#L66)

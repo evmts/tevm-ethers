@@ -6,9 +6,9 @@
 
 # Type Alias: ContractMethodArgs\<A\>
 
-> **ContractMethodArgs**\<`A`\> = \[`...A`, `Overrides`\] \| `A`
+> **ContractMethodArgs**\<`A`\> = \[`...A`, `Overrides`\] \| \[`...A`\]
 
-Defined in: [src/contract/ContractMethodArgs.ts:18](https://github.com/evmts/tevm-ethers/blob/main/contract/ContractMethodArgs.ts#L18)
+Defined in: [src/contract/ContractMethodArgs.ts:18](https://github.com/evmts/tevm-ethers/blob/main/src/contract/ContractMethodArgs.ts#L18)
 
 The argument tuple accepted by a contract method: the ABI-derived arguments, optionally followed
 by an ethers `Overrides` object (`gasLimit`, `value`, `from`, ...).
@@ -17,7 +17,7 @@ by an ethers `Overrides` object (`gasLimit`, `value`, `from`, ...).
 
 | Type Parameter |
 | ------ |
-| <a id="type-parameter-a"></a> `A` *extends* `ReadonlyArray`\<`any`\> |
+| <a id="type-parameter-a"></a> `A` *extends* readonly `unknown`[] |
 
 ## Example
 

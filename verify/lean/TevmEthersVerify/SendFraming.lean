@@ -13,6 +13,14 @@ namespace SendFraming
 
 open TevmEthersSpec.SendFraming
 
+/-- Attaching data leaves routing intact, and the first field is exactly the
+    supplied option. No field is synthesized for an absent value. -/
+theorem thrown_preserves_data {α : Type} (r : Request) (data : Option α) :
+    (withErrorData r data).1.id = r.id ∧
+    (withErrorData r data).1.isError = true ∧
+    (withErrorData r data).2.head? = data := by
+  cases data <;> simp [withErrorData, thrown]
+
 /-- Whenever the backend answers a request, the answer carries the request's own id.
     Nothing is assumed about requests whose handler throws. -/
 def IdPreserving (b : Backend) : Prop := ∀ r x, b.send r = some x → x.id = r.id
@@ -304,6 +312,7 @@ theorem reversed_batch_delivers (ms : List Nat) (next : Nat) :
 #guard settle (frame failing (.single ⟨4, 9⟩)) 4 == .rpcError 0
 #guard settle (frame failing (.batch (stamp 1 [5, 6]))) 2 == .rpcError 0
 
+#audit_proof thrown_preserves_data
 #audit_proof frame_single_length
 #audit_proof frame_single_ignores_bulk
 #audit_proof frame_batch_is_bulk

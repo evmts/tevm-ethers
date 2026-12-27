@@ -4,11 +4,12 @@
 ; even after an earlier matching or wildcard topic.
 ;
 ; Models (source span @ pin):
-;   src/TevmProvider.js::getLogs @ 8a1b67256d0ae87a
+;   src/TevmProvider.js::getLogs @ 85473d81dff54194
 ;   pnpm-lock.yaml::ethers @ e0242438605d0bdc
 ; Unbounded Lean 4 counterpart (verify/lean/TevmEthersVerify):
 ;   LogTopics.enough_topics
 ;   LogTopics.positional_match
+;   LogTopics.undefined_matches_null
 ; Expected: unsat
 ; The hypotheses and the negated claim are asserted; `unsat` means no counterexample exists.
 (set-logic QF_LIA)

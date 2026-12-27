@@ -6,9 +6,9 @@
 
 # Type Alias: TypesafeEthersContract\<TAbi\>
 
-> **TypesafeEthersContract**\<`TAbi`\> = `BaseContract` & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "pure" \| "view"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\> & any\[\], EthersFunctionOutput\<TAbi, TFunctionName\>, EthersFunctionOutput\<TAbi, TFunctionName\>\> \} & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "nonpayable" \| "payable"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\> & any\[\], EthersFunctionOutput\<TAbi, TFunctionName\>, ContractTransactionResponse\> \} & `object`
+> **TypesafeEthersContract**\<`TAbi`\> = `object` & `BaseContract` & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "pure" \| "view"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\>, EthersFunctionOutput\<TAbi, TFunctionName\>, EthersFunctionOutput\<TAbi, TFunctionName\>\> \} & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "nonpayable" \| "payable"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\>, EthersFunctionOutput\<TAbi, TFunctionName\>, ContractTransactionResponse\> \}
 
-Defined in: [src/contract/TypesafeEthersContract.ts:88](https://github.com/evmts/tevm-ethers/blob/main/contract/TypesafeEthersContract.ts#L88)
+Defined in: [src/contract/TypesafeEthersContract.ts:99](https://github.com/evmts/tevm-ethers/blob/main/src/contract/TypesafeEthersContract.ts#L99)
 
 An ethers `BaseContract` with methods and events derived from a const ABI.
 
@@ -26,27 +26,27 @@ An ethers `BaseContract` with methods and events derived from a const ABI.
 
 ## Type Declaration
 
-### queryFilter
+### queryFilter()
 
-> **queryFilter**: \<`TContractEventName`\>(`event`, `fromBlock?`, `toBlock?`) => `Promise`\<(`TContractEventName` *extends* `ExtractAbiEventNames`\<`TAbi`\> ? `EthersEventLog`\<`TAbi`, `TContractEventName`\> : `EventLog` \| `Log`)[]\>
+> **queryFilter**\<`TName`\>(`event`, `fromBlock?`, `toBlock?`): `Promise`\<(`string` *extends* `TName` ? `EventLog` \| `Log` : `EthersEventLog`\<`Extract`\<`TAbi`\[`number`\], \{ `name`: `TName`; `type`: `"event"`; \}\>\>)[]\>
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `TContractEventName` *extends* `Omit`\<`ContractEventName`, `ExtractAbiEventNames`\<`TAbi`\>\> \| `ExtractAbiEventNames`\<`TAbi`\> |
+| `TName` *extends* `string` |
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `event` | `TContractEventName` |
+| `event` | `TName` |
 | `fromBlock?` | `BlockTag` |
 | `toBlock?` | `BlockTag` |
 
 #### Returns
 
-`Promise`\<(`TContractEventName` *extends* `ExtractAbiEventNames`\<`TAbi`\> ? `EthersEventLog`\<`TAbi`, `TContractEventName`\> : `EventLog` \| `Log`)[]\>
+`Promise`\<(`string` *extends* `TName` ? `EventLog` \| `Log` : `EthersEventLog`\<`Extract`\<`TAbi`\[`number`\], \{ `name`: `TName`; `type`: `"event"`; \}\>\>)[]\>
 
 ## Example
 

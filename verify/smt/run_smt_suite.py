@@ -388,7 +388,7 @@ def build_theorems() -> List[Theorem]:
             decls="\n".join(topic_decls + ["(declare-const i Int)"]),
             hyps=("(<= 0 topics 4)", "(<= 0 i)", "(< i rules)", "(<= rules 4)", "accepted"),
             claim=f"(and (<= rules topics) {selected})",
-            lean=("LogTopics.enough_topics", "LogTopics.positional_match"),
+            lean=("LogTopics.enough_topics", "LogTopics.positional_match", "LogTopics.undefined_matches_null"),
         )
     )
 
@@ -554,6 +554,7 @@ def build_theorems() -> List[Theorem]:
             claim="(and found (=> threw resp_error) (=> (not threw) (= resp_error backend_error)))",
             lean=(
                 "SendFraming.answer_id",
+                "SendFraming.thrown_preserves_data",
                 "SendFraming.demux_single",
                 "SendFraming.thrown_send_settles_as_error",
                 "SendFraming.provider_delivers_exact_response",
