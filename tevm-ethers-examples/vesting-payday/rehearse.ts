@@ -46,7 +46,9 @@ try {
 		const events = (await vault.queryFilter(vault.filters.Released())).filter((event) => event instanceof EventLog)
 		const released = events.reduce((sum, event) => sum + event.args.amount, 0n)
 		let received = 0n
-		for (const grant of plan.grants) received += await token.balanceOf(grant.payee)
+		// One payee can hold several grants.
+		const payees = new Set(plan.grants.map((grant) => grant.payee.toLowerCase() as Hex))
+		for (const payee of payees) received += await token.balanceOf(payee)
 		if (released !== received) {
 			throw new Error(`Released events say ${tokens(released)} but payees hold ${tokens(received)}`)
 		}

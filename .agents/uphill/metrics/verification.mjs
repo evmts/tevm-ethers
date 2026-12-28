@@ -5,7 +5,7 @@ import { check, flush, metric, run, stripLean, walk } from './lib.mjs'
 let theorems = 0
 for (const file of walk('verify/lean').filter((path) => path.endsWith('.lean'))) {
 	const code = stripLean(readFileSync(file, 'utf8'))
-	const bypass = code.match(/\b(sorry|admit|native_decide|implemented_by)\b|^\s*(?:private\s+|protected\s+)?axiom\b/m)
+	const bypass = code.match(/\b(sorry|admit|native_decide|implemented_by|axiom)\b/)
 	const line = bypass ? code.slice(0, bypass.index).split('\n').length : 0
 	check(
 		'lean-no-sorry',
@@ -14,8 +14,8 @@ for (const file of walk('verify/lean').filter((path) => path.endsWith('.lean')))
 		bypass ? `line ${line}: \`${bypass[0].trim()}\` bypasses the kernel` : undefined,
 	)
 	if (!file.includes('/TevmEthersVerify/')) continue
-	const declared = [...code.matchAll(/^\s*theorem\s+([A-Za-z_][\w']*)/gm)].map((match) => match[1])
-	const audited = new Set([...code.matchAll(/^\s*#audit_proof\s+([A-Za-z_][\w']*)/gm)].map((match) => match[1]))
+	const declared = [...code.matchAll(/\btheorem\s+([^\s:({[]+)/g)].map((match) => match[1])
+	const audited = new Set([...code.matchAll(/^\s*#audit_proof\s+(\S+)/gm)].map((match) => match[1]))
 	const missing = declared.filter((name) => !audited.has(name))
 	theorems += declared.length
 	check('lean-audited', file, missing.length === 0, `no #audit_proof for: ${missing.join(', ')}`)

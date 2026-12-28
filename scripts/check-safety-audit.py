@@ -93,6 +93,11 @@ JSDOC_CAST = re.compile(r"/\*\*\s*@type\s*\{([^*]*?)\}\s*\*/\s*\(", re.S)
 IDENT = r"[A-Za-z_$][\w$]*"
 
 
+# `/` starts a regular expression only where an expression can start; elsewhere it divides.
+REGEX_START = re.compile(r"(?:^|[(,=:\[!&|?{;+]|=>|\b(?:return|typeof|case|in|of|void|await))\s*$")
+REGEX = re.compile(r"(/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\[\n])+)/[a-z]*")
+
+
 def mask(text: str, keep: Sequence[Tuple[int, int]] = ()) -> str:
     """Blank comments and string contents, keeping offsets, newlines, and quote characters."""
     out = list(text)
@@ -123,6 +128,9 @@ def mask(text: str, keep: Sequence[Tuple[int, int]] = ()) -> str:
                 j += 2 if text[j] == "\\" else 1
             blank(i + 1, j)
             i = j + 1
+        elif c == "/" and REGEX_START.search("".join(out[max(0, i - 200) : i])) and (regex := REGEX.match(text, i)):
+            blank(i + 1, regex.end(1))
+            i = regex.end()
         else:
             i += 1
     return "".join(out)
@@ -571,6 +579,15 @@ class ScannerTests(unittest.TestCase):
         self.assertNotIn("throw", masked)
         self.assertNotIn("await", masked)
         self.assertEqual(masked.count("\n"), raw.count("\n"))
+
+    def test_mask_reads_a_quote_in_a_regular_expression(self) -> None:
+        for regex in ('/"/g', "/[/'\"]/", "/\\/`/u"):
+            text = f"const clean = (s) => s.replace({regex}, '')\nconst risky = () => JSON.parse(input)\n"
+            masked = mask(text)
+            self.assertEqual(len(masked), len(text))
+            self.assertIn("JSON.parse(input)", masked, regex)
+        self.assertEqual(mask("const half = total / 2 / count\n"), "const half = total / 2 / count\n")
+        self.assertEqual(mask("const r = (a + b) / 2 + '/'\n"), "const r = (a + b) / 2 + ' '\n")
 
     def test_javascript_scopes_and_signatures(self) -> None:
         ops = scan_text(FIXTURE_JS, is_typescript=False)

@@ -53,7 +53,10 @@ export const run = (command, args) => {
 	}
 }
 
-/** Removes Lean block comments, line comments, and string literals, keeping newlines. */
+/** A Lean character such as `'"'`, which does not start a string. A prime can also end a name. */
+const leanChar = /(?<![\w'!?])'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^\\'\n])'/y
+
+/** Removes Lean block comments, line comments, strings, and characters, keeping newlines. */
 export const stripLean = (text) => {
 	let result = ''
 	let depth = 0
@@ -72,9 +75,16 @@ export const stripLean = (text) => {
 			result += '\n'
 		} else if (text[i] === '"') {
 			i++
-			while (i < text.length && text[i] !== '"') i += text[i] === '\\' ? 2 : 1
+			while (i < text.length && text[i] !== '"') {
+				if (text[i] === '\\') i++
+				if (text[i] === '\n') result += '\n'
+				i++
+			}
 		} else {
-			result += text[i]
+			leanChar.lastIndex = i
+			const char = leanChar.exec(text)
+			if (char) i += char[0].length - 1
+			else result += text[i]
 		}
 	}
 	return result

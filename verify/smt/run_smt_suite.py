@@ -755,7 +755,7 @@ class Query:
     expect: str
 
 
-def build_queries(theorems: Sequence[Theorem], pins: Dict[str, str], proofs: Path, vacuity: bool) -> List[Query]:
+def build_queries(theorems: Sequence[Theorem], pins: Dict[str, str], proofs: Path) -> List[Query]:
     queries: List[Query] = []
     for th in theorems:
         if th.witness:
@@ -764,7 +764,7 @@ def build_queries(theorems: Sequence[Theorem], pins: Dict[str, str], proofs: Pat
             )
             continue
         queries.append(Query(th.name, "proof", proofs / f"{th.name}.smt2", render(th, "proof", pins), "unsat"))
-        if vacuity and th.hyps:
+        if th.hyps:
             queries.append(
                 Query(th.name, "vacuity", proofs / "vacuity" / f"{th.name}.smt2", render(th, "vacuity", pins), "sat")
             )
@@ -1017,7 +1017,7 @@ def self_test(timeout: int, z3: Optional[str]) -> int:
         expect(any("not valid JSON" in e for e in check_pins(sandbox, pins_file)[1]), "a corrupt pin file is rejected")
 
         proofs = sandbox / "proofs"
-        queries = build_queries(theorems, live, proofs, vacuity=True)
+        queries = build_queries(theorems, live, proofs)
         write_proof_files(queries, proofs)
         expect(check_proof_files(queries, proofs) == [], "freshly generated proof files match the generator")
         victim = queries[0].path
@@ -1056,8 +1056,10 @@ def self_test(timeout: int, z3: Optional[str]) -> int:
              lambda t: dataclasses.replace(t, hyps=())),
             ("claiming padding adds fewer than 31 bytes", "abi_dynamic_padding_closed_form", lambda t: dataclasses.replace(
                 t, claim=f"(bvult (bvsub padded len) {bv(31, 64)})")),
-            ("letting a thrown send keep the backend's id", "send_frame_single_response_carries_request_id",
+            ("dropping the backend's id preservation", "send_frame_single_response_carries_request_id",
              lambda t: dataclasses.replace(t, hyps=())),
+            ("letting a thrown send keep the backend's id", "send_frame_single_response_carries_request_id",
+             lambda t: dataclasses.replace(t, decls=t.decls.replace("(ite threw req_id backend_id)", "backend_id"))),
             ("claiming a partial transport is accepted", "client_resolution_partial_transport_rejected",
              lambda t: dataclasses.replace(t, claim="accepted")),
             ("claiming every value has a non-zero leading digit", "quantity_canonical_digit_count_u64",
@@ -1119,7 +1121,7 @@ def main() -> int:
     read_only = args.check or args.check_pins
     live, errors = check_pins(REPO, PINS_FILE)
     errors += check_lean_refs(theorems, REPO)
-    queries = build_queries(theorems, live, PROOFS, vacuity=not args.no_vacuity)
+    queries = build_queries(theorems, live, PROOFS)
     if read_only:
         errors += check_proof_files(queries, PROOFS)
     elif not errors:
@@ -1132,7 +1134,7 @@ def main() -> int:
 
     n_theorems = sum(1 for th in theorems if not th.witness)
     n_witness = len(theorems) - n_theorems
-    n_vacuity = sum(1 for q in queries if q.kind == "vacuity")
+    n_vacuity = 0 if args.no_vacuity else sum(1 for q in queries if q.kind == "vacuity")
     cited = {ref.key for th in theorems for ref in th.refs}
     print(
         f"guards ok: {len(live)} source pins ({len(cited)} cited by SMT theorems), "
@@ -1145,6 +1147,8 @@ def main() -> int:
         print("FAIL: z3 not found on PATH; no proof was accepted", file=sys.stderr)
         return 1
     selected = [q for q in queries if re.search(args.only, q.theorem)] if args.only else list(queries)
+    if args.no_vacuity:
+        selected = [q for q in selected if q.kind != "vacuity"]
     if not selected:
         print("FAIL: --only matched no theorem", file=sys.stderr)
         return 1

@@ -51,7 +51,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Lean 4 proof hygiene (zero sorry/admit/axiom/native_decide, every theorem audited)
-        run: python3 scripts/check-lean-hygiene.py --stats
+        run: python3 scripts/check-lean-hygiene.py --self-test && python3 scripts/check-lean-hygiene.py --stats
       - name: Install elan & pinned Lean 4 toolchain
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -68,6 +68,7 @@ jobs:
       - name: Build proofs and the oracle executable (warnings are errors)
         working-directory: verify/lean
         run: |
+          set -o pipefail
           lake build 2>&1 | tee build.log
           if grep -nE '(warning|error):' build.log; then
             echo "Lean build emitted warnings or errors" >&2
