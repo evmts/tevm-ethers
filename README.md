@@ -171,3 +171,15 @@ The Docs workflow builds and uploads the static site. Vercel's Git integration d
 ## License
 
 [MIT](./LICENSE)
+
+## Tested behavior
+
+The [provider tests](src/TevmProvider.spec.ts) call `eth_chainId` on a fresh memory provider and check that the result is `0x384`. They also use the provider through ethers’ `BrowserProvider`. The [transport tests](src/TevmProvider.transport.spec.ts) check that ethers can decode the reason when a call reverts.
+
+Run the linked tests from the repository root after installing dependencies.
+
+```sh
+./node_modules/.bin/vitest run --maxWorkers=1 src/TevmProvider.spec.ts src/TevmProvider.transport.spec.ts src/TevmProvider.requests.spec.ts src/TevmProvider.logs.spec.ts src/contract/Contract.spec.ts src/contract/Interface.behavior.spec.ts src/jsonRpcAutomining.spec.ts
+```
+
+If you change a linked test, update this page in the same change. [How Smithers checks the links](https://github.com/smithersai/action/blob/2c1ef951d3fdb397325333f7c3a26429e5a315af/docs/impact.md)
