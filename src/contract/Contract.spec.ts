@@ -1,5 +1,5 @@
 import { ERC20 } from '@tevm/contract'
-import { type ContractTransactionResponse, type ethers, FunctionFragment, Indexed, type Result } from 'ethers'
+import { type ContractTransactionResponse, ethers, FunctionFragment, Indexed, type Result } from 'ethers'
 import { assertType, describe, expect, expectTypeOf, test } from 'vitest'
 import { TevmProvider } from '../TevmProvider.js'
 import { Contract, Interface } from './Contract.js'
@@ -259,6 +259,10 @@ const createErc20Contract = async () => {
 }
 
 describe('ethers.Contract', () => {
+	test('is the same constructor as ethers.Contract', () => {
+		expect(Contract).toBe(ethers.Contract)
+	})
+
 	test('Should be typesafe with return types', () => {
 		const c = new Contract(addresses[10], abi, null)
 
@@ -330,6 +334,10 @@ describe('ABI results and class compatibility', () => {
 		'function pairs() view returns (tuple(int32 delta,bool active)[][])',
 		'event Changed(address indexed owner,uint256 value,string indexed label,bool)',
 	])
+	test('Interface rejects a malformed JSON ABI', () => {
+		// Reflect.construct exercises runtime validation independently of the narrowed constructor types.
+		expect(() => Reflect.construct(Interface, ['['])).toThrow(SyntaxError)
+	})
 	test('Interface.from preserves an existing instance', () => {
 		expect(Interface.from(iface)).toBe(iface)
 	})
