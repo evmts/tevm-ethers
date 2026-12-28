@@ -291,7 +291,8 @@ export class TevmProvider extends JsonRpcApiProvider {
 	 * Sends a JSON-RPC payload (or a batch) to the underlying Tevm node.
 	 *
 	 * Requests for the prefunded development accounts (`eth_accounts`, `eth_sendTransaction` from one of them, message
-	 * and typed-data signing) are answered here, because the node does not manage accounts. Everything else is forwarded.
+	 * and typed-data signing) are answered here, because the node does not manage accounts. So is `eth_getTransactionByHash`
+	 * for a signed transaction in the node's mempool, which the node itself does not find. Everything else is forwarded.
 	 *
 	 * Called by ethers internals; prefer `provider.send(method, params)` in application code.
 	 *
