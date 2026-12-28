@@ -81,8 +81,10 @@ theorem legacy_in_operator_unguarded :
     ∃ c, legacyEvaluatesIn c = true ∧ c.isObjectLike = false :=
   ⟨.primitive true, rfl, rfl⟩
 
-/-- The fix changes no decision on object-like clients. -/
-theorem fix_preserves_object_decisions (c : Client) (h : c.isObjectLike = true) :
+/-- On object-like clients the pre-fix and fixed constructors both evaluate `in`.
+    This covers operator evaluation only: the pre-fix decision is not modeled, so
+    nothing is claimed about `resolve`. -/
+theorem fix_preserves_in_evaluation (c : Client) (h : c.isObjectLike = true) :
     legacyEvaluatesIn c = evaluatesIn c := by
   cases c with
   | primitive truthy => simp [Client.isObjectLike] at h
@@ -108,7 +110,7 @@ theorem decision_reject_reachable :
 #audit_proof primitive_rejected
 #audit_proof in_operator_guarded
 #audit_proof legacy_in_operator_unguarded
-#audit_proof fix_preserves_object_decisions
+#audit_proof fix_preserves_in_evaluation
 #audit_proof decision_useClient_reachable
 #audit_proof decision_useInner_reachable
 #audit_proof decision_reject_reachable
