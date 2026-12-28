@@ -6,9 +6,9 @@
 
 # Type Alias: TypesafeEthersContract\<TAbi\>
 
-> **TypesafeEthersContract**\<`TAbi`\> = `BaseContract` & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "pure" \| "view"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\> & any\[\], EthersFunctionOutput\<TAbi, TFunctionName\>, EthersFunctionOutput\<TAbi, TFunctionName\>\> \} & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "nonpayable" \| "payable"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\> & any\[\], EthersFunctionOutput\<TAbi, TFunctionName\>, ContractTransactionResponse\> \} & `object`
+> **TypesafeEthersContract**\<`TAbi`\> = `object` & `BaseContract` & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "pure" \| "view"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\>, EthersFunctionOutput\<TAbi, TFunctionName\>, EthersFunctionOutput\<TAbi, TFunctionName\>\> \} & \{ \[TFunctionName in ExtractAbiFunctionNames\<TAbi, "nonpayable" \| "payable"\>\]: BaseContractMethod\<AbiParametersToPrimitiveTypes\<ExtractAbiFunction\<TAbi, TFunctionName\>\["inputs"\]\>, EthersFunctionOutput\<TAbi, TFunctionName\>, ContractTransactionResponse\> \}
 
-Defined in: [src/contract/TypesafeEthersContract.ts:88](https://github.com/evmts/tevm-ethers/blob/main/contract/TypesafeEthersContract.ts#L88)
+Defined in: [src/contract/TypesafeEthersContract.ts:115](https://github.com/evmts/tevm-ethers/blob/main/src/contract/TypesafeEthersContract.ts#L115)
 
 An ethers `BaseContract` with methods and events derived from a const ABI.
 
@@ -16,7 +16,9 @@ An ethers `BaseContract` with methods and events derived from a const ABI.
   multiple outputs become an ethers `Result` intersected with the output tuple).
 - `nonpayable`/`payable` functions resolve to a `ContractTransactionResponse`, and their
   `.staticCall()` resolves to the decoded return value.
-- `queryFilter` narrows event log `args` for event names present in the ABI.
+- Decoded ABI arrays are readonly at every dimension.
+- Named `queryFilter` results can include an `UndecodedEventLog` if decoding fails.
+  Check for `args` before reading the typed event fields.
 
 ## Type Parameters
 
@@ -26,27 +28,27 @@ An ethers `BaseContract` with methods and events derived from a const ABI.
 
 ## Type Declaration
 
-### queryFilter
+### queryFilter()
 
-> **queryFilter**: \<`TContractEventName`\>(`event`, `fromBlock?`, `toBlock?`) => `Promise`\<(`TContractEventName` *extends* `ExtractAbiEventNames`\<`TAbi`\> ? `EthersEventLog`\<`TAbi`, `TContractEventName`\> : `EventLog` \| `Log`)[]\>
+> **queryFilter**\<`TName`\>(`event`, `fromBlock?`, `toBlock?`): `Promise`\<(`string` *extends* `TName` ? `EventLog` \| `Log` : `UndecodedEventLog` \| `EthersEventLog`\<`Extract`\<`TAbi`\[`number`\], \{ `name`: `TName`; `type`: `"event"`; \}\>\>)[]\>
 
 #### Type Parameters
 
 | Type Parameter |
 | ------ |
-| `TContractEventName` *extends* `Omit`\<`ContractEventName`, `ExtractAbiEventNames`\<`TAbi`\>\> \| `ExtractAbiEventNames`\<`TAbi`\> |
+| `TName` *extends* `string` |
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `event` | `TContractEventName` |
+| `event` | `TName` |
 | `fromBlock?` | `BlockTag` |
 | `toBlock?` | `BlockTag` |
 
 #### Returns
 
-`Promise`\<(`TContractEventName` *extends* `ExtractAbiEventNames`\<`TAbi`\> ? `EthersEventLog`\<`TAbi`, `TContractEventName`\> : `EventLog` \| `Log`)[]\>
+`Promise`\<(`string` *extends* `TName` ? `EventLog` \| `Log` : `UndecodedEventLog` \| `EthersEventLog`\<`Extract`\<`TAbi`\[`number`\], \{ `name`: `TName`; `type`: `"event"`; \}\>\>)[]\>
 
 ## Example
 
@@ -65,5 +67,8 @@ const ok = await token.transfer.staticCall('0x0000000000000000000000000000000000
 console.log(ok) // boolean
 
 const logs = await token.queryFilter('Transfer', 0, 'latest')
-console.log(logs.length) // 0
+for (const log of logs) {
+  if ('args' in log) console.log(log.args.value) // bigint
+  else console.error(log.error)
+}
 ```

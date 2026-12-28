@@ -13,6 +13,14 @@ namespace SendFraming
 
 open TevmEthersSpec.SendFraming
 
+/-- Attaching data leaves routing intact, and the first field is exactly the
+    supplied option. No field is synthesized for an absent value. -/
+theorem thrown_preserves_data {α : Type} (r : Request) (data : Option α) :
+    (withErrorData r data).1.id = r.id ∧
+    (withErrorData r data).1.isError = true ∧
+    (withErrorData r data).2.head? = data := by
+  cases data <;> simp [withErrorData, thrown]
+
 /-- Whenever the backend answers a request, the answer carries the request's own id.
     Nothing is assumed about requests whose handler throws. -/
 def IdPreserving (b : Backend) : Prop := ∀ r x, b.send r = some x → x.id = r.id
@@ -25,6 +33,47 @@ def BulkFaithful (b : Backend) (rs : List Request) : Prop :=
   ∀ y, y ∈ b.sendBulk rs ↔ ∃ r ∈ rs, y = answer b r
 
 /-! ### `_send` framing -/
+
+/-- A duplicate response cannot replace the first matching answer. -/
+theorem demux_first (r : Response) (tail : List Response) :
+    demux (r :: tail) r.id = some r := by
+  simp [demux]
+
+/-- Interleaved responses belonging to other callers are transparent. -/
+theorem demux_skip_foreign (pre tail : List Response) (id : Nat)
+    (h : ∀ r ∈ pre, r.id ≠ id) : demux (pre ++ tail) id = demux tail id := by
+  have empty : pre.filter (fun r => r.id == id) = [] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro r hr
+    simpa using h r hr
+  simp [demux, empty]
+
+/-- A returned error is delivered with its original payload, even when a
+    later response for the same id would succeed. -/
+theorem settle_first_error (id value : Nat) (tail : List Response) :
+    settle (⟨id, true, value⟩ :: tail) id = .rpcError value := by
+  simp [settle, demux]
+
+/-- A wrong-id response to a singleton cannot settle the originating caller. -/
+theorem misrouted_single (b : Backend) (r : Request) (x : Response)
+    (sent : b.send r = some x) (foreign : x.id ≠ r.id) :
+    settle (frame b (.single r)) r.id = .missing := by
+  simp [settle, demux, frame, answer, sent, foreign]
+
+/-- Splitting a queue does not change ids when the second queue resumes the counter. -/
+theorem stamp_append (ms ns : List Nat) (next : Nat) :
+    stamp next (ms ++ ns) = stamp next ms ++ stamp (next + ms.length) ns := by
+  induction ms generalizing next with
+  | nil => simp [stamp]
+  | cons m ms ih =>
+    simp only [List.cons_append, stamp, ih, List.length_cons]
+    rw [show next + 1 + ms.length = next + (ms.length + 1) by omega]
+
+#audit_proof demux_first
+#audit_proof demux_skip_foreign
+#audit_proof settle_first_error
+#audit_proof misrouted_single
+#audit_proof stamp_append
 
 /-- A single payload always comes back as a one-element array, which is the shape
     ethers requires from `_send`. -/
@@ -270,6 +319,27 @@ theorem failing_delivers_error (q : List Request) :
     ∀ r ∈ q, ∃ c ∈ drain 1 q, r ∈ c ∧ deliver failing c r = some (thrown r) :=
   provider_delivers_exact_response failing failing_idPreserving q
 
+theorem failing_bulkFaithful (rs : List Request) : BulkFaithful failing rs := by
+  intro y
+  constructor
+  · intro hy
+    obtain ⟨r, hr, hry⟩ := List.mem_map.mp hy
+    exact ⟨r, hr, hry.symm⟩
+  · rintro ⟨r, hr, hry⟩
+    apply List.mem_map.mpr
+    exact ⟨r, hr, hry.symm⟩
+
+/-- Every stamped request in a failing batch settles with the synthesized handler error. -/
+theorem failing_batch_settles_each_error (ms : List Nat) (next : Nat) :
+    ∀ r ∈ stamp next ms,
+      settle (frame failing (.batch (stamp next ms))) r.id = .rpcError 0 := by
+  intro r hr
+  have hroute := demux_batch failing failing_idPreserving (stamp next ms)
+    (stamp_unique ms next) (failing_bulkFaithful (stamp next ms)) r hr
+  unfold settle
+  rw [hroute]
+  rfl
+
 theorem echo_bulkFaithful (rs : List Request) : BulkFaithful echo rs := by
   intro y
   constructor
@@ -304,6 +374,7 @@ theorem reversed_batch_delivers (ms : List Nat) (next : Nat) :
 #guard settle (frame failing (.single ⟨4, 9⟩)) 4 == .rpcError 0
 #guard settle (frame failing (.batch (stamp 1 [5, 6]))) 2 == .rpcError 0
 
+#audit_proof thrown_preserves_data
 #audit_proof frame_single_length
 #audit_proof frame_single_ignores_bulk
 #audit_proof frame_batch_is_bulk
@@ -312,6 +383,8 @@ theorem reversed_batch_delivers (ms : List Nat) (next : Nat) :
 #audit_proof thrown_send_isolated
 #audit_proof failing_idPreserving
 #audit_proof failing_delivers_error
+#audit_proof failing_bulkFaithful
+#audit_proof failing_batch_settles_each_error
 #audit_proof demux_of_unique
 #audit_proof demux_missing
 #audit_proof settle_missing

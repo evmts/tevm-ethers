@@ -217,7 +217,7 @@ describe('JSON-RPC framing and response routing', () => {
 						sendBulk: async () => [],
 					} as never)
 					const errors: unknown[] = []
-					provider.on('error', (error) => errors.push(error))
+					await provider.on('error', (error) => errors.push(error))
 					try {
 						await expect(provider.send('probe', [])).rejects.toMatchObject({
 							code: 'BAD_DATA',
@@ -244,7 +244,7 @@ describe('JSON-RPC framing and response routing', () => {
 					const provider = new TevmProvider({
 						send: (request: JsonRpcPayload) => {
 							if (request.method === 'eth_chainId' || !fail) return answerChainId(request)
-							if (synchronous) throw new Error(message)
+							if (synchronous) throw Object.assign(new Error(message), { data: message })
 							return Promise.reject(new Error(message))
 						},
 						sendBulk: async () => [],
@@ -256,7 +256,12 @@ describe('JSON-RPC framing and response routing', () => {
 							payload: { method: 'probe' },
 						})
 						expect(await provider._send({ jsonrpc: '2.0', id: 77, method: 'probe', params: [] })).toEqual([
-							{ id: 77, method: 'probe', jsonrpc: '2.0', error: { code: -32000, message } },
+							{
+								id: 77,
+								method: 'probe',
+								jsonrpc: '2.0',
+								error: { code: -32000, message, ...(synchronous ? { data: message } : {}) },
+							},
 						])
 						fail = false
 						await expect(provider.send('probe', [])).resolves.toBe('0x1')
@@ -451,6 +456,219 @@ describe('against an in-memory Tevm node', () => {
 				}),
 				runs(250),
 			)
+		},
+		timeout,
+	)
+})
+
+it(
+	'checks every topic position even when the transport only returns candidates',
+	async () => {
+		const topic = fc.constantFrom('a', 'b', 'c')
+		const rule = fc.oneof(fc.constant(null), fc.constant(undefined), topic, fc.array(topic, { maxLength: 3 }))
+		const word = (value: string) => `0x${value.repeat(64)}`
+		const provider = await TevmProvider.createMemoryProvider({})
+		try {
+			await fc.assert(
+				fc.asyncProperty(
+					fc.array(rule, { maxLength: 4 }),
+					fc.array(fc.array(topic, { maxLength: 4 }), { minLength: 1, maxLength: 8 }),
+					async (filter, rows) => {
+						vectors++
+						const query = filter.map((r) =>
+							r === null || r === undefined ? r : typeof r === 'string' ? word(r.toUpperCase()) : r.map(word),
+						)
+						const expected = rows.flatMap((row, index) => {
+							if (row.length < filter.length) return []
+							for (const [i, value] of row.entries()) {
+								const pattern = filter[i]
+								if (pattern?.length && !pattern.includes(value)) return []
+							}
+							return [index]
+						})
+						const sent: unknown[] = []
+						provider.send = async (method, params) => {
+							if (method === 'eth_chainId') return '0x1'
+							if (method !== 'eth_getLogs') throw new Error(method)
+							sent.push(params)
+							return rows.map((row, index) => ({
+								address: `0x${'11'.repeat(20)}`,
+								blockHash: word('1'),
+								transactionHash: word('2'),
+								blockNumber: '0x1',
+								transactionIndex: '0x0',
+								data: '0x',
+								removed: false,
+								logIndex: toQuantity(index),
+								topics: row.map(word),
+							}))
+						}
+						const logs = await provider.getLogs({
+							topics: query as (string | string[] | null)[],
+							fromBlock: 1,
+							toBlock: 1,
+						})
+						expect(logs.map((log) => log.index)).toEqual(expected)
+						expect(sent).toHaveLength(1)
+						expect(JSON.stringify(sent)).not.toContain('null')
+					},
+				),
+				runs(300),
+			)
+		} finally {
+			provider.destroy()
+		}
+	},
+	timeout,
+)
+
+describe('adapter boundary invariants', () => {
+	const request = (id: number): JsonRpcPayload => ({ id, method: 'probe', params: [], jsonrpc: '2.0' })
+	const ids = fc.array(fc.nat(), { minLength: 1, maxLength: 16 })
+
+	it(
+		'preserves defined JSON error data without copying nested values',
+		async () => {
+			await fc.assert(
+				fc.asyncProperty(fc.nat(), fc.integer(), fc.string(), fc.jsonValue(), async (id, code, message, data) => {
+					vectors++
+					const provider = new TevmProvider({
+						send: (req: JsonRpcPayload) =>
+							req.method === 'eth_chainId' ? answerChainId(req) : Promise.reject({ code, message, data }),
+						sendBulk: async () => [],
+					} as never)
+					try {
+						const [reply] = await provider._send(request(id))
+						expect(reply).toStrictEqual({ id, method: 'probe', jsonrpc: '2.0', error: { code, message, data } })
+						expect(reply && 'error' in reply && reply.error.data).toBe(data)
+					} finally {
+						provider.destroy()
+					}
+				}),
+				runs(100),
+			)
+		},
+		timeout,
+	)
+
+	it(
+		'forwards out-of-order mixed bulk responses without normalizing their sequence',
+		async () => {
+			await fc.assert(
+				fc.asyncProperty(ids, async (values) => {
+					vectors++
+					const batch = values.map(request)
+					const replies = values
+						.map((id, index) =>
+							index % 2 === 0 ? { id, result: index } : { id, error: { code: -32000, message: String(index) } },
+						)
+						.reverse()
+					const provider = new TevmProvider({
+						send: answerChainId,
+						sendBulk: async (received: JsonRpcPayload[]) => {
+							expect(received).toBe(batch)
+							return replies
+						},
+					} as never)
+					try {
+						expect(await provider._send(batch)).toBe(replies)
+					} finally {
+						provider.destroy()
+					}
+				}),
+				runs(100),
+			)
+		},
+		timeout,
+	)
+
+	it(
+		'propagates a bulk rejection by identity without retrying individual requests',
+		async () => {
+			await fc.assert(
+				fc.asyncProperty(ids, fc.jsonValue(), async (values, data) => {
+					vectors++
+					const failure = { data }
+					const attempts: string[] = []
+					const provider = new TevmProvider({
+						send: (req: JsonRpcPayload) => {
+							if (req.method !== 'eth_chainId') attempts.push(req.method)
+							return answerChainId(req)
+						},
+						sendBulk: () => {
+							attempts.push('bulk')
+							throw failure
+						},
+					} as never)
+					try {
+						await expect(provider._send(values.map(request))).rejects.toBe(failure)
+						expect(attempts).toEqual(['bulk'])
+					} finally {
+						provider.destroy()
+					}
+				}),
+				runs(80),
+			)
+		},
+		timeout,
+	)
+
+	it(
+		'preserves named EIP-1193 params across overlapping calls',
+		async () => {
+			const provider = new TevmProvider({
+				send: (req: JsonRpcPayload) =>
+					req.method === 'eth_chainId' ? answerChainId(req) : { id: req.id, result: req.params },
+				sendBulk: async () => [],
+			} as never)
+			try {
+				const params = fc.record({ address: fc.string(), options: fc.jsonValue() })
+				await fc.assert(
+					fc.asyncProperty(fc.array(params, { minLength: 2, maxLength: 6 }), async (inputs) => {
+						vectors++
+						const replies = await Promise.all(inputs.map((params) => provider.request({ method: 'probe', params })))
+						expect(replies).toStrictEqual(inputs)
+					}),
+					runs(80),
+				)
+			} finally {
+				provider.destroy()
+			}
+		},
+		timeout,
+	)
+
+	it(
+		'sends exactly the concrete prefix despite arbitrary suffix constraints',
+		async () => {
+			const sent: unknown[] = []
+			const provider = new TevmProvider({
+				send: (req: JsonRpcPayload) => {
+					if (req.method === 'eth_chainId') return answerChainId(req)
+					sent.push(req.params)
+					return { id: req.id, result: [] }
+				},
+				sendBulk: async () => [],
+			} as never)
+			try {
+				const word = fc.nat().map((n) => `0x${n.toString(16).padStart(64, '0')}`)
+				const prefix = fc.array(word, { maxLength: 2 })
+				const suffix = fc.oneof(word, fc.array(word, { maxLength: 3 }))
+				await fc.assert(
+					fc.asyncProperty(prefix, fc.boolean(), suffix, fc.nat(10000), async (pre, empty, post, block) => {
+						vectors++
+						sent.length = 0
+						const topics = [...pre, empty ? [] : null, post]
+						await provider.getLogs({ fromBlock: block, toBlock: block + 1, topics })
+						// Ethers omits the topics field for a fully unconstrained prefix.
+						const range = { fromBlock: toQuantity(block), toBlock: toQuantity(block + 1) }
+						expect(sent).toEqual([[pre.length ? { ...range, topics: pre } : range]])
+					}),
+					runs(120),
+				)
+			} finally {
+				provider.destroy()
+			}
 		},
 		timeout,
 	)

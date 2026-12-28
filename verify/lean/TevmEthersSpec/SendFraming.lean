@@ -42,6 +42,11 @@ structure Backend where
     It carries the id of the request that failed. -/
 def thrown (r : Request) : Response := ⟨r.id, true, 0⟩
 
+/-- An optional JSON data field is orthogonal to the framing model. A present
+    field is a singleton, including when the JSON value is null. -/
+def withErrorData {α : Type} (r : Request) (data : Option α) : Response × List α :=
+  (thrown r, data.toList)
+
 /-- The one response `_send` produces for a single payload:
     `try { await this.#transport.send(payload) } catch (reason) { toJsonRpcError(payload, reason) }`. -/
 def answer (b : Backend) (r : Request) : Response :=

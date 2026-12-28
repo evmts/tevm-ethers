@@ -1,0 +1,11 @@
+{
+	"README.md": [
+		"src/TevmProvider.spec.ts",
+		"src/TevmProvider.transport.spec.ts",
+		"src/TevmProvider.requests.spec.ts",
+		"src/TevmProvider.logs.spec.ts",
+		"src/contract/Contract.spec.ts",
+		"src/contract/Interface.behavior.spec.ts",
+		"src/jsonRpcAutomining.spec.ts"
+	]
+}

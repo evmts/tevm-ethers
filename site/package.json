@@ -5,8 +5,9 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vocs dev",
-		"build": "vocs build",
-		"build:app": "vocs build",
+		"test": "node --test test/docs-check.mjs",
+		"build": "vocs build && node --experimental-vm-modules ../bench/frontend.mjs",
+		"build:app": "pnpm run build",
 		"preview": "vocs preview"
 	},
 	"dependencies": {

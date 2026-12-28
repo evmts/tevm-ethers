@@ -12,6 +12,7 @@ import { TevmSites } from '../components/TevmSites'
 	<span className="tevm-hero-eyebrow">@tevm/ethers</span>
 	<h1>Ethers.js, powered by a <span className="tevm-hero-accent">local EVM</span></h1>
 	<p className="tevm-hero-sub">`@tevm/ethers` plugs an in-memory Tevm node straight into ethers.js v6. Swap your `JsonRpcProvider` for a `TevmProvider` and every call executes locally — no network, no fork URL, no rate limits — with contracts that infer their types from the ABI.</p>
+	<p>Starting a fresh project? Set the <a href="/getting-started#install">dependency overrides</a> before installing.</p>
 	<div className="tevm-hero-actions">
 		<InstallCommand />
 		<a className="tevm-button" href="/playground">Try the playground →</a>
@@ -27,18 +28,22 @@ const provider = await TevmProvider.createMemoryProvider({
 	miningConfig: { type: 'auto' },
 })
 
-const chainId = await provider.send('eth_chainId', [])
-const blockNumber = await provider.getBlockNumber()
-
-console.log({ chainId, blockNumber })
+try {
+	const chainId = await provider.send('eth_chainId', [])
+	const blockNumber = await provider.getBlockNumber()
+	console.log({ chainId, blockNumber })
+} finally {
+	provider.destroy()
+}
 ```
 
 <ProviderComparison />
 
 ## Contracts that type themselves
 
-`Contract` infers every method, argument, and return type from a const ABI — no code
-generation step, no `any` leaking through.
+`Contract` infers methods and argument types from a const ABI. Use
+`populateTransaction` to encode a `balanceOf` call locally. You can inspect
+the calldata without a provider or a deployed token.
 
 ```ts
 import { Contract } from '@tevm/ethers'
@@ -53,10 +58,12 @@ const abi = [
 	},
 ] as const
 
-const token = new Contract('0x0000000000000000000000000000000000000000', abi, provider)
-const balance = await token.balanceOf('0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045')
-//    ^? bigint — inferred from the ABI
+const token = new Contract('0x0000000000000000000000000000000000001234', abi)
+const request = await token.balanceOf.populateTransaction('0x0000000000000000000000000000000000000001')
+console.log(request.data) // 0x70a082310000000000000000000000000000000000000000000000000000000000000001
 ```
+
+To read a balance as a `bigint`, [deploy a token and call it with a provider](/guides/typed-contracts#a-complete-runnable-example).
 
 <TypedContractDemo />
 

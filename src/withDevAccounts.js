@@ -93,6 +93,10 @@ export const withDevAccounts = (provider) => {
 	const forward = (payload) =>
 		/** @type {Promise<JsonRpcResponse>} */ (provider.tevm.send(/** @type {NodeRequest} */ (payload)))
 
+	/** @param {JsonRpcPayload[]} payloads */
+	const forwardBulk = (payloads) =>
+		/** @type {Promise<JsonRpcResponse[]>} */ (provider.tevm.sendBulk(/** @type {NodeRequest[]} */ (payloads)))
+
 	/** @param {import('ethers').TransactionRequest & { gas?: string, input?: string }} request */
 	const signTransaction = async ({ gas, input, ...request }) => {
 		const account = requireAccount(request.from)
@@ -211,12 +215,10 @@ export const withDevAccounts = (provider) => {
 		 */
 		sendBulk: async (payloads) => {
 			const answers = await Promise.all(payloads.map(answer))
+			// A batch without account requests reaches the node unchanged, and so does its reply.
+			if (!answers.some(Boolean)) return forwardBulk(payloads)
 			const rest = payloads.filter((_, index) => !answers[index])
-			const forwarded = /** @type {JsonRpcResponse[]} */ (
-				rest.length > 0 || payloads.length === 0
-					? await provider.tevm.sendBulk(/** @type {NodeRequest[]} */ (rest))
-					: []
-			)
+			const forwarded = rest.length > 0 ? await forwardBulk(rest) : []
 			return [...answers.filter((response) => response !== undefined), ...forwarded]
 		},
 	}

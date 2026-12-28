@@ -189,6 +189,7 @@ RESOLVE = SourceRef(PROVIDER, "resolveTevmNode")
 CREATE = SourceRef(PROVIDER, "createMemoryProvider")
 CONSTRUCTOR = SourceRef(PROVIDER, "constructor")
 REQUEST = SourceRef(PROVIDER, "request")
+GET_LOGS = SourceRef(PROVIDER, "getLogs")
 SEND = SourceRef(PROVIDER, "_send")
 TO_ERROR = SourceRef(PROVIDER, "toJsonRpcError")
 INTERFACE = SourceRef(CONTRACT, "Interface")
@@ -206,6 +207,7 @@ ALL_REFS: Tuple[SourceRef, ...] = (
     CREATE,
     CONSTRUCTOR,
     REQUEST,
+    GET_LOGS,
     SEND,
     TO_ERROR,
     INTERFACE,
@@ -366,6 +368,29 @@ PAD_DECLS = f"""\
 
 def build_theorems() -> List[Theorem]:
     out: List[Theorem] = []
+
+    # Four possible positions in an EVM log. hit_i means the normalized topic
+    # occurs in the alternatives list at i. A wildcard still needs a position.
+    topic_decls = ["(declare-const rules Int)", "(declare-const topics Int)"]
+    conditions = []
+    for i in range(4):
+        topic_decls += [f"(declare-const wild{i} Bool)", f"(declare-const hit{i} Bool)"]
+        conditions.append(f"(=> (< {i} rules) (and (< {i} topics) (or wild{i} hit{i})))")
+    topic_decls.append(f"(define-fun accepted () Bool {conj(conditions)})")
+    selected = ite_chain("i", [f"(or wild{j} hit{j})" for j in range(4)])
+    out.append(
+        Theorem(
+            name="log_topic_match_checks_every_position",
+            logic="QF_LIA",
+            doc="A returned log has every requested position, and a mismatch at any concrete "
+            "position excludes it even after an earlier matching or wildcard topic.",
+            refs=(GET_LOGS, DEP_ETHERS),
+            decls="\n".join(topic_decls + ["(declare-const i Int)"]),
+            hyps=("(<= 0 topics 4)", "(<= 0 i)", "(< i rules)", "(<= rules 4)", "accepted"),
+            claim=f"(and (<= rules topics) {selected})",
+            lean=("LogTopics.enough_topics", "LogTopics.positional_match", "LogTopics.undefined_matches_null"),
+        )
+    )
 
     out.append(
         Theorem(
@@ -529,6 +554,7 @@ def build_theorems() -> List[Theorem]:
             claim="(and found (=> threw resp_error) (=> (not threw) (= resp_error backend_error)))",
             lean=(
                 "SendFraming.answer_id",
+                "SendFraming.thrown_preserves_data",
                 "SendFraming.demux_single",
                 "SendFraming.thrown_send_settles_as_error",
                 "SendFraming.provider_delivers_exact_response",

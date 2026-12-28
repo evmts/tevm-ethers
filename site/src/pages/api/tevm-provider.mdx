@@ -16,9 +16,9 @@ whose JSON-RPC backend is an in-process Tevm node.
 class TevmProvider extends JsonRpcApiProvider
 ```
 
-Every method of `JsonRpcApiProvider` and `AbstractProvider` is inherited unchanged
+Use the standard ethers methods on `TevmProvider`
 (`getBalance`, `getBlock`, `getBlockNumber`, `getTransactionReceipt`, `call`, `estimateGas`,
-`broadcastTransaction`, `send`, `on`, ...). Only the additions are documented here.
+`broadcastTransaction`, `send`, `on`, ...). This page covers the additions and overrides.
 
 ## `TevmProvider.createMemoryProvider(options?)`
 
@@ -130,6 +130,14 @@ try {
 	provider.destroy()
 }
 ```
+
+## `provider.getLogs(filter)`
+
+The published `@tevm/ethers@1.0.0-next.148` inherits ethers' `getLogs`. The version on `main`
+overrides it to check every indexed topic position, including those after a wildcard.
+It sends the topics before the first wildcard to the backend and checks the full filter locally.
+Use smaller block ranges if that prefix matches more logs than the backend can return.
+Raw `eth_getLogs` requests through `provider.send` keep the backend's filter behavior.
 
 ## `provider._send(payload)`
 

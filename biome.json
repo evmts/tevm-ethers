@@ -130,6 +130,9 @@
 			},
 			"security": {
 				"noDangerouslySetInnerHtml": "off"
+			},
+			"nursery": {
+				"noFloatingPromises": "error"
 			}
 		}
 	},

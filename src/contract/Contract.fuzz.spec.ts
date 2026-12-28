@@ -59,7 +59,8 @@ describe('ABI adapter properties', () => {
 							return encoded
 						},
 					})
-					const result = await contract.echo(items, text, { blockTag: 'latest' })
+					const named = items.map(([owner, delta, payload]) => ({ owner, delta, payload }))
+					const result = await contract.echo(named, text, { blockTag: 'latest' })
 					expect(result.toArray(true)).toEqual([items, text])
 				}),
 				options,

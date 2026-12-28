@@ -21,8 +21,11 @@ An ethers `BaseContract` with methods and events derived from a `const` ABI.
   multiple outputs become an ethers `Result` intersected with the output tuple.
 - **`nonpayable` / `payable` functions** resolve to a `ContractTransactionResponse`; use
   `.staticCall()` for the decoded return value.
-- **`queryFilter`** narrows the log `args` for any event name present in the ABI, and falls back to
-  `EventLog | Log` for unknown names.
+- **Decoded arrays** are readonly at every dimension, including arrays in event arguments.
+  Use a copy such as `[...values]` to append elements.
+- **`queryFilter`** can return an `UndecodedEventLog` for a matching log that fails to decode.
+  A known name gives you typed fields after you check for `args`. Wildcard queries retain
+  the broader `EventLog | Log` type.
 
 ```ts twoslash
 // @noErrors
@@ -61,8 +64,11 @@ const token: TypesafeEthersContract<typeof abi> = new Contract(
 // `ok` is boolean — the decoded return value of a write method
 const ok = await token.transfer.staticCall('0x0000000000000000000000000000000000000002', 1n)
 
-// `logs[n].args` is typed from the Transfer event
 const logs = await token.queryFilter('Transfer', 0, 'latest')
+for (const log of logs) {
+	if ('args' in log) console.log(log.args.value) // bigint
+	else console.error(log.error)
+}
 ```
 
 ### Solidity → TypeScript mapping
@@ -72,7 +78,7 @@ const logs = await token.queryFilter('Transfer', 0, 'latest')
 | `uintN` / `intN`               | `bigint`                                               |
 | `bool`                         | `boolean`                                              |
 | `address`, `string`, `bytesN`  | `string`                                               |
-| `T[]` / `T[N]`                 | `Array<mapped T>`                                      |
+| `T[]` / `T[N]`                 | `ReadonlyArray<mapped T>`                              |
 | `tuple`                        | ethers `Result` intersected with the mapped components |
 | no outputs                     | An empty ethers `Result`                                                 |
 
@@ -120,14 +126,14 @@ const abi = [
 const provider = await TevmProvider.createMemoryProvider({})
 const token = new Contract('0x0000000000000000000000000000000000000001', abi, provider)
 
-const transfer: BaseContractMethod<[string, bigint], boolean> = token.transfer
+const transfer: BaseContractMethod<[`0x${string}`, bigint], boolean> = token.transfer
 console.log(transfer.name) // 'transfer'
 ```
 
 ## `ContractMethodArgs<A>`
 
 ```ts
-type ContractMethodArgs<A extends ReadonlyArray<any>> = [...A, Overrides] | A
+type ContractMethodArgs<A extends readonly unknown[]> = [...A, Overrides] | [...A]
 ```
 
 The argument tuple a contract method accepts: the ABI-derived arguments, optionally followed by an

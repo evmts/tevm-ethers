@@ -1,0 +1,1744 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+overrides:
+  '@ethereumjs/binarytree': 10.1.2
+  '@ethereumjs/block': 10.1.2
+  '@ethereumjs/blockchain': 10.1.2
+  '@ethereumjs/common': 10.1.2
+  '@ethereumjs/evm': 10.1.2
+  '@ethereumjs/mpt': 10.1.2
+  '@ethereumjs/rlp@^10.0.0': 10.1.2
+  '@ethereumjs/statemanager': 10.1.2
+  '@ethereumjs/tx': 10.1.2
+  '@ethereumjs/util@^10.0.0': 10.1.2
+  '@ethereumjs/vm': 10.1.2
+
+importers:
+
+  .:
+    dependencies:
+      '@tevm/contract':
+        specifier: 1.0.1
+        version: 1.0.1(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/ethers':
+        specifier: 1.0.0-next.148
+        version: 1.0.0-next.148(ethers@6.18.0)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      ethers:
+        specifier: 6.18.0
+        version: 6.18.0
+      solc:
+        specifier: 0.8.30
+        version: 0.8.30
+      viem:
+        specifier: 2.46.0
+        version: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    devDependencies:
+      '@types/node':
+        specifier: 22.19.2
+        version: 22.19.2
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+
+packages:
+
+  '@adraffy/ens-normalize@1.11.1':
+    resolution: {integrity: sha512-nhCBV3quEgesuf7c7KYfperqSS14T8bYuvJ8PcLJp6znkZpFc0AuW4qBtr8eKVyPPe/8RSr7sglCWPU5eaxwKQ==}
+
+  '@effect/schema@0.75.5':
+    resolution: {integrity: sha512-TQInulTVCuF+9EIbJpyLP6dvxbQJMphrnRqgexm/Ze39rSjfhJuufF7XvU3SxTgg3HnL7B/kpORTJbHhlE6thw==}
+    deprecated: this package has been merged into the main effect package
+    peerDependencies:
+      effect: ^3.9.2
+
+  '@ethereumjs/binarytree@10.1.2':
+    resolution: {integrity: sha512-szugxzYrQHRvlhbu0BrcW/Kw7tg3K0b1HbKCdwRrFhvz80RbGfML2wqDDZhO5NyvHqWpS+Rt9q+qV9LxOHCP6w==}
+    engines: {node: '>=20'}
+
+  '@ethereumjs/block@10.1.2':
+    resolution: {integrity: sha512-VNH6sRKsHacsOFiizeY98L6eQhMw7bRavbacUUwcFIXe6IgeKLT0y3QCcS55dJGJDGtb/TsJnas1dt411K2Vzw==}
+    engines: {node: '>=20'}
+
+  '@ethereumjs/blockchain@10.1.2':
+    resolution: {integrity: sha512-fyLGOekCWYaYYT9Zf0SYuNwz9zRhxgHbCU0c+Vr1QqBt7VMn8GsHYg5s5GVPBYYqqbpBoJOzqBfE/fnMjBmRcQ==}
+    engines: {node: '>=20'}
+
+  '@ethereumjs/common@10.1.2':
+    resolution: {integrity: sha512-whWnhqAxwpDy4zWkM6rqMzb8nioZJpiys01N57+HDyanvK5IRzodV5tdMRDt66PD5vDjl2c9K5UcB039gU2Oyw==}
+
+  '@ethereumjs/evm@10.1.2':
+    resolution: {integrity: sha512-yIslek2pcsUQwBJFeeamN529hbNYBtrSuneSCMn4AM71WAx8vntgDbzYoAJsG/whyB9wOVvzHXubju1JXmaEag==}
+    engines: {node: '>=20'}
+
+  '@ethereumjs/mpt@10.1.2':
+    resolution: {integrity: sha512-dBlXpkP1ssp+AcUxsJUrY72LZuE1JQEp1AZn5mgmbBcd2Gwkpyi57q4zATlZbxrZUxp/K9UIidgqxQWcOCbo5g==}
+    engines: {node: '>=20'}
+
+  '@ethereumjs/rlp@10.1.2':
+    resolution: {integrity: sha512-T5Zt6C2pd02Wd88Q9A5/UX+He1Q2Y1LntHxz/038tfbUMiqby4fYSSTLEDx+TEfJqw1BsJSBY/TSu6goUzlk+w==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  '@ethereumjs/rlp@5.0.2':
+    resolution: {integrity: sha512-DziebCdg4JpGlEqEdGgXmjqcFoJi+JGulUXwEjsZGAscAQ7MyD/7LE/GVCP29vEQxKc7AAwjT3A2ywHp2xfoCA==}
+    engines: {node: '>=18'}
+    hasBin: true
+
+  '@ethereumjs/statemanager@10.1.2':
+    resolution: {integrity: sha512-Pkm9VHF19wxT5c0jB+IDiQBv4W42o0wYSS1NLXeRea0D6CDBu0CLo9ihhnQgM368zXPl6JRbLS+YiG8tJkz4aA==}
+
+  '@ethereumjs/trie@6.2.1':
+    resolution: {integrity: sha512-MguABMVi/dPtgagK+SuY57rpXFP+Ghr2x+pBDy+e3VmMqUY+WGzFu1QWjBb5/iJ7lINk4CI2Uwsih07Nu9sTSg==}
+    engines: {node: '>=18'}
+
+  '@ethereumjs/tx@10.1.2':
+    resolution: {integrity: sha512-bAYK3YaYkk+auzxGfZSRVDbLHvboJNTx8/tV6jaqgPVlrA1QKEEADDEp/EGz+KI4NQmTGxEtXZ8tV/WjniRNww==}
+    engines: {node: '>=20'}
+
+  '@ethereumjs/util@10.1.2':
+    resolution: {integrity: sha512-UPBgXtHHfQugoXOSAoeG3jdmPbl37cwV9y3XqTPAnw8tJj8np14TPV2uc5lOs7C2LMF9Ubn66zyaiYxgwGppng==}
+    engines: {node: '>=20'}
+
+  '@ethereumjs/util@9.1.0':
+    resolution: {integrity: sha512-XBEKsYqLGXLah9PNJbgdkigthkG7TAGvlD/sH12beMXEyHDyigfcbdvHhmLyDWgDyOJn4QwiQUaF7yeuhnjdog==}
+    engines: {node: '>=18'}
+
+  '@ethereumjs/vm@10.1.2':
+    resolution: {integrity: sha512-7GwDX2Sq8szLDwb1Y8zDFNBJrekdVMuS/8VYcxf1DCAPO2yp677vIoip8+Ge/J5uK3dq0eTGb8gTPvZvOdRZ/Q==}
+    engines: {node: '>=20'}
+
+  '@isaacs/cliui@9.0.0':
+    resolution: {integrity: sha512-AokJm4tuBHillT+FpMtxQ60n8ObyXBatq7jD2/JA9dxbDDokKQm8KMht5ibGzLVU9IJDIKK4TPKgMHEYMn3lMg==}
+    engines: {node: '>=18'}
+
+  '@jridgewell/gen-mapping@0.3.13':
+    resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
+
+  '@jridgewell/remapping@2.3.5':
+    resolution: {integrity: sha512-LI9u/+laYG4Ds1TDKSJW2YPrIlcVYOwi2fUC6xB43lueCjgxV4lffOCZCtYFiH6TNOX+tQKXx97T4IKHbhyHEQ==}
+
+  '@jridgewell/resolve-uri@3.1.3':
+    resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
+    engines: {node: '>=6.0.0'}
+
+  '@jridgewell/sourcemap-codec@1.6.0':
+    resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
+
+  '@jridgewell/trace-mapping@0.3.31':
+    resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@js-sdsl/ordered-map@4.4.2':
+    resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
+
+  '@noble/ciphers@1.3.0':
+    resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@noble/curves@1.2.0':
+    resolution: {integrity: sha512-oYclrNgRaM9SsBUBVbb8M6DTV7ZHRTKugureoYEncY5c65HOmRzvSiTE3y5CYaPYJA/GVkrhXEoF0M3Ya9PMnw==}
+
+  '@noble/curves@1.4.2':
+    resolution: {integrity: sha512-TavHr8qycMChk8UwMld0ZDRvatedkzWfH8IiaeGCfymOP5i0hSCozz9vHOL0nkwk7HRMlFnAiKpS2jrUmSybcw==}
+
+  '@noble/curves@1.9.0':
+    resolution: {integrity: sha512-7YDlXiNMdO1YZeH6t/kvopHHbIZzlxrCV9WLqCY6QhcXOoXiNCMDqJIglZ9Yjx5+w7Dz30TITFrlTjnRg7sKEg==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@noble/curves@1.9.1':
+    resolution: {integrity: sha512-k11yZxZg+t+gWvBbIswW0yoJlu8cHOC7dhunwOzoWH/mXGBiYyR4YY6hAEK/3EUs4UpB8la1RfdRpeGsFHkWsA==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@noble/curves@2.5.2':
+    resolution: {integrity: sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ==}
+    engines: {node: '>= 20.19.0'}
+
+  '@noble/hashes@1.3.2':
+    resolution: {integrity: sha512-MVC8EAQp7MvEcm30KWENFjgR+Mkmf+D189XJTkFIlwohU5hcBbn1ZkKq7KVTi2Hme3PMGF390DaL52beVrIihQ==}
+    engines: {node: '>= 16'}
+
+  '@noble/hashes@1.4.0':
+    resolution: {integrity: sha512-V1JJ1WTRUqHHrOSh597hURcMqVKVGL/ea3kv0gSnEdsEZ0/+VyPghM1lMNGc00z7CIQorSvbKpuJkxvuHbvdbg==}
+    engines: {node: '>= 16'}
+
+  '@noble/hashes@1.8.0':
+    resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
+    engines: {node: ^14.21.3 || >=16}
+
+  '@noble/hashes@2.5.1':
+    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
+    engines: {node: '>= 20.19.0'}
+
+  '@openzeppelin/contracts@5.4.0':
+    resolution: {integrity: sha512-eCYgWnLg6WO+X52I16TZt8uEjbtdkgLC0SUX/xnAksjjrQI4Xfn4iBRoI5j55dmlOhDv1Y7BoR3cU7e3WWhC6A==}
+
+  '@pinojs/redact@0.4.0':
+    resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
+
+  '@ponder/utils@0.2.18':
+    resolution: {integrity: sha512-pWacQuohfKlKO440zC39C1l6AH+Vx18mca0cPkxM0YnrB70px5hEwLKrc3fU4DMu72j4pljy/Mvfm95FBouYjw==}
+    peerDependencies:
+      typescript: '>=5.0.4'
+      viem: '>=2'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@scure/base@1.1.9':
+    resolution: {integrity: sha512-8YKhl8GHiNI/pU2VMaofa2Tor7PJRAjwQLBBuilkJ9L5+13yVbC7JO/wS7piioAvPSwR3JKM1IJ/u4xQzbcXKg==}
+
+  '@scure/base@1.2.6':
+    resolution: {integrity: sha512-g/nm5FgUa//MCj1gV09zTJTaM6KBAHqLN907YVQqf7zC49+DcO4B1so4ZX07Ef10Twr6nuqYEH9GEggFXA4Fmg==}
+
+  '@scure/bip32@1.4.0':
+    resolution: {integrity: sha512-sVUpc0Vq3tXCkDGYVWGIZTRfnvu8LoTDaev7vbwh0omSvVORONr960MQWdKqJDCReIEmTj3PAr73O3aoxz7OPg==}
+
+  '@scure/bip32@1.7.0':
+    resolution: {integrity: sha512-E4FFX/N3f4B80AKWp5dP6ow+flD1LQZo/w8UnLGYZO674jS6YnYeepycOOksv+vLPSpgN35wgKgy+ybfTb2SMw==}
+
+  '@scure/bip39@1.3.0':
+    resolution: {integrity: sha512-disdg7gHuTDZtY+ZdkmLpPCk7fxZSu3gBiEGuoC1XYxv9cGx3Z6cpTggCgW6odSOOIXCiDjuGejW+aJKCY/pIQ==}
+
+  '@scure/bip39@1.6.0':
+    resolution: {integrity: sha512-+lF0BbLiJNwVlev4eKelw1WWLaiKXw7sSl8T6FvBlWkdX+94aGJ4o8XjUdlyhTCjd8c+B3KT3JfS8P0bLRNU6A==}
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@tevm/actions@1.0.0-next.149':
+    resolution: {integrity: sha512-cFM2HVYg/rXykL83QFGqIU6Eg7M1d0/O67f2tbrakQAJOpMRzW3lwEDjpuRp154t4aPwrmGDOzQCI3DAH94tng==}
+    peerDependencies:
+      viem: ^2.37.9
+      zod: ^4.1.11
+
+  '@tevm/address@1.0.0-next.148':
+    resolution: {integrity: sha512-yBPMy8DbveoM/+lyvYtS+Pjdehi3la9Ppxtt7+YMwDkmZZlcx53Ws1qByIaaiDjFsq0ZhWHGSagOfpUS3kRjDg==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/base-bundler@1.0.0-next.149':
+    resolution: {integrity: sha512-HwGX3C7ehWkJCJnRtgBvGProdurGskiCADPzagBjPLcF4a19lp4u/Ti8yiDyQrJ4tV3b8OPIjLviiBT3ZvA0MQ==}
+
+  '@tevm/block@1.0.0-next.148':
+    resolution: {integrity: sha512-HQbwKIaoWzXGdAfSR7SyhMHP+0Dx6ObRL4ealAU7zpfd3PqQIB4Ga7hIDDxox0YYkaNmFvJKKq3jjKdplk7FrQ==}
+
+  '@tevm/blockchain@1.0.0-next.148':
+    resolution: {integrity: sha512-y7evKF2TVtYNCjM3744R6eVQyeoyhdo4J4eOH4IdMpR4YIfoa1QueJ7vNftvzp0BHhjMRoz8WXdTZrUwsh9lYw==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/bundler-cache@1.0.0-next.148':
+    resolution: {integrity: sha512-5T89klJ4waDPBh5n2TInmZM1K53Dc+NWjQAJDguWGdqkaUZF4Z2eBlL+mBDJcxLQIUWktRBhBRzqj2/A3+n0VQ==}
+
+  '@tevm/client-types@1.0.0-next.148':
+    resolution: {integrity: sha512-GOgZ38g/zRlb2jYOEBnZjZ9FmkiWb3pHcBPIWerNgPbLpkD3pPDHkxuTQ0Xw6Q5qqtJRFe4P++rAIDFNpCDh8g==}
+
+  '@tevm/common@1.0.0-next.148':
+    resolution: {integrity: sha512-JFi0FJRsSjR8lEeS5U2CYM8u5HZh0mijZADjHjh89yohfV4SATolHJ5wdKGkoa4Y4HGA+qXs62BX7HsgKFj/TA==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/compiler@1.0.0-next.148':
+    resolution: {integrity: sha512-bi5+2FBccxi3og+S6lkhxy5KGntNTK28fsOzoT4OxfdfXfTrpzPfqgLTayCT874PsGJPqjlvfF1YE0Tu0EfcHw==}
+
+  '@tevm/config@1.0.0-next.148':
+    resolution: {integrity: sha512-/ztk5eQqmExLYvf9ZGnQJS4NQEBzq6hkVYjmFmQLyainDL5meWrnmr/5nUuneu74fczAhPkHB3AKUzcqqmx/aQ==}
+
+  '@tevm/contract@1.0.1':
+    resolution: {integrity: sha512-L97Tjx8/j4qT2hRByqrQJQQUpoaTwAxdECeiOTCtfirrLSpJRn4nPJG+2VTYmWqr5zgVz1G4PmgUuPgQKqYfSw==}
+    engines: {node: ^24.24.0 || ^26.15.1}
+
+  '@tevm/decorators@1.0.0-next.148':
+    resolution: {integrity: sha512-gopWEBlub28wBDZ0XZb3O5bFtblh+lBNE/Srf1hSvr2sYrt6xTLXf098vnJMQbCZAV/nRlTRjZg1kKlXVCa9+A==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/effect@1.0.0-rc.151':
+    resolution: {integrity: sha512-9yayiyXSQOaF6ThbBVqRIXZ6VmEdrAPvQgclyFnNt2UOt5RmrusakVptPLiZllMzANb6LnFxZ9pjWLB1ZsnOPQ==}
+
+  '@tevm/errors@1.0.0-next.148':
+    resolution: {integrity: sha512-/VspnlMGtHPtT6AYJX2xSBLK+kohNvC3gX872q13YH7/XtiVmrJVlsa6zrpD1Uw4Ln567yoLfGYI2SelYkFY3w==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/esbuild-plugin@1.0.0-next.148':
+    resolution: {integrity: sha512-qLa2LE/ncqpYSZWGjCjdMSUtW33MevCoA5qsCKMMiauDUBCkTn+4XuL+ysBcyAOIQbtsTx82Q0Qg8sw2Qy4hVg==}
+
+  '@tevm/ethers@1.0.0-next.148':
+    resolution: {integrity: sha512-gaZXbkDstOZrdFqmjaKu3V/XvANu8hFG4uY16lNakdfrXB0Lw27TmuprfjOju+/1A0nNvMoaxscgu/CO5dBeRg==}
+    peerDependencies:
+      ethers: '>6.0.0'
+
+  '@tevm/evm@1.0.0-next.148':
+    resolution: {integrity: sha512-r92OtsI3oE996AZw1xpbgbpwZYZYAtLAs3CzuQXTz2PjpW2jNFbrcN3VCQz3/f1rzCO7dOXRfqQfYbO60mROaA==}
+
+  '@tevm/jsonrpc@1.0.0-next.148':
+    resolution: {integrity: sha512-e+Sln2MzdjvdgRpbu5iGui8YNbUo/riPMu+BSu5feCnVurEtCo0RYZ6ineOK1j2pKSIan3d9aAHqvwFlGJIsbQ==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/logger@1.0.0-next.148':
+    resolution: {integrity: sha512-B8o0V9tW6IwQffN4b8cC8SUk9bWv6AEcupgsqh5o19YyWjZKbZX/Dp3eVyv0h9FD3IsZYl70Fef3Bx7iUrVLAg==}
+
+  '@tevm/node@1.0.0-next.148':
+    resolution: {integrity: sha512-xzMjuUgzTlGzryJfoNqlfqAWJHDgHlNJSj4zuHiK/24dJXWN0Gs3jsHln4bASZJhn+1IPT/qSNfifrwBeNZ9ug==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/precompiles@1.0.0-next.148':
+    resolution: {integrity: sha512-uteo0jtWqNe5B1PJUPX5vMfk4PvLKJo+hDcHnB1/XOAmnq4eawA6czbcDZC/gRZbZzE8Gjb3tT2+MD8oBUJEIw==}
+
+  '@tevm/predeploys@1.0.0-next.148':
+    resolution: {integrity: sha512-h95fBhVIsADvbkVIkZ8kWxXnmmhPc6bCTtgL224or3OjFvrJIjV6OfiNR6thmmRQiZmybApg0qpbyeA9jNRmvw==}
+
+  '@tevm/receipt-manager@1.0.0-next.148':
+    resolution: {integrity: sha512-81ScweBmdzZET8HZ0CIWnzof7t4T0TMrEkrO1syARIpcKuvuhsoyIrkCEFmUbU7T/TxAeHGMFVep7skT1me2ZA==}
+
+  '@tevm/resolutions@1.0.0-next.148':
+    resolution: {integrity: sha512-IWrhb/kicpx/AMCX/HGP10sYSbWGqBDjMsP3jSG/csnYGVnK+D2ekQLxXxSd6Axgw3VkUFgY9qYw7rSg9k9Mjw==}
+
+  '@tevm/rlp@1.0.0-next.148':
+    resolution: {integrity: sha512-XvOmCi0rAPG3nKkXkkE2SIGA/KD7nezGz67bRlLMcCrxovZ0uSKAivPrEw6uI3sKZ2IqBCYUDmJedlpttm9U6A==}
+
+  '@tevm/runtime@1.0.0-next.148':
+    resolution: {integrity: sha512-Xq9VEF1vJCVxYkZb8xcQPi05f45qIxXfV9P0K0adlrX66nYwJLB0EZraqVxgT4SjgCzHEEl1/l2jVlkLoa5EYw==}
+
+  '@tevm/solc@1.0.0-next.148':
+    resolution: {integrity: sha512-GhE+cQKo/xvwMFMqIryaQfp4UyncJOEefc3dzNHCB7F27pqiPcYvdsx+t7CK6SK/ahdRcG7eSQ+/3f9VYKulXA==}
+
+  '@tevm/state@1.0.0-next.148':
+    resolution: {integrity: sha512-by8U3/fAGKf8HTdRAANePMwGdzDLb+Kz5shH0+p5Qd4BOef70/7Cwy/HovwF4gAFA59GsAQrE51ZSPIWJzfqwg==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/sync-storage-persister@1.0.0-next.148':
+    resolution: {integrity: sha512-UHqWFKpHKDzRcb09J8Qo49z2x0wTl4YSCKkwz1pUNpRrOjuiqcVywh/Q+3iwvWC88gxSWsrIG7kQz1Iave6v/Q==}
+
+  '@tevm/test-utils@1.0.0-next.148':
+    resolution: {integrity: sha512-K86d7NO12S3Us5TD92nma5jbvQK/ovwX1uu3CUsBBy+WS25Dz0FC9Lw4+5aI/EM198FP4CfdCe7O9Qt6Pk8tsw==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/trie@1.0.0-next.148':
+    resolution: {integrity: sha512-mHQPPDOvZQUze7g+FFC0jiPy/qcVDLvADpDdVfkiAWlZ2DJiNfq8MOxLikDUv8SGosgKMyMwuBbSbNrNVdAPHw==}
+
+  '@tevm/ts-plugin@1.0.0-next.148':
+    resolution: {integrity: sha512-uKl3loZHLzkFwjBiJc57S7npxlTExqEg8C6wCzZ7gcCCBuwu7cHe5+QU1R90MMamclV+jsgqVNEL33CkGcIWsw==}
+    hasBin: true
+    peerDependencies:
+      typescript: '>=5.0.0'
+
+  '@tevm/tsconfig@1.0.0-next.142':
+    resolution: {integrity: sha512-wSs3HmnIsToNzT3j/p+AYW3KTQ3PvWhLKHvTQh1FpbWG4FiwG4dNO46BsoWAGsr59CLjn/+YUcbt5xFbaMVoUQ==}
+
+  '@tevm/tsupconfig@1.0.0-next.148':
+    resolution: {integrity: sha512-kJblIsgZl7REGfpvm1gQN3aTue0nC4jQ5Orh0D4Wmos2OnTwR3+QHkvINnCzOdFDveqcF/LlrRgZb2FkgSKOzg==}
+
+  '@tevm/tx@1.0.0-next.148':
+    resolution: {integrity: sha512-omQMr5cOVVFulrc2jFJHdlLm9Dck1uRGOHtrJO+BGHo9NaMu6vE+rhfOkUiBpGSUvxdVtgyp9eoFehnvu1MNYw==}
+
+  '@tevm/txpool@1.0.0-next.148':
+    resolution: {integrity: sha512-/RJ/4eJ4fl4VUk9GaCqOuNem0OyF6kkePAh/n2BjDH6KiEwQ54Wn3xknJZwZKHYHYJBzZGE0VtDGlSl86PPtnA==}
+
+  '@tevm/unplugin@1.0.0-next.148':
+    resolution: {integrity: sha512-VoLvZuUXX4Rv/HK2j50qEso9Wjv3Bp6lbhLX+CeGdNDlEYwA2Ovw5D7D7tjAhcxQEk1FuouJ4WzMPMqByXmFYw==}
+
+  '@tevm/utils@1.0.0-next.148':
+    resolution: {integrity: sha512-J5uXzviEo8e2Mhp+Rpapi5fT/DO5EwNsqtJCvZKbeCWcROpTwfWR7CqEFWuU7MYf05T1sWtaqWudP7Tf/KQN7w==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@tevm/vm@1.0.0-next.148':
+    resolution: {integrity: sha512-OHca31KH6soIlOaN2RyFqh9iX2QuuMdPf38W7Wlt3tBssujrq6Xwi9Mv5qXiK8BfM/ysTjoTREXv5nPNnE4Xvg==}
+    peerDependencies:
+      viem: ^2.37.9
+
+  '@types/minimatch@6.0.0':
+    resolution: {integrity: sha512-zmPitbQ8+6zNutpwgcQuLcsEpn/Cj54Kbn7L5pX0Os5kdWplB7xPgEh/g+SWOB/qmows2gpuCaPyduq8ZZRnxA==}
+    deprecated: This is a stub types definition. minimatch provides its own type definitions, so you do not need this installed.
+
+  '@types/node@22.19.2':
+    resolution: {integrity: sha512-LPM2G3Syo1GLzXLGJAKdqoU35XvrWzGJ21/7sgZTUpbkBaOasTj8tjwn6w+hCkqaa1TfJ/w67rJSwYItlJ2mYw==}
+
+  '@types/node@22.7.5':
+    resolution: {integrity: sha512-jML7s2NAzMWc//QSJ1a3prpk78cOPchGvXJsC3C6R6PSMoooztvRVQEz89gmBTBY1SPMaqo5teB4uNHPdetShQ==}
+
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
+
+  '@types/readable-stream@2.3.15':
+    resolution: {integrity: sha512-oM5JSKQCcICF1wvGgmecmHldZ48OZamtMxcGGVICOJA8o8cahXC1zEVAif8iwoc5j8etxFaRFnf095+CDsuoFQ==}
+
+  abitype@1.2.3:
+    resolution: {integrity: sha512-Ofer5QUnuUdTFsBRwARMoWKOH1ND5ehwYhJ3OJ/BQO+StkwQjHw0XyVh4vDttzHB7QOFhPHa/o413PJ82gU/Tg==}
+    peerDependencies:
+      typescript: '>=5.0.4'
+      zod: ^3.22.0 || ^4.0.0
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+      zod:
+        optional: true
+
+  abitype@1.3.0:
+    resolution: {integrity: sha512-fk6Te+bojIFrMvMZrnOO+SxCB+RUksTGOzq/60ZRvs1L+BVzvi2bqt9L3W/17ZLdZsyM1FuYf65P5nlmoiH1Bg==}
+    peerDependencies:
+      typescript: '>=5.0.4'
+      zod: ^3.22.0 || ^4.0.0
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+      zod:
+        optional: true
+
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
+
+  aes-js@4.0.0-beta.5:
+    resolution: {integrity: sha512-G965FqalsNyrPqgEGON7nIx1e/OVENSgiEIzyC63haUMuvNnwIgIjMs52hlTCKhkBny7A2ORNlfY9Zu+jmGk1Q==}
+
+  atomic-sleep@1.0.0:
+    resolution: {integrity: sha512-kNOjDqAh7px0XWNI+4QbzoiR/nTkHAWNud2uvnJquD1/x5a7EQZMJT0AczqK0Qn67oY/TTQ1LbUKajZpp3I9tQ==}
+    engines: {node: '>=8.0.0'}
+
+  balanced-match@4.0.4:
+    resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
+    engines: {node: 18 || 20 || >=22}
+
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
+    engines: {node: 20 || >=22}
+
+  command-exists@1.2.10:
+    resolution: {integrity: sha512-qPRJhebRvgRYPX/XKYl+s0Em7+uu6uoXC9t/FALyVpfKuuIOi+bQp2Pb4mm0rZEWSUAMTqwjun5pFHVObG7qKA==}
+
+  commander@8.3.0:
+    resolution: {integrity: sha512-OkTL9umf+He2DZkUq8f8J9of7yL6RJKI24dVITBmNfZBmri9zYZQrKkuXiKhyfPSu8tUhnVBB1iKXevvnlR4Ww==}
+    engines: {node: '>= 12'}
+
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
+    engines: {node: '>= 8'}
+
+  debug@4.4.3:
+    resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
+    engines: {node: '>=6.0'}
+    peerDependencies:
+      supports-color: '*'
+    peerDependenciesMeta:
+      supports-color:
+        optional: true
+
+  effect@3.18.1:
+    resolution: {integrity: sha512-5aJ7yRlvvkBplMSnhPyol7WYvPenvau12asO3HJhG/126SySWV9D8bscGTbV52XxtC5bwO/VUd5ffjE6uep/1A==}
+
+  effect@3.21.2:
+    resolution: {integrity: sha512-rXd2FGDM8KdjSIrc+mqEELo7ScW7xTVxEf1iInmPSpIde9/nyGuFM710cjTo7/EreGXiUX2MOonPpprbz2XHCg==}
+
+  es-errors@1.3.0:
+    resolution: {integrity: sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==}
+    engines: {node: '>= 0.4'}
+
+  ethereum-cryptography@2.2.1:
+    resolution: {integrity: sha512-r/W8lkHSiTLxUxW8Rf3u4HGB0xQweG2RyETjywylKZSzLWoWAijRz8WCuOtJ6wah+avllXBqZuk29HCCvhEIRg==}
+
+  ethereum-cryptography@3.2.0:
+    resolution: {integrity: sha512-Urr5YVsalH+Jo0sYkTkv1MyI9bLYZwW8BENZCeE1QYaTHETEYx0Nv/SVsWkSqpYrzweg6d8KMY1wTjH/1m/BIg==}
+    engines: {node: ^14.21.3 || >=16, npm: '>=9'}
+
+  ethers@6.18.0:
+    resolution: {integrity: sha512-8h6PNqxNls7A0cUxA3hjJrAYj01L/BKYueh4GHHS2nFB1NeNuMkf+9pBNoNsE84i/Tf5xqHy9SMn66A08zmlrQ==}
+    engines: {node: '>=14.0.0'}
+
+  eventemitter3@5.0.1:
+    resolution: {integrity: sha512-GWkBvjiSZK87ELrYOSESUYeVIc9mvLLf/nXalMOS5dYrgZq9o5OVkbZAVM06CVxYsCwH9BDZFPlQTlPA1j4ahA==}
+
+  eventemitter3@5.0.4:
+    resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
+
+  fast-check@3.23.2:
+    resolution: {integrity: sha512-h5+1OzzfCC3Ef7VbtKdcv7zsstUQwUDlYpUTvjeUsJAssPgLn7QzbboPtL5ro04Mq0rPOsMzl7q5hIbRs2wD1A==}
+    engines: {node: '>=8.0.0'}
+
+  follow-redirects@1.16.3:
+    resolution: {integrity: sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A==}
+    engines: {node: '>=4.0'}
+    peerDependencies:
+      debug: '*'
+    peerDependenciesMeta:
+      debug:
+        optional: true
+
+  foreground-child@3.3.1:
+    resolution: {integrity: sha512-gIXjKqtFuWEgzFRJA9WCQeSJLZDjgJUOMCMzxtvFq/37KojM1BFGufqsCy0r4qSQmYLsZYMeyRqzIWOMup03sw==}
+    engines: {node: '>=14'}
+
+  function-bind@1.1.2:
+    resolution: {integrity: sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==}
+
+  glob@11.1.0:
+    resolution: {integrity: sha512-vuNwKSaKiqm7g0THUBu2x7ckSs3XJLXE+2ssL7/MfTGPLLcrJQ/4Uq1CjPTtO5cCIiRxqvN6Twy1qOwhL0Xjcw==}
+    engines: {node: 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+    hasBin: true
+
+  hasown@2.0.4:
+    resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
+    engines: {node: '>= 0.4'}
+
+  inherits@2.0.4:
+    resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
+
+  is-core-module@2.19.0:
+    resolution: {integrity: sha512-9RFA8t3DI4yJRmG7MC+rbUmT7pRwW+YdIUdHqSmXgsjNdFNRqqWmlZm8iVxqL6SvuGXFK+MUhGZVPa68KUbZHw==}
+    engines: {node: '>= 0.4'}
+
+  isexe@2.0.0:
+    resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
+
+  isows@1.0.7:
+    resolution: {integrity: sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==}
+    peerDependencies:
+      ws: '*'
+
+  jackspeak@4.2.3:
+    resolution: {integrity: sha512-ykkVRwrYvFm1nb2AJfKKYPr0emF6IiXDYUaFx4Zn9ZuIH7MrzEZ3sD5RlqGXNRpHtvUHJyOnCEFxOlNDtGo7wg==}
+    engines: {node: 20 || >=22}
+
+  js-sha3@0.8.0:
+    resolution: {integrity: sha512-gF1cRrHhIzNfToc802P800N8PpXS+evLLXfsVpowqmAFR9uwbi89WvXg2QspOmXL8QL86J4T1EpFu+yUkwJY3Q==}
+
+  jsonc-parser@3.3.1:
+    resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
+
+  lru-cache@10.1.0:
+    resolution: {integrity: sha512-/1clY/ui8CzjKFyjdvwPWJUYKiFVXG2I2cY0ssG7h4+hwk+XOIX7ZSG9Q7TW8TW3Kp3BUSqgFWBLgL4PJ+Blag==}
+    engines: {node: 14 || >=16.14}
+
+  lru-cache@11.0.2:
+    resolution: {integrity: sha512-123qHRfJBmo2jXDbo/a5YOQrJoHF/GNQTLzQ5+IdK5pWpceK17yRc6ozlWd25FxvGKQbIUs91fDFkXmDHTKcyA==}
+    engines: {node: 20 || >=22}
+
+  lru-cache@11.6.6:
+    resolution: {integrity: sha512-Heyr7jU6mBSH7OHibrSrq9YqnGbWmIoYpJgGwhht+5bKBRHK1yPNf/OFk+1MnWTewID1IoALBqctcte5zvu/Kw==}
+    engines: {node: 20 || >=22}
+
+  memorystream@0.3.1:
+    resolution: {integrity: sha512-S3UwM3yj5mtUSEfP41UZmt/0SCoVYUcU1rkXv+BQ5Ig8ndL4sPoJNBUJERafdPb5jjHJGuMgytgKvKIf58XNBw==}
+    engines: {node: '>= 0.10.0'}
+
+  minimatch@10.2.6:
+    resolution: {integrity: sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==}
+    engines: {node: 18 || 20 || >=22}
+
+  minipass@7.1.3:
+    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
+    engines: {node: '>=16 || 14 >=14.17'}
+
+  ms@2.1.3:
+    resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
+
+  on-exit-leak-free@2.1.2:
+    resolution: {integrity: sha512-0eJJY6hXLGf1udHwfNftBqH+g73EU4B504nZeKpz1sYRKafAghwxEJunB2O7rDZkL4PGfsMVnTXZ2EjibbqcsA==}
+    engines: {node: '>=14.0.0'}
+
+  os-tmpdir@1.0.2:
+    resolution: {integrity: sha512-D2FR03Vir7FIu45XBY20mTb+/ZSWB00sjU9jdQXt83gDrI4Ztz5Fs7/yy74g2N5SVQY4xY1qDr4rNddwYRVX0g==}
+    engines: {node: '>=0.10.0'}
+
+  ox@0.12.1:
+    resolution: {integrity: sha512-uU0llpthaaw4UJoXlseCyBHmQ3bLrQmz9rRLIAUHqv46uHuae9SE+ukYBRIPVCnlEnHKuWjDUcDFHWx9gbGNoA==}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  package-json-from-dist@1.0.1:
+    resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
+
+  path-key@3.1.1:
+    resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
+    engines: {node: '>=8'}
+
+  path-parse@1.0.7:
+    resolution: {integrity: sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==}
+
+  path-scurry@2.0.2:
+    resolution: {integrity: sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==}
+    engines: {node: 18 || 20 || >=22}
+
+  picomatch@4.0.7:
+    resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
+    engines: {node: '>=12'}
+
+  pino-abstract-transport@2.0.0:
+    resolution: {integrity: sha512-F63x5tizV6WCh4R6RHyi2Ml+M70DNRXt/+HANowMflpgGFMAym/VKm6G7ZOQRjqN7XbGxK1Lg9t6ZrtzOaivMw==}
+
+  pino-std-serializers@7.1.0:
+    resolution: {integrity: sha512-BndPH67/JxGExRgiX1dX0w1FvZck5Wa4aal9198SrRhZjH3GxKQUKIBnYJTdj2HDN3UQAS06HlfcSbQj2OHmaw==}
+
+  pino@9.14.0:
+    resolution: {integrity: sha512-8OEwKp5juEvb/MjpIc4hjqfgCNysrS94RIOMXYvpYCdm/jglrKEiAYmiumbmGhCvs+IcInsphYDFwqrjr7398w==}
+    hasBin: true
+
+  process-warning@5.1.1:
+    resolution: {integrity: sha512-oCkNVj4OKnKEcocVBcDfiIugN1/cE6rgfT3nCtzeqZPA8+rIxMaQ0xXzIkGP8Gj2qUaP1UR7uhJ1VD8lUCpzCg==}
+
+  pure-rand@6.1.0:
+    resolution: {integrity: sha512-bVWawvoZoBYpp6yIoQtQXHZjmz35RSVHnUOTefl8Vcjr8snTPY1wnpSPMWekcFwbxI6gtmT7rSYPFvz71ldiOA==}
+
+  qheap@1.4.0:
+    resolution: {integrity: sha512-yb0qWRi8rOXCehqmxxp7gM/x/5GqYYpRsvZ9wvbcOSVD0nrmi6BIVO+DpGstSDsDPYbW54lppA7GoNeMpv6q0w==}
+
+  quick-format-unescaped@4.0.4:
+    resolution: {integrity: sha512-tYC1Q1hgyRuHgloV/YXs2w15unPVh8qfu/qCTfhTYamaw7fyhumKa2yGpdSo87vY32rIclj+4fWYQXUMs9EHvg==}
+
+  readable-stream@3.6.2:
+    resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==}
+    engines: {node: '>= 6'}
+
+  real-require@0.2.0:
+    resolution: {integrity: sha512-57frrGM/OCTLqLOAh0mhVA9VBMHd+9U7Zb2THMGdBUoZVOtGbJzjxsYGDJ3A9AYYCP4hn6y1TVbaOfzWtm5GFg==}
+    engines: {node: '>= 12.13.0'}
+
+  resolve@1.22.14:
+    resolution: {integrity: sha512-1ZjYvR9sbkiwC5+9QHetqW5HmA2pHRMaoupD01t2HlYnV/vydC2zPwLixhsMieSWVZt0JJRg5LVIk0Ow1D/TrA==}
+    engines: {node: '>= 0.4'}
+    hasBin: true
+
+  safe-buffer@5.1.2:
+    resolution: {integrity: sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==}
+
+  safe-buffer@5.2.1:
+    resolution: {integrity: sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==}
+
+  safe-stable-stringify@2.5.0:
+    resolution: {integrity: sha512-b3rppTKm9T+PsVCBEOUR46GWI7fdOs00VKZ1+9c1EWDaDMvjQc6tUwuFyIprgGgTcWoVHSKrU8H31ZHA2e0RHA==}
+    engines: {node: '>=10'}
+
+  semver@5.7.3:
+    resolution: {integrity: sha512-kM18BPOqTi0+TB68703/GJRpAML5Me+IDQsR1J26YB3EFKKNEyHIVZuWDX7+WKQB3tHwDwgk24BfhdpWUbytvQ==}
+    hasBin: true
+
+  shebang-command@2.0.0:
+    resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
+    engines: {node: '>=8'}
+
+  shebang-regex@3.0.0:
+    resolution: {integrity: sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==}
+    engines: {node: '>=8'}
+
+  signal-exit@4.1.0:
+    resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
+    engines: {node: '>=14'}
+
+  solc@0.8.30:
+    resolution: {integrity: sha512-9Srk/gndtBmoUbg4CE6ypAzPQlElv8ntbnl6SigUBAzgXKn35v87sj04uZeoZWjtDkdzT0qKFcIo/wl63UMxdw==}
+    engines: {node: '>=12.0.0'}
+    hasBin: true
+
+  solidity-ast@0.4.62:
+    resolution: {integrity: sha512-jSC7msQCkJXIzM8LlDjRZ5cif5w40g6THlXHFk3zchbL5dm3YLoBETvqPGo5KndYkftjhcs5kz1fnTu4d34lVQ==}
+
+  sonic-boom@4.2.1:
+    resolution: {integrity: sha512-w6AxtubXa2wTXAUsZMMWERrsIRAdrK0Sc+FUytWvYAhBJLyuI4llrMIC1DtlNSdI99EI86KZum2MMq3EAZlF9Q==}
+
+  split2@4.2.0:
+    resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
+    engines: {node: '>= 10.x'}
+
+  string_decoder@1.4.0:
+    resolution: {integrity: sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ==}
+
+  supports-preserve-symlinks-flag@1.0.0:
+    resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
+    engines: {node: '>= 0.4'}
+
+  thread-stream@3.2.0:
+    resolution: {integrity: sha512-zLBvqpwr4Esa0kRjcrzGU6zL25lePWaCLMx0RQFrmteozIfeNdaMLpG5U7PeHzvlFkAWaRKA9/KVW4F60iB+qw==}
+
+  tmp@0.0.33:
+    resolution: {integrity: sha512-jRCJlojKnZ3addtTOjdIqoRuPEKBvNXcGYqzO6zWZX8KfKEpnGY5jfggJQ3EjKuu8D4bJRr0y+cYJFmYbImXGw==}
+    engines: {node: '>=0.6.0'}
+
+  tslib@2.7.0:
+    resolution: {integrity: sha512-gLXCKdN1/j47AiHiOkJN69hJmcbGTHI0ImLmbYLHykhgeN0jVGola9yVjFgzCUklsZQMW55o+dW7IXv3RCXDzA==}
+
+  typescript@6.0.3:
+    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+  undici-types@6.19.8:
+    resolution: {integrity: sha512-ve2KP6f/JnbPBFyobGHuerC9g1FYGn/F8n1LWTwNxCEzd6IfqTwUQcNXgEtmmQ6DlRrC1hrSrBnCZPokRrDHjw==}
+
+  undici-types@6.21.0:
+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
+  undici-types@7.24.6:
+    resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
+
+  unplugin@2.3.11:
+    resolution: {integrity: sha512-5uKD0nqiYVzlmCRs01Fhs2BdkEgBS3SAVP6ndrBsuK42iC2+JHyxM05Rm9G8+5mkmRtzMZGY8Ct5+mliZxU/Ww==}
+    engines: {node: '>=18.12.0'}
+
+  util-deprecate@1.0.2:
+    resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+
+  viem@2.46.0:
+    resolution: {integrity: sha512-6RSRSe41WneE7zouAALGzHSOx4uQn6ISJjswKeLxyOd+k/3gqvVm8K4J43ubAJPNSy9ZU8ygG7nKU+EhYf5RdQ==}
+    peerDependencies:
+      typescript: '>=5.0.4'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  webpack-virtual-modules@0.6.2:
+    resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
+
+  which@2.0.2:
+    resolution: {integrity: sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==}
+    engines: {node: '>= 8'}
+    hasBin: true
+
+  ws@8.18.3:
+    resolution: {integrity: sha512-PEIGCY5tSlUt50cqyMXfCzX+oOPqN0vuGqWzbcJ2xvnkzkq46oOpz7dQaTDBdfICb4N14+GARUDw2XV2N4tvzg==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
+snapshots:
+
+  '@adraffy/ens-normalize@1.11.1': {}
+
+  '@effect/schema@0.75.5(effect@3.18.1)':
+    dependencies:
+      effect: 3.18.1
+      fast-check: 3.23.2
+
+  '@ethereumjs/binarytree@10.1.2':
+    dependencies:
+      '@ethereumjs/rlp': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@noble/hashes': 2.5.1
+      debug: 4.4.3
+      lru-cache: 11.0.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@ethereumjs/block@10.1.2':
+    dependencies:
+      '@ethereumjs/common': 10.1.2
+      '@ethereumjs/mpt': 10.1.2
+      '@ethereumjs/rlp': 10.1.2
+      '@ethereumjs/tx': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@noble/curves': 2.5.2
+      '@noble/hashes': 2.5.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@ethereumjs/blockchain@10.1.2':
+    dependencies:
+      '@ethereumjs/block': 10.1.2
+      '@ethereumjs/common': 10.1.2
+      '@ethereumjs/mpt': 10.1.2
+      '@ethereumjs/rlp': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      debug: 4.4.3
+      eventemitter3: 5.0.4
+      lru-cache: 11.0.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@ethereumjs/common@10.1.2':
+    dependencies:
+      '@ethereumjs/util': 10.1.2
+      eventemitter3: 5.0.4
+
+  '@ethereumjs/evm@10.1.2':
+    dependencies:
+      '@ethereumjs/binarytree': 10.1.2
+      '@ethereumjs/common': 10.1.2
+      '@ethereumjs/statemanager': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@noble/curves': 2.5.2
+      '@noble/hashes': 2.5.1
+      debug: 4.4.3
+      eventemitter3: 5.0.4
+    transitivePeerDependencies:
+      - supports-color
+
+  '@ethereumjs/mpt@10.1.2':
+    dependencies:
+      '@ethereumjs/rlp': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@noble/hashes': 2.5.1
+      debug: 4.4.3
+      lru-cache: 11.0.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@ethereumjs/rlp@10.1.2': {}
+
+  '@ethereumjs/rlp@5.0.2': {}
+
+  '@ethereumjs/statemanager@10.1.2':
+    dependencies:
+      '@ethereumjs/binarytree': 10.1.2
+      '@ethereumjs/common': 10.1.2
+      '@ethereumjs/mpt': 10.1.2
+      '@ethereumjs/rlp': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@js-sdsl/ordered-map': 4.4.2
+      '@noble/hashes': 2.5.1
+      debug: 4.4.3
+      lru-cache: 11.0.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@ethereumjs/trie@6.2.1':
+    dependencies:
+      '@ethereumjs/rlp': 5.0.2
+      '@ethereumjs/util': 9.1.0
+      '@types/readable-stream': 2.3.15
+      debug: 4.4.3
+      ethereum-cryptography: 2.2.1
+      lru-cache: 10.1.0
+      readable-stream: 3.6.2
+    transitivePeerDependencies:
+      - supports-color
+
+  '@ethereumjs/tx@10.1.2':
+    dependencies:
+      '@ethereumjs/common': 10.1.2
+      '@ethereumjs/rlp': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@noble/curves': 2.5.2
+      '@noble/hashes': 2.5.1
+
+  '@ethereumjs/util@10.1.2':
+    dependencies:
+      '@ethereumjs/rlp': 10.1.2
+      '@noble/curves': 2.5.2
+      '@noble/hashes': 2.5.1
+
+  '@ethereumjs/util@9.1.0':
+    dependencies:
+      '@ethereumjs/rlp': 5.0.2
+      ethereum-cryptography: 2.2.1
+
+  '@ethereumjs/vm@10.1.2':
+    dependencies:
+      '@ethereumjs/block': 10.1.2
+      '@ethereumjs/common': 10.1.2
+      '@ethereumjs/evm': 10.1.2
+      '@ethereumjs/mpt': 10.1.2
+      '@ethereumjs/rlp': 10.1.2
+      '@ethereumjs/statemanager': 10.1.2
+      '@ethereumjs/tx': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@noble/hashes': 2.5.1
+      debug: 4.4.3
+      eventemitter3: 5.0.4
+    transitivePeerDependencies:
+      - supports-color
+
+  '@isaacs/cliui@9.0.0': {}
+
+  '@jridgewell/gen-mapping@0.3.13':
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.6.0
+      '@jridgewell/trace-mapping': 0.3.31
+
+  '@jridgewell/remapping@2.3.5':
+    dependencies:
+      '@jridgewell/gen-mapping': 0.3.13
+      '@jridgewell/trace-mapping': 0.3.31
+
+  '@jridgewell/resolve-uri@3.1.3': {}
+
+  '@jridgewell/sourcemap-codec@1.6.0': {}
+
+  '@jridgewell/trace-mapping@0.3.31':
+    dependencies:
+      '@jridgewell/resolve-uri': 3.1.3
+      '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@js-sdsl/ordered-map@4.4.2': {}
+
+  '@noble/ciphers@1.3.0': {}
+
+  '@noble/curves@1.2.0':
+    dependencies:
+      '@noble/hashes': 1.3.2
+
+  '@noble/curves@1.4.2':
+    dependencies:
+      '@noble/hashes': 1.4.0
+
+  '@noble/curves@1.9.0':
+    dependencies:
+      '@noble/hashes': 1.8.0
+
+  '@noble/curves@1.9.1':
+    dependencies:
+      '@noble/hashes': 1.8.0
+
+  '@noble/curves@2.5.2':
+    dependencies:
+      '@noble/hashes': 2.5.1
+
+  '@noble/hashes@1.3.2': {}
+
+  '@noble/hashes@1.4.0': {}
+
+  '@noble/hashes@1.8.0': {}
+
+  '@noble/hashes@2.5.1': {}
+
+  '@openzeppelin/contracts@5.4.0': {}
+
+  '@pinojs/redact@0.4.0': {}
+
+  '@ponder/utils@0.2.18(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))':
+    dependencies:
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    optionalDependencies:
+      typescript: 6.0.3
+
+  '@scure/base@1.1.9': {}
+
+  '@scure/base@1.2.6': {}
+
+  '@scure/bip32@1.4.0':
+    dependencies:
+      '@noble/curves': 1.4.2
+      '@noble/hashes': 1.4.0
+      '@scure/base': 1.1.9
+
+  '@scure/bip32@1.7.0':
+    dependencies:
+      '@noble/curves': 1.9.1
+      '@noble/hashes': 1.8.0
+      '@scure/base': 1.2.6
+
+  '@scure/bip39@1.3.0':
+    dependencies:
+      '@noble/hashes': 1.4.0
+      '@scure/base': 1.1.9
+
+  '@scure/bip39@1.6.0':
+    dependencies:
+      '@noble/hashes': 1.8.0
+      '@scure/base': 1.2.6
+
+  '@standard-schema/spec@1.1.0': {}
+
+  '@tevm/actions@1.0.0-next.149(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/address': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/block': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/blockchain': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/contract': 1.0.1(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/evm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/jsonrpc': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/node': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/receipt-manager': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/state': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/tx': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/txpool': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/vm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+
+  '@tevm/address@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/base-bundler@1.0.0-next.149':
+    dependencies:
+      '@tevm/bundler-cache': 1.0.0-next.148
+      '@tevm/compiler': 1.0.0-next.148
+      '@tevm/config': 1.0.0-next.148
+      '@tevm/runtime': 1.0.0-next.148
+      '@tevm/solc': 1.0.0-next.148
+      '@tevm/tsconfig': 1.0.0-next.142
+      '@tevm/tsupconfig': 1.0.0-next.148
+      '@types/node': 24.19.5
+      effect: 3.18.1
+      solc: 0.8.30
+      solidity-ast: 0.4.62
+    transitivePeerDependencies:
+      - debug
+
+  '@tevm/block@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/rlp': 1.0.0-next.148
+      '@tevm/trie': 1.0.0-next.148
+      '@tevm/tx': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/blockchain@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@ethereumjs/blockchain': 10.1.2
+      '@tevm/block': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/jsonrpc': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/logger': 1.0.0-next.148
+      '@tevm/trie': 1.0.0-next.148
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/bundler-cache@1.0.0-next.148':
+    dependencies:
+      '@tevm/compiler': 1.0.0-next.148
+      '@tevm/tsconfig': 1.0.0-next.142
+      '@tevm/tsupconfig': 1.0.0-next.148
+      '@types/node': 24.19.5
+
+  '@tevm/client-types@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/actions': 1.0.0-next.149(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/common@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@ethereumjs/common': 10.1.2
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/logger': 1.0.0-next.148
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/compiler@1.0.0-next.148':
+    dependencies:
+      '@tevm/config': 1.0.0-next.148
+      '@tevm/resolutions': 1.0.0-next.148
+      '@tevm/solc': 1.0.0-next.148
+      '@types/node': 24.19.5
+      effect: 3.18.1
+      resolve: 1.22.14
+      solidity-ast: 0.4.62
+
+  '@tevm/config@1.0.0-next.148':
+    dependencies:
+      '@effect/schema': 0.75.5(effect@3.18.1)
+      '@tevm/effect': 1.0.0-rc.151
+      '@types/node': 24.19.5
+      effect: 3.18.1
+      zod: 4.6.7
+
+  '@tevm/contract@1.0.1(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/decorators@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/actions': 1.0.0-next.149(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/node': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/effect@1.0.0-rc.151':
+    dependencies:
+      effect: 3.21.2
+      jsonc-parser: 3.3.1
+      resolve: 1.22.14
+
+  '@tevm/errors@1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))':
+    dependencies:
+      '@ethereumjs/evm': 10.1.2
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+
+  '@tevm/esbuild-plugin@1.0.0-next.148':
+    dependencies:
+      '@tevm/unplugin': 1.0.0-next.148
+    transitivePeerDependencies:
+      - debug
+
+  '@tevm/ethers@1.0.0-next.148(ethers@6.18.0)(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/actions': 1.0.0-next.149(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/client-types': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/contract': 1.0.1(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/decorators': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/node': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      ethers: 6.18.0
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/evm@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@ethereumjs/evm': 10.1.2
+      '@tevm/blockchain': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/logger': 1.0.0-next.148
+      '@tevm/predeploys': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/state': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/jsonrpc@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))':
+    dependencies:
+      '@ponder/utils': 0.2.18(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - typescript
+
+  '@tevm/logger@1.0.0-next.148':
+    dependencies:
+      pino: 9.14.0
+
+  '@tevm/node@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/address': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/block': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/blockchain': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/evm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/jsonrpc': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/logger': 1.0.0-next.148
+      '@tevm/precompiles': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/predeploys': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/receipt-manager': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/state': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/sync-storage-persister': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/tx': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/txpool': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/vm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/precompiles@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@noble/curves': 2.5.2
+      '@tevm/address': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/contract': 1.0.1(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/evm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/predeploys@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/address': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/contract': 1.0.1(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/receipt-manager@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/block': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/blockchain': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/rlp': 1.0.0-next.148
+      '@tevm/tx': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/resolutions@1.0.0-next.148':
+    dependencies:
+      '@tevm/tsconfig': 1.0.0-next.142
+      '@tevm/tsupconfig': 1.0.0-next.148
+      '@types/node': 24.19.5
+      effect: 3.18.1
+      resolve: 1.22.14
+
+  '@tevm/rlp@1.0.0-next.148':
+    dependencies:
+      '@ethereumjs/rlp': 10.1.2
+
+  '@tevm/runtime@1.0.0-next.148':
+    dependencies:
+      '@tevm/tsconfig': 1.0.0-next.142
+      '@tevm/tsupconfig': 1.0.0-next.148
+      effect: 3.18.1
+
+  '@tevm/solc@1.0.0-next.148':
+    dependencies:
+      '@tevm/tsconfig': 1.0.0-next.142
+      '@tevm/tsupconfig': 1.0.0-next.148
+
+  '@tevm/state@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@ethereumjs/statemanager': 10.1.2
+      '@tevm/address': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/logger': 1.0.0-next.148
+      '@tevm/rlp': 1.0.0-next.148
+      '@tevm/test-utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      ethereum-cryptography: 3.2.0
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/sync-storage-persister@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/state': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/test-utils@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@openzeppelin/contracts': 5.4.0
+      '@ponder/utils': 0.2.18(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/contract': 1.0.1(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/esbuild-plugin': 1.0.0-next.148
+      '@tevm/ts-plugin': 1.0.0-next.148(typescript@6.0.3)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/trie@1.0.0-next.148':
+    dependencies:
+      '@ethereumjs/trie': 6.2.1
+    transitivePeerDependencies:
+      - supports-color
+
+  '@tevm/ts-plugin@1.0.0-next.148(typescript@6.0.3)':
+    dependencies:
+      '@tevm/base-bundler': 1.0.0-next.149
+      '@tevm/bundler-cache': 1.0.0-next.148
+      '@types/minimatch': 6.0.0
+      effect: 3.18.1
+      glob: 11.1.0
+      minimatch: 10.2.6
+      solc: 0.8.30
+      solidity-ast: 0.4.62
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - debug
+
+  '@tevm/tsconfig@1.0.0-next.142': {}
+
+  '@tevm/tsupconfig@1.0.0-next.148':
+    dependencies:
+      '@tevm/tsconfig': 1.0.0-next.142
+      '@types/node': 24.19.5
+
+  '@tevm/tx@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@ethereumjs/tx': 10.1.2
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/txpool@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@tevm/block': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/blockchain': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/evm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/state': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/tx': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/vm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      qheap: 1.4.0
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - viem
+      - zod
+
+  '@tevm/unplugin@1.0.0-next.148':
+    dependencies:
+      '@tevm/base-bundler': 1.0.0-next.149
+      '@tevm/bundler-cache': 1.0.0-next.148
+      '@tevm/config': 1.0.0-next.148
+      '@tevm/solc': 1.0.0-next.148
+      effect: 3.18.1
+      solc: 0.8.30
+      unplugin: 2.3.11
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - debug
+
+  '@tevm/utils@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@ethereumjs/evm': 10.1.2
+      '@ethereumjs/util': 10.1.2
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      abitype: 1.3.0(typescript@6.0.3)(zod@4.6.7)
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - supports-color
+      - typescript
+      - zod
+
+  '@tevm/vm@1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)':
+    dependencies:
+      '@ethereumjs/vm': 10.1.2
+      '@tevm/block': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/blockchain': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/common': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/errors': 1.0.0-next.148(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))
+      '@tevm/evm': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/rlp': 1.0.0-next.148
+      '@tevm/state': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/trie': 1.0.0-next.148
+      '@tevm/tx': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      '@tevm/utils': 1.0.0-next.148(typescript@6.0.3)(viem@2.46.0(typescript@6.0.3)(zod@4.6.7))(zod@4.6.7)
+      eventemitter3: 5.0.4
+      viem: 2.46.0(typescript@6.0.3)(zod@4.6.7)
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+      - typescript
+      - zod
+
+  '@types/minimatch@6.0.0':
+    dependencies:
+      minimatch: 10.2.6
+
+  '@types/node@22.19.2':
+    dependencies:
+      undici-types: 6.21.0
+
+  '@types/node@22.7.5':
+    dependencies:
+      undici-types: 6.19.8
+
+  '@types/node@24.19.5':
+    dependencies:
+      undici-types: 7.24.6
+
+  '@types/readable-stream@2.3.15':
+    dependencies:
+      '@types/node': 22.19.2
+      safe-buffer: 5.1.2
+
+  abitype@1.2.3(typescript@6.0.3)(zod@4.6.7):
+    optionalDependencies:
+      typescript: 6.0.3
+      zod: 4.6.7
+
+  abitype@1.3.0(typescript@6.0.3)(zod@4.6.7):
+    optionalDependencies:
+      typescript: 6.0.3
+      zod: 4.6.7
+
+  acorn@8.19.2: {}
+
+  aes-js@4.0.0-beta.5: {}
+
+  atomic-sleep@1.0.0: {}
+
+  balanced-match@4.0.4: {}
+
+  brace-expansion@5.1.6:
+    dependencies:
+      balanced-match: 4.0.4
+
+  command-exists@1.2.10: {}
+
+  commander@8.3.0: {}
+
+  cross-spawn@7.1.2:
+    dependencies:
+      path-key: 3.1.1
+      shebang-command: 2.0.0
+      which: 2.0.2
+
+  debug@4.4.3:
+    dependencies:
+      ms: 2.1.3
+
+  effect@3.18.1:
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      fast-check: 3.23.2
+
+  effect@3.21.2:
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      fast-check: 3.23.2
+
+  es-errors@1.3.0: {}
+
+  ethereum-cryptography@2.2.1:
+    dependencies:
+      '@noble/curves': 1.4.2
+      '@noble/hashes': 1.4.0
+      '@scure/bip32': 1.4.0
+      '@scure/bip39': 1.3.0
+
+  ethereum-cryptography@3.2.0:
+    dependencies:
+      '@noble/ciphers': 1.3.0
+      '@noble/curves': 1.9.0
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+
+  ethers@6.18.0:
+    dependencies:
+      '@adraffy/ens-normalize': 1.11.1
+      '@noble/curves': 1.2.0
+      '@noble/hashes': 1.3.2
+      '@types/node': 22.7.5
+      aes-js: 4.0.0-beta.5
+      tslib: 2.7.0
+      ws: 8.23.1
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+
+  eventemitter3@5.0.1: {}
+
+  eventemitter3@5.0.4: {}
+
+  fast-check@3.23.2:
+    dependencies:
+      pure-rand: 6.1.0
+
+  follow-redirects@1.16.3: {}
+
+  foreground-child@3.3.1:
+    dependencies:
+      cross-spawn: 7.1.2
+      signal-exit: 4.1.0
+
+  function-bind@1.1.2: {}
+
+  glob@11.1.0:
+    dependencies:
+      foreground-child: 3.3.1
+      jackspeak: 4.2.3
+      minimatch: 10.2.6
+      minipass: 7.1.3
+      package-json-from-dist: 1.0.1
+      path-scurry: 2.0.2
+
+  hasown@2.0.4:
+    dependencies:
+      function-bind: 1.1.2
+
+  inherits@2.0.4: {}
+
+  is-core-module@2.19.0:
+    dependencies:
+      hasown: 2.0.4
+
+  isexe@2.0.0: {}
+
+  isows@1.0.7(ws@8.18.3):
+    dependencies:
+      ws: 8.18.3
+
+  jackspeak@4.2.3:
+    dependencies:
+      '@isaacs/cliui': 9.0.0
+
+  js-sha3@0.8.0: {}
+
+  jsonc-parser@3.3.1: {}
+
+  lru-cache@10.1.0: {}
+
+  lru-cache@11.0.2: {}
+
+  lru-cache@11.6.6: {}
+
+  memorystream@0.3.1: {}
+
+  minimatch@10.2.6:
+    dependencies:
+      brace-expansion: 5.1.6
+
+  minipass@7.1.3: {}
+
+  ms@2.1.3: {}
+
+  on-exit-leak-free@2.1.2: {}
+
+  os-tmpdir@1.0.2: {}
+
+  ox@0.12.1(typescript@6.0.3)(zod@4.6.7):
+    dependencies:
+      '@adraffy/ens-normalize': 1.11.1
+      '@noble/ciphers': 1.3.0
+      '@noble/curves': 1.9.1
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+      abitype: 1.2.3(typescript@6.0.3)(zod@4.6.7)
+      eventemitter3: 5.0.1
+    optionalDependencies:
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - zod
+
+  package-json-from-dist@1.0.1: {}
+
+  path-key@3.1.1: {}
+
+  path-parse@1.0.7: {}
+
+  path-scurry@2.0.2:
+    dependencies:
+      lru-cache: 11.6.6
+      minipass: 7.1.3
+
+  picomatch@4.0.7: {}
+
+  pino-abstract-transport@2.0.0:
+    dependencies:
+      split2: 4.2.0
+
+  pino-std-serializers@7.1.0: {}
+
+  pino@9.14.0:
+    dependencies:
+      '@pinojs/redact': 0.4.0
+      atomic-sleep: 1.0.0
+      on-exit-leak-free: 2.1.2
+      pino-abstract-transport: 2.0.0
+      pino-std-serializers: 7.1.0
+      process-warning: 5.1.1
+      quick-format-unescaped: 4.0.4
+      real-require: 0.2.0
+      safe-stable-stringify: 2.5.0
+      sonic-boom: 4.2.1
+      thread-stream: 3.2.0
+
+  process-warning@5.1.1: {}
+
+  pure-rand@6.1.0: {}
+
+  qheap@1.4.0: {}
+
+  quick-format-unescaped@4.0.4: {}
+
+  readable-stream@3.6.2:
+    dependencies:
+      inherits: 2.0.4
+      string_decoder: 1.4.0
+      util-deprecate: 1.0.2
+
+  real-require@0.2.0: {}
+
+  resolve@1.22.14:
+    dependencies:
+      es-errors: 1.3.0
+      is-core-module: 2.19.0
+      path-parse: 1.0.7
+      supports-preserve-symlinks-flag: 1.0.0
+
+  safe-buffer@5.1.2: {}
+
+  safe-buffer@5.2.1: {}
+
+  safe-stable-stringify@2.5.0: {}
+
+  semver@5.7.3: {}
+
+  shebang-command@2.0.0:
+    dependencies:
+      shebang-regex: 3.0.0
+
+  shebang-regex@3.0.0: {}
+
+  signal-exit@4.1.0: {}
+
+  solc@0.8.30:
+    dependencies:
+      command-exists: 1.2.10
+      commander: 8.3.0
+      follow-redirects: 1.16.3
+      js-sha3: 0.8.0
+      memorystream: 0.3.1
+      semver: 5.7.3
+      tmp: 0.0.33
+    transitivePeerDependencies:
+      - debug
+
+  solidity-ast@0.4.62: {}
+
+  sonic-boom@4.2.1:
+    dependencies:
+      atomic-sleep: 1.0.0
+
+  split2@4.2.0: {}
+
+  string_decoder@1.4.0:
+    dependencies:
+      safe-buffer: 5.2.1
+
+  supports-preserve-symlinks-flag@1.0.0: {}
+
+  thread-stream@3.2.0:
+    dependencies:
+      real-require: 0.2.0
+
+  tmp@0.0.33:
+    dependencies:
+      os-tmpdir: 1.0.2
+
+  tslib@2.7.0: {}
+
+  typescript@6.0.3: {}
+
+  undici-types@6.19.8: {}
+
+  undici-types@6.21.0: {}
+
+  undici-types@7.24.6: {}
+
+  unplugin@2.3.11:
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      acorn: 8.19.2
+      picomatch: 4.0.7
+      webpack-virtual-modules: 0.6.2
+
+  util-deprecate@1.0.2: {}
+
+  viem@2.46.0(typescript@6.0.3)(zod@4.6.7):
+    dependencies:
+      '@noble/curves': 1.9.1
+      '@noble/hashes': 1.8.0
+      '@scure/bip32': 1.7.0
+      '@scure/bip39': 1.6.0
+      abitype: 1.2.3(typescript@6.0.3)(zod@4.6.7)
+      isows: 1.0.7(ws@8.18.3)
+      ox: 0.12.1(typescript@6.0.3)(zod@4.6.7)
+      ws: 8.18.3
+    optionalDependencies:
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+      - zod
+
+  webpack-virtual-modules@0.6.2: {}
+
+  which@2.0.2:
+    dependencies:
+      isexe: 2.0.0
+
+  ws@8.18.3: {}
+
+  ws@8.23.1: {}
+
+  zod@4.6.7: {}

@@ -1,0 +1,46 @@
+{
+	"vaultFunding": "24500",
+	"paydayEveryDays": 30,
+	"grants": [
+		{
+			"id": "GR-101",
+			"role": "Firmware lead",
+			"payee": "0x1010101010101010101010101010101010101010",
+			"total": "36500",
+			"cliffDays": 90,
+			"durationDays": 730
+		},
+		{
+			"id": "GR-102",
+			"role": "Motion-control engineer",
+			"payee": "0x1020102010201020102010201020102010201020",
+			"total": "29200",
+			"cliffDays": 90,
+			"durationDays": 730
+		},
+		{
+			"id": "GR-103",
+			"role": "Design contractor",
+			"payee": "0x1030103010301030103010301030103010301030",
+			"total": "5400",
+			"cliffDays": 0,
+			"durationDays": 180
+		},
+		{
+			"id": "GR-104",
+			"role": "Field-support contractor",
+			"payee": "0x1040104010401040104010401040104010401040",
+			"total": "3600",
+			"cliffDays": 30,
+			"durationDays": 120
+		},
+		{
+			"id": "GR-105",
+			"role": "Safety advisor",
+			"payee": "0x1050105010501050105010501050105010501050",
+			"total": "7300",
+			"cliffDays": 180,
+			"durationDays": 365
+		}
+	]
+}

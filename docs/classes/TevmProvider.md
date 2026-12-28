@@ -6,7 +6,7 @@
 
 # Class: TevmProvider
 
-Defined in: [src/TevmProvider.js:156](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L156)
+Defined in: [src/TevmProvider.js:160](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L160)
 
 An [ethers JsonRpcApiProvider](https://docs.ethers.org/v6/api/providers/jsonrpc/#JsonRpcApiProvider) backed by a Tevm node.
 
@@ -121,7 +121,7 @@ console.log(account.balance) // '0x1a4'
 
 > **new TevmProvider**(`client`): `TevmProvider`
 
-Defined in: [src/TevmProvider.js:237](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L237)
+Defined in: [src/TevmProvider.js:241](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L241)
 
 Wraps an existing Tevm node (or any object exposing one on a `tevm` property) in an ethers provider.
 
@@ -163,7 +163,7 @@ console.log(await provider.getBlockNumber()) // 0
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="tevm"></a> `tevm` | `TevmSendApi` & `TevmActionsApi` | The Tevm action + JSON-RPC API of the underlying node. Every Tevm action handler is available here: `call`, `contract`, `deploy`, `deal`, `mine`, `getAccount`, `setAccount`, `dumpState`, `loadState`, plus `send`/`sendBulk` for raw JSON-RPC. **Example** `import { TevmProvider } from '@tevm/ethers' const provider = await TevmProvider.createMemoryProvider({}) await provider.tevm.setAccount({ address: `0x${'69'.repeat(20)}`, balance: 420n }) const account = await provider.tevm.getAccount({ address: `0x${'69'.repeat(20)}` }) console.log(account.balance) // 420n` **See** [Tevm actions reference](https://node.tevm.sh/api/actions) | [src/TevmProvider.js:215](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L215) |
+| <a id="tevm"></a> `tevm` | `TevmSendApi` & `TevmActionsApi` | The Tevm action + JSON-RPC API of the underlying node. Every Tevm action handler is available here: `call`, `contract`, `deploy`, `deal`, `mine`, `getAccount`, `setAccount`, `dumpState`, `loadState`, plus `send`/`sendBulk` for raw JSON-RPC. **Example** `import { TevmProvider } from '@tevm/ethers' const provider = await TevmProvider.createMemoryProvider({}) await provider.tevm.setAccount({ address: `0x${'69'.repeat(20)}`, balance: 420n }) const account = await provider.tevm.getAccount({ address: `0x${'69'.repeat(20)}` }) console.log(account.balance) // 420n` **See** [Tevm actions reference](https://node.tevm.sh/api/actions) | [src/TevmProvider.js:219](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L219) |
 
 ## Accessors
 
@@ -173,7 +173,7 @@ console.log(await provider.getBlockNumber()) // 0
 
 > **get** **\_network**(): `Network`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:235](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L235)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:235](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L235)
 
 Gets the [[Network]] this provider has committed to. On each call, the network
  is detected, and if it has changed, the call will reject.
@@ -194,7 +194,7 @@ Gets the [[Network]] this provider has committed to. On each call, the network
 
 > **get** **\_requestRate**(): `number` \| `null`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:263](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L263)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:263](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L263)
 
 Limit the number of requests per second. (default: no limit)
 
@@ -206,7 +206,7 @@ Limit the number of requests per second. (default: no limit)
 
 > **set** **\_requestRate**(`value`): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:264](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L264)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:264](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L264)
 
 ##### Parameters
 
@@ -230,7 +230,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **get** **destroyed**(): `boolean`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:424](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L424)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:424](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L424)
 
 If this provider has been destroyed using the [[destroy]] method.
 
@@ -254,7 +254,7 @@ If this provider has been destroyed using the [[destroy]] method.
 
 > **get** **disableCcipRead**(): `boolean`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:287](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L287)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:287](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L287)
 
 Prevent any CCIP-read operation, regardless of whether requested
  in a [[call]] using ``enableCcipRead``.
@@ -267,7 +267,7 @@ Prevent any CCIP-read operation, regardless of whether requested
 
 > **set** **disableCcipRead**(`value`): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:288](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L288)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:288](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L288)
 
 ##### Parameters
 
@@ -291,7 +291,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **get** **paused**(): `boolean`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:443](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L443)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:443](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L443)
 
 Whether the provider is currently paused.
 
@@ -311,7 +311,7 @@ Whether the provider is currently paused.
 
 > **set** **paused**(`pause`): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:444](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L444)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:444](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L444)
 
 ##### Parameters
 
@@ -335,7 +335,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **get** **plugins**(): `AbstractProviderPlugin`[]
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:274](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L274)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:274](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L274)
 
 Returns all the registered plug-ins.
 
@@ -355,7 +355,7 @@ Returns all the registered plug-ins.
 
 > **get** **pollingInterval**(): `number`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:265](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L265)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:265](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L265)
 
 ##### Returns
 
@@ -373,7 +373,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **get** **provider**(): `this`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:270](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L270)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:270](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L270)
 
 Returns ``this``, to allow an **AbstractProvider** to implement
  the [[ContractRunner]] interface.
@@ -394,7 +394,7 @@ Returns ``this``, to allow an **AbstractProvider** to implement
 
 > **get** **ready**(): `boolean`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:281](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L281)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:281](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L281)
 
 Returns true only if the [[_start]] has been called.
 
@@ -412,7 +412,7 @@ Returns true only if the [[_start]] has been called.
 
 > **\_clearTimeout**(`timerId`): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:379](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L379)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:379](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L379)
 
 Clear a timer created using the [[_setTimeout]] method.
 
@@ -436,7 +436,7 @@ Clear a timer created using the [[_setTimeout]] method.
 
 > **\_detectNetwork**(): `Promise`\<`Network`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:256](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L256)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:256](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L256)
 
 Sub-classes may override this; it detects the *actual* network that
  we are **currently** connected to.
@@ -458,7 +458,7 @@ Sub-classes may override this; it detects the *actual* network that
 
 > **\_forEachSubscriber**(`func`): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:392](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L392)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:392](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L392)
 
 Perform %%func%% on each subscriber.
 
@@ -482,7 +482,7 @@ Perform %%func%% on each subscriber.
 
 > **\_getAddress**(`address`): `string` \| `Promise`\<`string`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:337](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L337)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:337](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L337)
 
 Returns or resolves to the address for %%address%%, resolving ENS
  names and [[Addressable]] objects and returning if already an
@@ -508,7 +508,7 @@ Returns or resolves to the address for %%address%%, resolving ENS
 
 > **\_getBlockTag**(`blockTag?`): `string` \| `Promise`\<`string`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:342](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L342)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:342](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L342)
 
 Returns or resolves to a valid block tag for %%blockTag%%, resolving
  negative values and returning if already a valid block tag.
@@ -533,7 +533,7 @@ Returns or resolves to a valid block tag for %%blockTag%%, resolving
 
 > **\_getFilter**(`filter`): `PerformActionFilter` \| `Promise`\<`PerformActionFilter`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:348](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L348)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:348](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L348)
 
 Returns or resolves to a filter for %%filter%%, resolving any ENS
  names or [[Addressable]] object and returning if already a valid
@@ -559,7 +559,7 @@ Returns or resolves to a filter for %%filter%%, resolving any ENS
 
 > **\_getOption**\<`K`\>(`key`): `JsonRpcApiProviderOptions`\[`K`\]
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:230](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L230)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:230](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L230)
 
 Returns the value associated with the option %%key%%.
 
@@ -591,7 +591,7 @@ Returns the value associated with the option %%key%%.
 
 > **\_getProvider**(`chainId`): `AbstractProvider`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:369](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L369)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:369](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L369)
 
 #### Parameters
 
@@ -613,7 +613,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **\_getSubscriber**(`sub`): `Subscriber`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:277](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L277)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:277](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L277)
 
 Return a Subscriber that will manage the %%sub%%.
 
@@ -640,7 +640,7 @@ Return a Subscriber that will manage the %%sub%%.
 
 > **\_getTransactionRequest**(`_request`): `PerformActionTransaction` \| `Promise`\<`PerformActionTransaction`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:354](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L354)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:354](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L354)
 
 Returns or resolves to a transaction for %%request%%, resolving
  any ENS names or [[Addressable]] and returning if already a valid
@@ -666,7 +666,7 @@ Returns or resolves to a transaction for %%request%%, resolving
 
 > **\_perform**(`req`): `Promise`\<`any`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:248](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L248)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:248](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L248)
 
 Resolves to the non-normalized value by performing %%req%%.
 
@@ -693,7 +693,7 @@ Resolves to the non-normalized value by performing %%req%%.
 
 > **\_recoverSubscriber**(`oldSub`, `newSub`): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:407](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L407)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:407](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L407)
 
 If a [[Subscriber]] fails and needs to replace itself, this
  method may be used.
@@ -724,7 +724,7 @@ If a [[Subscriber]] fails and needs to replace itself, this
 
 > **\_send**(`payload`): `Promise`\<(`JsonRpcResult` \| `JsonRpcError`)[]\>
 
-Defined in: [src/TevmProvider.js:286](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L286)
+Defined in: [src/TevmProvider.js:316](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L316)
 
 Sends a JSON-RPC payload (or a batch) to the underlying Tevm node.
 
@@ -768,7 +768,7 @@ console.log(await provider.send('eth_chainId', [])) // '0x384'
 
 > **\_setTimeout**(`_func`, `timeout?`): `number`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:388](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L388)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:388](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L388)
 
 Create a timer that will execute %%func%% after at least %%timeout%%
  (in ms). If %%timeout%% is unspecified, then %%func%% will execute
@@ -798,7 +798,7 @@ Create a timer that will execute %%func%% after at least %%timeout%%
 
 > **\_start**(): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:264](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L264)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:264](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L264)
 
 Sub-classes **MUST** call this. Until [[_start]] has been called, no calls
  will be passed to [[_send]] from [[send]]. If it is overridden, then
@@ -820,7 +820,7 @@ Sub-classes **MUST** call this. Until [[_start]] has been called, no calls
 
 > **\_waitUntilReady**(): `Promise`\<`void`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:270](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L270)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:270](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L270)
 
 Resolves once the [[_start]] has been called. This can be used in
  sub-classes to defer sending data until the connection has been
@@ -840,7 +840,7 @@ Resolves once the [[_start]] has been called. This can be used in
 
 > **\_wrapBlock**(`value`, `network`): `Block`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:298](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L298)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:298](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L298)
 
 Provides the opportunity for a sub-class to wrap a block before
  returning it, to add additional properties or an alternate
@@ -867,7 +867,7 @@ Provides the opportunity for a sub-class to wrap a block before
 
 > **\_wrapLog**(`value`, `network`): `Log`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:304](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L304)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:304](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L304)
 
 Provides the opportunity for a sub-class to wrap a log before
  returning it, to add additional properties or an alternate
@@ -894,7 +894,7 @@ Provides the opportunity for a sub-class to wrap a log before
 
 > **\_wrapTransactionReceipt**(`value`, `network`): `TransactionReceipt`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:310](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L310)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:310](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L310)
 
 Provides the opportunity for a sub-class to wrap a transaction
  receipt before returning it, to add additional properties or an
@@ -921,7 +921,7 @@ Provides the opportunity for a sub-class to wrap a transaction
 
 > **\_wrapTransactionResponse**(`tx`, `network`): `TransactionResponse`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:316](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L316)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:316](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L316)
 
 Provides the opportunity for a sub-class to wrap a transaction
  response before returning it, to add additional properties or an
@@ -948,7 +948,7 @@ Provides the opportunity for a sub-class to wrap a transaction
 
 > **addListener**(`event`, `listener`): `Promise`\<`TevmProvider`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:415](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L415)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:415](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L415)
 
 Alias for [[on]].
 
@@ -973,7 +973,7 @@ Alias for [[on]].
 
 > **attachPlugin**(`plugin`): `this`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:278](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L278)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:278](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L278)
 
 Attach a new plug-in.
 
@@ -997,7 +997,7 @@ Attach a new plug-in.
 
 > **broadcastTransaction**(`signedTx`): `Promise`\<`TransactionResponse`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:363](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L363)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:363](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L363)
 
 Broadcasts the %%signedTx%% to the network, adding it to the
  memory pool of any node for which the transaction meets the
@@ -1023,7 +1023,7 @@ Broadcasts the %%signedTx%% to the network, adding it to the
 
 > **call**(`_tx`): `Promise`\<`string`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:358](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L358)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:358](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L358)
 
 Simulate the execution of %%tx%%. If the call reverts, it will
  throw a [[CallExceptionError]] which includes the revert data.
@@ -1048,7 +1048,7 @@ Simulate the execution of %%tx%%. If the call reverts, it will
 
 > **ccipReadFetch**(`tx`, `calldata`, `urls`): `Promise`\<`string` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:292](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L292)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:292](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L292)
 
 Resolves to the data for executing the CCIP-read operations.
 
@@ -1074,7 +1074,7 @@ Resolves to the data for executing the CCIP-read operations.
 
 > **destroy**(): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:331](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L331)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:331](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L331)
 
 Sub-classes may use this to shutdown any sockets or release their
  resources and reject any pending requests.
@@ -1095,7 +1095,7 @@ Sub-classes may use this to shutdown any sockets or release their
 
 > **emit**(`event`, ...`args`): `Promise`\<`boolean`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:410](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L410)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:410](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L410)
 
 Triggers each listener for %%event%% with the %%args%%.
 
@@ -1120,7 +1120,7 @@ Triggers each listener for %%event%% with the %%args%%.
 
 > **estimateGas**(`_tx`): `Promise`\<`bigint`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:357](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L357)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:357](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L357)
 
 Estimates the amount of gas required to execute %%tx%%.
 
@@ -1144,7 +1144,7 @@ Estimates the amount of gas required to execute %%tx%%.
 
 > **getAvatar**(`name`): `Promise`\<`string` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:371](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L371)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:371](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L371)
 
 #### Parameters
 
@@ -1166,7 +1166,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **getBalance**(`address`, `blockTag?`): `Promise`\<`bigint`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:359](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L359)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:359](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L359)
 
 Get the account balance (in wei) of %%address%%. If %%blockTag%%
  is specified and the node supports archive access for that
@@ -1198,7 +1198,7 @@ On nodes without archive access enabled, the %%blockTag%% may be
 
 > **getBlock**(`block`, `prefetchTxs?`): `Promise`\<`Block` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:364](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L364)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:364](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L364)
 
 Resolves to the block for %%blockHashOrBlockTag%%.
 
@@ -1228,7 +1228,7 @@ Resolves to the block for %%blockHashOrBlockTag%%.
 
 > **getBlockNumber**(): `Promise`\<`number`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:331](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L331)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:331](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L331)
 
 Get the current block number.
 
@@ -1246,7 +1246,7 @@ Get the current block number.
 
 > **getCode**(`address`, `blockTag?`): `Promise`\<`string`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:361](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L361)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:361](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L361)
 
 Get the bytecode for %%address%%.
 
@@ -1276,7 +1276,7 @@ On nodes without archive access enabled, the %%blockTag%% may be
 
 > **getFeeData**(): `Promise`\<`FeeData`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:356](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L356)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:356](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L356)
 
 Get the best guess at the recommended [[FeeData]].
 
@@ -1292,23 +1292,25 @@ Get the best guess at the recommended [[FeeData]].
 
 ### getLogs()
 
-> **getLogs**(`_filter`): `Promise`\<`Log`[]\>
+> **getLogs**(`filter`): `Promise`\<`Log`[]\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:368](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L368)
+Defined in: [src/TevmProvider.js:262](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L262)
 
-Resolves to the list of Logs that match %%filter%%
+Tevm next.149 rejects null topics and its receipt manager checks only the first
+position. Send the longest concrete prefix, then verify every position on the
+returned logs, including the ones after a wildcard. Leave raw RPC forwarding alone.
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `_filter` | `Filter` \| `FilterByBlockHash` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `filter` | `Filter` \| `FilterByBlockHash` | - |
 
 #### Returns
 
 `Promise`\<`Log`[]\>
 
-#### Inherited from
+#### Overrides
 
 `JsonRpcApiProvider.getLogs`
 
@@ -1318,7 +1320,7 @@ Resolves to the list of Logs that match %%filter%%
 
 > **getNetwork**(): `Promise`\<`Network`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:355](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L355)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:355](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L355)
 
 Get the connected [[Network]].
 
@@ -1336,7 +1338,7 @@ Get the connected [[Network]].
 
 > **getPlugin**\<`T`\>(`name`): `T` \| `null`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:282](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L282)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:282](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L282)
 
 Get a plugin by name.
 
@@ -1366,7 +1368,7 @@ Get a plugin by name.
 
 > **getResolver**(`name`): `Promise`\<`EnsResolver` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:370](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L370)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:370](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L370)
 
 #### Parameters
 
@@ -1388,7 +1390,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **getRpcError**(`payload`, `_error`): `Error`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:302](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L302)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:302](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L302)
 
 Returns an ethers-style Error for the given JSON-RPC error
  %%payload%%, coalescing the various strings and error shapes
@@ -1416,7 +1418,7 @@ Returns an ethers-style Error for the given JSON-RPC error
 
 > **getRpcRequest**(`req`): \{ `args`: `any`[]; `method`: `string`; \} \| `null`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:292](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L292)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:292](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L292)
 
 Returns the request method and arguments required to perform
  %%req%%.
@@ -1441,7 +1443,7 @@ Returns the request method and arguments required to perform
 
 > **getRpcTransaction**(`tx`): `JsonRpcTransactionRequest`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:287](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L287)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:287](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L287)
 
 Returns %%tx%% as a normalized JSON-RPC transaction request,
  which has all values hexlified and any numeric values converted
@@ -1467,7 +1469,7 @@ Returns %%tx%% as a normalized JSON-RPC transaction request,
 
 > **getSigner**(`address?`): `Promise`\<`JsonRpcSigner`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:329](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L329)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:329](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L329)
 
 Resolves to the [[Signer]] account for  %%address%% managed by
  the client.
@@ -1500,7 +1502,7 @@ Resolves to the [[Signer]] account for  %%address%% managed by
 
 > **getStorage**(`address`, `_position`, `blockTag?`): `Promise`\<`string`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:362](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L362)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:362](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L362)
 
 Get the storage slot value for %%address%% at slot %%position%%.
 
@@ -1531,7 +1533,7 @@ On nodes without archive access enabled, the %%blockTag%% may be
 
 > **getTransaction**(`hash`): `Promise`\<`TransactionResponse` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:365](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L365)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:365](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L365)
 
 Resolves to the transaction for %%hash%%.
 
@@ -1558,7 +1560,7 @@ Resolves to the transaction for %%hash%%.
 
 > **getTransactionCount**(`address`, `blockTag?`): `Promise`\<`number`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:360](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L360)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:360](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L360)
 
 Get the number of transactions ever sent for %%address%%, which
  is used as the ``nonce`` when sending a transaction. If
@@ -1592,7 +1594,7 @@ On nodes without archive access enabled, the %%blockTag%% may be
 
 > **getTransactionReceipt**(`hash`): `Promise`\<`TransactionReceipt` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:366](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L366)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:366](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L366)
 
 Resolves to the transaction receipt for %%hash%%, if mined.
 
@@ -1620,7 +1622,7 @@ Resolves to the transaction receipt for %%hash%%, if mined.
 
 > **getTransactionResult**(`hash`): `Promise`\<`string` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:367](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L367)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:367](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L367)
 
 Resolves to the result returned by the executions of %%hash%%.
 
@@ -1647,7 +1649,7 @@ Resolves to the result returned by the executions of %%hash%%.
 
 > **listAccounts**(): `Promise`\<`JsonRpcSigner`[]\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:330](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L330)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:330](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L330)
 
 #### Returns
 
@@ -1663,7 +1665,7 @@ Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/prov
 
 > **listenerCount**(`event?`): `Promise`\<`number`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:411](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L411)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:411](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L411)
 
 Resolves to the number of listeners for %%event%%.
 
@@ -1687,7 +1689,7 @@ Resolves to the number of listeners for %%event%%.
 
 > **listeners**(`event?`): `Promise`\<`Listener`[]\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:412](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L412)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:412](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L412)
 
 Resolves to the listeners for %%event%%.
 
@@ -1711,7 +1713,7 @@ Resolves to the listeners for %%event%%.
 
 > **lookupAddress**(`address`, `coinType?`): `Promise`\<`string` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:373](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L373)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:373](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L373)
 
 Resolves to the ENS name associated for the %%address%% or
  ``null`` if the //primary name// is not configured.
@@ -1740,7 +1742,7 @@ Resolves to the ENS name associated for the %%address%% or
 
 > **off**(`event`, `listener?`): `Promise`\<`TevmProvider`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:413](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L413)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:413](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L413)
 
 Unregister the %%listener%% for %%event%%. If %%listener%%
  is unspecified, all listeners are unregistered.
@@ -1766,7 +1768,7 @@ Unregister the %%listener%% for %%event%%. If %%listener%%
 
 > **on**(`event`, `listener`): `Promise`\<`TevmProvider`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:408](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L408)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:408](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L408)
 
 Registers a %%listener%% that is called whenever the
  %%event%% occurs until unregistered.
@@ -1792,7 +1794,7 @@ Registers a %%listener%% that is called whenever the
 
 > **once**(`event`, `listener`): `Promise`\<`TevmProvider`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:409](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L409)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:409](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L409)
 
 Registers a %%listener%% that is called the next time
  %%event%% occurs.
@@ -1818,7 +1820,7 @@ Registers a %%listener%% that is called the next time
 
 > **pause**(`dropWhilePaused?`): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:450](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L450)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:450](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L450)
 
 Pause the provider. If %%dropWhilePaused%%, any events that occur
  while paused are dropped, otherwise all events will be emitted once
@@ -1844,7 +1846,7 @@ Pause the provider. If %%dropWhilePaused%%, any events that occur
 
 > **removeAllListeners**(`event?`): `Promise`\<`TevmProvider`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:414](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L414)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:414](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L414)
 
 Unregister all listeners for %%event%%.
 
@@ -1868,7 +1870,7 @@ Unregister all listeners for %%event%%.
 
 > **removeListener**(`event`, `listener`): `Promise`\<`TevmProvider`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:416](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L416)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:416](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L416)
 
 Alias for [[off]].
 
@@ -1893,7 +1895,7 @@ Alias for [[off]].
 
 > **request**(`request`): `Promise`\<`any`\>
 
-Defined in: [src/TevmProvider.js:253](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L253)
+Defined in: [src/TevmProvider.js:283](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L283)
 
 See [[link-eip-1193]] for details on this method.
 
@@ -1915,7 +1917,7 @@ See [[link-eip-1193]] for details on this method.
 
 > **resolveName**(`name`, `coinType?`): `Promise`\<`string` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:372](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L372)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:372](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L372)
 
 Resolves to the address configured for the %%ensName%% or
  ``null`` if unconfigured.
@@ -1941,7 +1943,7 @@ Resolves to the address configured for the %%ensName%% or
 
 > **resume**(): `void`
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:454](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L454)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:454](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L454)
 
 Resume the provider.
 
@@ -1959,7 +1961,7 @@ Resume the provider.
 
 > **send**(`method`, `params`): `Promise`\<`any`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:316](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L316)
+Defined in: [node\_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts:316](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/provider-jsonrpc.d.ts#L316)
 
 Requests the %%method%% with %%params%% via the JSON-RPC protocol
  over the underlying channel. This can be used to call methods
@@ -1994,7 +1996,7 @@ Requests the %%method%% with %%params%% via the JSON-RPC protocol
 
 > **waitForBlock**(`blockTag?`): `Promise`\<`Block`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:375](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L375)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:375](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L375)
 
 Resolves to the block at %%blockTag%% once it has been mined.
 
@@ -2021,7 +2023,7 @@ Resolves to the block at %%blockTag%% once it has been mined.
 
 > **waitForTransaction**(`hash`, `_confirms?`, `timeout?`): `Promise`\<`TransactionReceipt` \| `null`\>
 
-Defined in: [node\_modules/.pnpm/ethers@6.17.0/node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:374](https://github.com/evmts/tevm-ethers/blob/main/../node_modules/.pnpm/ethers@6.17.0/node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L374)
+Defined in: [node\_modules/ethers/lib.esm/providers/abstract-provider.d.ts:374](https://github.com/evmts/tevm-ethers/blob/main/src/../node_modules/ethers/lib.esm/providers/abstract-provider.d.ts#L374)
 
 Waits until the transaction %%hash%% is mined and has %%confirms%%
  confirmations.
@@ -2048,7 +2050,7 @@ Waits until the transaction %%hash%% is mined and has %%confirms%%
 
 > `readonly` `static` **createMemoryProvider**(`options?`): `Promise`\<`TevmProvider`\>
 
-Defined in: [src/TevmProvider.js:189](https://github.com/evmts/tevm-ethers/blob/main/TevmProvider.js#L189)
+Defined in: [src/TevmProvider.js:193](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L193)
 
 Creates a `TevmProvider` backed by a brand new in-memory Tevm node.
 

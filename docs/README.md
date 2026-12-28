@@ -24,6 +24,26 @@ pnpm add @tevm/ethers ethers tevm@1.0.0-next.149 viem@2.46.0
 
 `ethers`, `tevm`, and `viem` are peer dependencies, so applications choose the versions they use. The current published Tevm packages require viem 2.46.0 or earlier because they reference chain definitions removed in later viem releases.
 
+### npm compatibility with Tevm 1.0.0-next.149
+
+If importing `@tevm/ethers` fails with a missing `EOFContainer` export, check
+`npm ls @evmts/zevm @ethereumjs/evm`. The `@evmts/zevm@0.0.0` dependency imports
+that symbol, which `@ethereumjs/evm@10.2.0` no longer exports. Add this override
+to the application’s root `package.json` and run `npm install` again.
+
+```json
+{
+  "overrides": {
+    "@evmts/zevm@0.0.0": {
+      "@ethereumjs/evm": "10.1.2"
+    }
+  }
+}
+```
+
+The override applies only to that ZEVM version. Other consumers, including
+`@ethereumjs/vm`, can still install their own compatible EVM versions.
+
 ## In-memory provider
 
 ```ts
@@ -81,7 +101,7 @@ console.log(request.data) // ABI-encoded balanceOf calldata
 
 ## Development
 
-This repository uses Node 26.15.1 and pnpm 12.30.1.
+For development, use Node.js 26.15.1 from `.nvmrc` and pnpm 12.30.1 from `package.json`. The package supports Node.js `^24.24.0 || ^26.15.1`.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -105,7 +125,9 @@ GitHub requires maintainer approval for checks on pull requests created by `GITH
 
 ## Verification, testing, safety audit, and benchmarks
 
-Every number in this section comes from one run of the full gate suite in a 4-vCPU Linux container (Node v26.5.0, Lean 4.35.0, Z3 4.8.12) on 2026-12-06. The workflows named in the last column reproduce them.
+The table and benchmark results below record a historical run of the full gate suite in a 4-vCPU Linux container (Node v26.5.0, Lean 4.35.0, Z3 4.8.12) on 2026-12-06. The workflows in the last column run the checks against current source.
+
+The current audit covers 24 scopes and 83 operations in 10 files. The property tests configure 3,100 default cases, including 300 log filter cases. Run `pnpm audit:safety` and `pnpm test:fuzz` to check this checkout.
 
 | Gate | What it checks | Result | Workflow |
 | --- | --- | --- | --- |

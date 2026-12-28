@@ -9,31 +9,19 @@ export default Flow.make('ci', {
 	modelInvocable: false,
 	payload: { run: Schema.String, repo: Schema.String, sha: Schema.String, ref: Schema.String },
 	success: Schema.Record(Schema.String, CiJob.Result),
-	body: (target) =>
-		Node.all({
-			test: CiJob.make('test', {
+	body: (target) => {
+		const check = (name: string, run: string) =>
+			CiJob.make(name, {
 				steps: [
 					{ name: 'install', run: 'CI=true pnpm install --frozen-lockfile' },
-					{ name: 'check', run: 'CI=true pnpm run test' },
+					{ name: 'check', run },
 				],
-			}).call(target),
-			lint: CiJob.make('lint', {
-				steps: [
-					{ name: 'install', run: 'CI=true pnpm install --frozen-lockfile' },
-					{ name: 'check', run: 'CI=true pnpm run lint' },
-				],
-			}).call(target),
-			typecheck: CiJob.make('typecheck', {
-				steps: [
-					{ name: 'install', run: 'CI=true pnpm install --frozen-lockfile' },
-					{ name: 'check', run: 'CI=true pnpm run typecheck' },
-				],
-			}).call(target),
-			build: CiJob.make('build', {
-				steps: [
-					{ name: 'install', run: 'CI=true pnpm install --frozen-lockfile' },
-					{ name: 'check', run: 'CI=true pnpm run build' },
-				],
-			}).call(target),
-		}),
+			}).call(target)
+		return Node.all({
+			test: check('test', 'CI=true pnpm run test'),
+			lint: check('lint', 'CI=true pnpm run lint'),
+			typecheck: check('typecheck', 'CI=true pnpm run typecheck'),
+			build: check('build', 'CI=true pnpm run build'),
+		})
+	},
 })

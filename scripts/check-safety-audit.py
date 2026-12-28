@@ -429,7 +429,10 @@ def check(root: pathlib.Path) -> Tuple[List[str], Dict[str, object]]:
         for tier in ("FV", "FUZZ", "TEST"):
             if tier in tiers and not tiers[tier]:
                 errors.append(f"{label}: [{tier}] lists no artifact")
-            for path in tiers.get(tier, []):
+            paths = tiers.get(tier, [])
+            if len(set(paths)) != len(paths):
+                errors.append(f"{label}: duplicate [{tier}] artifact in proof list")
+            for path in paths:
                 referenced.add(path)
                 if not (root / path).is_file():
                     errors.append(f"{label}: [{tier}] artifact `{path}` does not exist")
@@ -633,6 +636,10 @@ class RegistryTests(unittest.TestCase):
 
     def test_complete_registry_passes(self) -> None:
         self.assertEqual(self.errors_for(), [])
+
+    def test_duplicate_artifacts_do_not_count_as_extra_evidence(self) -> None:
+        errors = self.errors_for(proofs="[FV] `verify/lean/A.lean`, `verify/lean/A.lean`; [TEST] `src/a.spec.ts`; [ARG]")
+        self.assertTrue(any("duplicate [FV] artifact" in e for e in errors), errors)
 
     def test_operation_drift_fails(self) -> None:
         self.assertTrue(any("operation drift" in e for e in self.errors_for(ops="await:1, export:1, member-call:1, new:1")))
