@@ -1,0 +1,14 @@
+# @ethereumjs/evm 10.2.0 removed the EOFContainer export that @tevm/evm 1.0.0-next.148 imports, so an
+# unpinned install fails before any code runs. 10.1.2 is the version tevm-ethers locks and tests.
+overrides:
+  "@ethereumjs/binarytree": 10.1.2
+  "@ethereumjs/block": 10.1.2
+  "@ethereumjs/blockchain": 10.1.2
+  "@ethereumjs/common": 10.1.2
+  "@ethereumjs/evm": 10.1.2
+  "@ethereumjs/mpt": 10.1.2
+  "@ethereumjs/rlp@^10.0.0": 10.1.2
+  "@ethereumjs/statemanager": 10.1.2
+  "@ethereumjs/tx": 10.1.2
+  "@ethereumjs/util@^10.0.0": 10.1.2
+  "@ethereumjs/vm": 10.1.2
