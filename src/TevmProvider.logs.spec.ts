@@ -1,5 +1,6 @@
-import { type JsonRpcPayload, Log, toQuantity } from 'ethers'
+import { EventLog, id, type JsonRpcPayload, Log, toBeHex, toQuantity, UndecodedEventLog } from 'ethers'
 import { afterEach, expect, it } from 'vitest'
+import { Contract } from './contract/Contract.js'
 import { TevmProvider } from './TevmProvider.js'
 
 const word = (digit: string) => `0x${digit.repeat(64)}`
@@ -41,6 +42,21 @@ function candidates(...logs: ReturnType<typeof row>[]) {
 	providers.push(provider)
 	return { provider, queries }
 }
+
+it('keeps both decoded and malformed matches in a named event query', async () => {
+	const abi = [{ type: 'event', name: 'Changed', inputs: [{ name: 'value', type: 'uint256' }] }] as const
+	const topics = [id('Changed(uint256)')]
+	const { provider } = candidates({ ...row(topics), data: toBeHex(42, 32) }, row(topics, 1))
+	const contract = new Contract(address, abi, provider)
+	const logs = await contract.queryFilter('Changed', 1, 2)
+	expect(logs).toHaveLength(2)
+	const [valid, malformed] = logs
+	if (!(valid instanceof EventLog) || !(malformed instanceof UndecodedEventLog)) throw new Error('Unexpected log types')
+	expect(valid.args.value).toBe(42n)
+	expect(malformed.error).toBeInstanceOf(Error)
+	expect(malformed.data).toBe('0x1234')
+	expect(malformed).not.toHaveProperty('args')
+})
 
 it('retains anonymous logs with no indexed fields when topics are omitted', async () => {
 	const { provider, queries } = candidates(row([]), row([a], 1))

@@ -5,7 +5,15 @@ import {
 	Interface,
 	type TypesafeEthersContract,
 } from '@tevm/ethers'
-import type { BaseContract, ContractTransactionResponse, EventLog, Indexed, Log, Result } from 'ethers'
+import type {
+	BaseContract,
+	ContractTransactionResponse,
+	EventLog,
+	Indexed,
+	Log,
+	Result,
+	UndecodedEventLog,
+} from 'ethers'
 
 // Compile against the package exports after tsup, not the source declarations.
 declare function equal<T extends true>(): void
@@ -43,6 +51,7 @@ const abi = [
 			{ type: 'uint256', name: 'value', indexed: false },
 			{ type: 'string', name: 'label', indexed: true },
 			{ type: 'bool', name: '', indexed: false },
+			{ type: 'uint256[][]', name: 'rows', indexed: false },
 		],
 	},
 ] as const
@@ -70,14 +79,31 @@ equal<
 >()
 equal<Same<[{ blockTag: string }] extends Parameters<typeof token.balanceOf> ? true : false, false>>()
 equal<Same<['bad', bigint, {}] extends Parameters<typeof token.transfer.staticCall> ? true : false, false>>()
-equal<Same<Awaited<ReturnType<typeof token.matrix>>, bigint[][]>>()
-equal<Same<Awaited<ReturnType<typeof token.records>>, Array<Array<Array<Result & readonly [bigint, boolean]>>>>>()
+type Matrix = readonly (readonly bigint[])[]
+type Records = ReadonlyArray<ReadonlyArray<ReadonlyArray<Result & readonly [bigint, boolean]>>>
+const matrix = await token.matrix()
+equal<Same<typeof matrix, Matrix>>()
+equal<Same<Awaited<ReturnType<typeof token.matrix.staticCall>>, Matrix>>()
+equal<Same<Awaited<ReturnType<typeof token.records>>, Records>>()
+// @ts-expect-error ethers freezes the outer array
+matrix.push([1n, 2n])
+// @ts-expect-error fixed-size inner arrays are frozen too
+matrix[0].push(1n)
 const [log] = await token.queryFilter('Changed', 0, 'latest')
-accept<EventLog>(log)
+// @ts-expect-error a malformed event has no args
 accept<Result>(log.args)
-equal<Same<typeof log.args.owner, string>>()
-equal<Same<typeof log.args.value, bigint>>()
-equal<Same<typeof log.args.label, Indexed>>()
-equal<Same<(typeof log.args)[1], bigint>>()
-equal<Same<(typeof log.args)[3], boolean>>()
+if ('args' in log) {
+	accept<EventLog>(log)
+	accept<Result>(log.args)
+	equal<Same<typeof log.args.owner, string>>()
+	equal<Same<typeof log.args.value, bigint>>()
+	equal<Same<typeof log.args.label, Indexed>>()
+	equal<Same<(typeof log.args)[1], bigint>>()
+	equal<Same<(typeof log.args)[3], boolean>>()
+	equal<Same<typeof log.args.rows, Matrix>>()
+	equal<Same<(typeof log.args)[4], Matrix>>()
+} else {
+	equal<Same<typeof log, UndecodedEventLog>>()
+	accept<Error>(log.error)
+}
 accept<(Log | EventLog)[]>(await token.queryFilter('*'))

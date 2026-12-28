@@ -12,6 +12,7 @@ const abi = parseAbi([
 	'function clear()',
 	'function details() view returns ((int256 delta, string memo) detail)',
 	'function admins() view returns (address[])',
+	'function matrix() view returns (uint256[2][])',
 	'function batch((address owner,uint256 amount)[] rows)',
 	'event Reserved(address indexed owner, uint256 amount)',
 	'error Limit(uint256 remaining)',
@@ -59,8 +60,17 @@ it('unwraps a single tuple without losing its ethers Result methods', async () =
 it('unwraps a dynamic address list to the inferred array element type', async () => {
 	const contract = connect({ call: async () => iface.encodeFunctionResult('admins', [[address, other]]) })
 	const result = await contract.admins()
-	expectTypeOf(result).toEqualTypeOf<string[]>()
+	expectTypeOf(result).toEqualTypeOf<readonly string[]>()
 	expect([...result]).toEqual([address, other])
+})
+
+it('freezes every dimension of a decoded array', async () => {
+	const contract = connect({ call: async () => iface.encodeFunctionResult('matrix', [[[1n, 2n]]]) })
+	const result = await contract.matrix()
+	expectTypeOf(result).toEqualTypeOf<readonly (readonly bigint[])[]>()
+	expect(result).toEqual([[1n, 2n]])
+	expect(() => Array.prototype.push.call(result, [3n, 4n])).toThrow(TypeError)
+	expect(() => Array.prototype.push.call(result[0], 3n)).toThrow(TypeError)
 })
 
 it('uses a call for a payable simulation while preserving its transaction value', async () => {

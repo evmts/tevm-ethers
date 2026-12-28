@@ -5,7 +5,16 @@ import type {
 	ExtractAbiFunction,
 	ExtractAbiFunctionNames,
 } from '@tevm/utils'
-import type { BaseContract, BlockTag, ContractTransactionResponse, EventLog, Indexed, Log, Result } from 'ethers'
+import type {
+	BaseContract,
+	BlockTag,
+	ContractTransactionResponse,
+	EventLog,
+	Indexed,
+	Log,
+	Result,
+	UndecodedEventLog,
+} from 'ethers'
 import type { BaseContractMethod } from './BaseContractMethod.js'
 
 type EthersAbiParameter = {
@@ -17,8 +26,10 @@ type EthersAbiParameterToPrimitiveType<TParameter> = TParameter extends {
 	readonly type: `${infer TType}[${string}]${infer TRest}`
 }
 	? TParameter extends { readonly components: infer TComponents extends readonly EthersAbiParameter[] }
-		? Array<EthersAbiParameterToPrimitiveType<{ readonly type: `${TType}${TRest}`; readonly components: TComponents }>>
-		: Array<EthersAbiParameterToPrimitiveType<{ readonly type: `${TType}${TRest}` }>>
+		? ReadonlyArray<
+				EthersAbiParameterToPrimitiveType<{ readonly type: `${TType}${TRest}`; readonly components: TComponents }>
+			>
+		: ReadonlyArray<EthersAbiParameterToPrimitiveType<{ readonly type: `${TType}${TRest}` }>>
 	: TParameter extends { readonly type: `uint${string}` | `int${string}` | 'uint' | 'int' }
 		? bigint
 		: TParameter extends { readonly type: 'bool' }
@@ -75,7 +86,9 @@ type EthersEventLog<TEvent> = TEvent extends { readonly inputs: infer TInputs ex
  *   multiple outputs become an ethers `Result` intersected with the output tuple).
  * - `nonpayable`/`payable` functions resolve to a `ContractTransactionResponse`, and their
  *   `.staticCall()` resolves to the decoded return value.
- * - `queryFilter` narrows event log `args` for event names present in the ABI.
+ * - Decoded ABI arrays are readonly at every dimension.
+ * - Named `queryFilter` results can include an `UndecodedEventLog` if decoding fails.
+ *   Check for `args` before reading the typed event fields.
  *
  * @example
  * ```ts
@@ -93,7 +106,10 @@ type EthersEventLog<TEvent> = TEvent extends { readonly inputs: infer TInputs ex
  * console.log(ok) // boolean
  *
  * const logs = await token.queryFilter('Transfer', 0, 'latest')
- * console.log(logs.length) // 0
+ * for (const log of logs) {
+ *   if ('args' in log) console.log(log.args.value) // bigint
+ *   else console.error(log.error)
+ * }
  * ```
  */
 export type TypesafeEthersContract<TAbi extends Abi> = {
@@ -106,7 +122,7 @@ export type TypesafeEthersContract<TAbi extends Abi> = {
 		Array<
 			string extends TName
 				? EventLog | Log
-				: EthersEventLog<Extract<TAbi[number], { readonly type: 'event'; readonly name: TName }>>
+				: UndecodedEventLog | EthersEventLog<Extract<TAbi[number], { readonly type: 'event'; readonly name: TName }>>
 		>
 	>
 } & BaseContract & {

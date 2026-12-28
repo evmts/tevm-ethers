@@ -121,7 +121,9 @@ describe('ERC20', () => {
 
 		const logs = await token.queryFilter('Transfer', 0, 'latest')
 		expect(logs).toHaveLength(1)
-		expect(logs[0].args.value).toBe(100n)
+		const [log] = logs
+		if (!log || !('args' in log)) throw new Error('Expected a decoded Transfer')
+		expect(log.args.value).toBe(100n)
 	})
 })
 ```
