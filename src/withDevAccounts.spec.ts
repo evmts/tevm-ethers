@@ -1,4 +1,5 @@
 import { ERC20 } from '@tevm/contract'
+import type { TevmNode } from '@tevm/node'
 import { PREFUNDED_ACCOUNTS, PREFUNDED_PRIVATE_KEYS } from '@tevm/utils'
 import {
 	BrowserProvider,
@@ -73,6 +74,44 @@ describe('development account signers', () => {
 		expect(await provider.getTransaction(sent.hash)).toMatchObject({ hash: sent.hash, blockNumber: 1 })
 		expect(await provider.getBalance(recipient)).toBe(5n)
 		expect(errors).toEqual([])
+	})
+
+	it('stops reporting a transaction as pending once it is replaced or dropped', async () => {
+		const provider = await createProvider('manual')
+		const signer = await provider.getSigner()
+		const send = (value: bigint, gwei: bigint) =>
+			signer.sendTransaction({
+				to: recipient,
+				value,
+				nonce: 0,
+				maxFeePerGas: gwei * 10n ** 9n,
+				maxPriorityFeePerGas: gwei * 10n ** 9n,
+			})
+		const first = await send(1n, 2n)
+		const second = await send(2n, 4n)
+		expect(second.hash).not.toBe(first.hash)
+		await expect(provider.getTransaction(first.hash)).rejects.toThrow('Transaction not found')
+		expect(await provider.getTransaction(second.hash)).toMatchObject({ value: 2n, blockNumber: null })
+
+		await provider.send('anvil_dropTransaction', [{ transactionHash: second.hash }])
+		await expect(provider.getTransaction(second.hash)).rejects.toThrow('Transaction not found')
+	})
+
+	it('finds a pending transaction that another wallet signed, but not an impersonated one', async () => {
+		const provider = await createProvider('manual')
+		const wallet = new Wallet(PREFUNDED_PRIVATE_KEYS[5], provider)
+		const sent = await wallet.sendTransaction({ to: recipient, value: 3n })
+		expect(await provider.getTransaction(sent.hash)).toMatchObject({
+			from: wallet.address,
+			value: 3n,
+			blockNumber: null,
+		})
+
+		await provider.tevm.setAccount({ address: stranger, balance: 10n ** 18n })
+		const { txHash } = await provider.tevm.call({ from: stranger, to: recipient, value: 1n, createTransaction: true })
+		await expect(provider.getTransaction(txHash ?? '')).rejects.toThrow('Transaction not found')
+		const pool = await (provider.tevm as unknown as Pick<TevmNode, 'getTxPool'>).getTxPool()
+		expect(pool.getByHash(txHash ?? '')).not.toBeNull()
 	})
 
 	it.each(['auto', 'manual'] as const)('gives concurrent sends consecutive nonces (%s mining)', async (type) => {
@@ -243,6 +282,7 @@ describe('requests the development accounts must not answer', () => {
 		await expect(provider.getSigner(addresses[0])).rejects.toThrow('invalid account')
 		expect(await provider.send('personal_sign', ['0x00', addresses[0]])).toBe('node:personal_sign')
 		expect(await provider.send('eth_sendTransaction', [{ from: addresses[0] }])).toBe('node:eth_sendTransaction')
+		expect(await provider.send('eth_getTransactionByHash', ['0x00'])).toBe('node:eth_getTransactionByHash')
 		expect(seen).not.toContain('eth_sendRawTransaction')
 	})
 

@@ -10,20 +10,20 @@ This document is the CI-enforced safety audit for `@tevm/ethers`. Every safety-r
 | Metric | Count |
 | --- | ---: |
 | Production source files scanned | **11** |
-| Audited `(file, scope)` entries | **33** |
-| Tracked safety-relevant operations | **153** |
-| Scopes backed by `[FV]` | **9 / 33** |
-| Scopes backed by `[FUZZ]` | **22 / 33** |
-| Scopes backed by `[TEST]` | **33 / 33** |
-| Scopes backed by `[ARG]` | **33 / 33** |
+| Audited `(file, scope)` entries | **32** |
+| Tracked safety-relevant operations | **155** |
+| Scopes backed by `[FV]` | **9 / 32** |
+| Scopes backed by `[FUZZ]` | **21 / 32** |
+| Scopes backed by `[TEST]` | **32 / 32** |
+| Scopes backed by `[ARG]` | **32 / 32** |
 | `any` types | **5** |
-| Type casts | **10** |
+| Type casts | **11** |
 | Checker suppressions | **0** |
 <!-- SAFETY_AUDIT_SUMMARY_END -->
 
 The linter recomputes every row of this table from source and fails if a number differs.
 
-The 9 scopes that run adapter code (`resolveTevmNode`, the six `TevmProvider` scopes, and the `Contract` and `Interface` exports) all carry `[FUZZ]` and `[TEST]` evidence. `[FV]` covers the 7 of them that make a decision or define a wire format, plus the two import lists whose dependencies are pinned. `createMemoryProvider` and `request` are straight-line delegation with nothing to prove beyond what their callees prove. The development account scopes in `src/withDevAccounts.js` carry `[FUZZ]` and `[TEST]` evidence but no model yet. The remaining scopes without `[FV]` are type declarations, type-only import lists, and re-export lists, which have no runtime behavior.
+The 10 scopes that run adapter code (`resolveTevmNode`, the seven `TevmProvider` scopes, and the `Contract` and `Interface` exports) all carry `[FUZZ]` and `[TEST]` evidence. `[FV]` covers the 7 of them that make a decision or define a wire format, plus the two import lists whose dependencies are pinned. `createMemoryProvider`, `request`, and `#transport` are straight-line delegation with nothing to prove beyond what their callees prove. The development account scopes in `src/withDevAccounts.js` carry `[FUZZ]` and `[TEST]` evidence but no model yet. The remaining scopes without `[FV]` are type declarations, type-only import lists, and re-export lists, which have no runtime behavior.
 
 ## 1. The 4-Tier Proof Hierarchy
 
@@ -107,13 +107,12 @@ Adding one cast, `any`, `await`, `catch`, `throw`, backend call, or export to an
 | File | Scope | Ops | Proofs | Safety Argument |
 | --- | --- | --- | --- | --- |
 | `src/withDevAccounts.js` | `<module>` | `import:2` | [TEST] `src/withDevAccounts.spec.ts`, `test/e2e/package.test.mjs`; [ARG] | Two value imports: `PREFUNDED_ACCOUNTS` from `@tevm/utils`, the ten development accounts whose keys are published in the package, and signing and encoding helpers from `ethers`. Both are declared dependencies. No other key enters this module, and it reads no environment. |
-| `src/withDevAccounts.js` | `states` | `new:1` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | One `WeakMap` from Tevm node to its send state. It is keyed by node because several providers may share one EVM and must agree on the next nonce. Weak keys let a node and its state be collected together. |
-| `src/withDevAccounts.js` | `stateOf` | `member-call:3, new:1` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | Returns the state of a node, creating it on first use. Lookup and insertion run without a suspension point between them, so two providers cannot create two states for one node. |
+| `src/withDevAccounts.js` | `lastSends` | `new:1` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | One `WeakMap` from Tevm node to its most recent send. It is keyed by node because several providers may share one EVM and must agree on the next nonce. Weak keys let a node and its entry be collected together, and each send replaces the last, so the map holds one promise per node. |
 | `src/withDevAccounts.js` | `findAccount` | `guard:1, member-call:3` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | Case-insensitive lookup of an address among the ten development accounts. The `typeof` guard makes a missing or non-string address find nothing instead of throwing. |
 | `src/withDevAccounts.js` | `invalidParams` | `member-call:1, new:1` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | Builds an `Error` with JSON-RPC code `-32602`. The message is fixed text or names the address the caller sent, never key material. |
 | `src/withDevAccounts.js` | `requireAccount` | `throw:1` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | The only way a signing method obtains an account. An address that is not a development account throws, so no request can be signed with a different key than the one it names. |
 | `src/withDevAccounts.js` | `toRpcError` | `guard:7` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | Narrows an `unknown` thrown value with `typeof` and `in` guards and no cast. The loop follows `error` or `info` one level per step and stops at the first object with a numeric `code`; ethers errors are finite, acyclic chains of these. Anything else becomes code `-32000`, the default the node uses. |
-| `src/withDevAccounts.js` | `withDevAccounts` | `await:11, cast:4, catch:1, dep-call:4, export:1, guard:5, member-call:21, new:2, throw:2` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | Answers account methods for a node that rejects `eth_accounts` as unknown, and forwards everything else by reference. The four casts are the ones `_send` had: they relabel ethers payload types as Tevm request types and back, and change no field. `answer` returns `undefined` for every request that belongs to the node, so no request is both answered and forwarded, and every response it creates copies the request id. `sendTransaction` chains each send onto the previous one for the node, so reading the nonce and broadcasting never interleave; the chain continues after a rejection. Its one `throw` raises the node's own error, and the one `catch` converts any failure into a JSON-RPC error. Blob and set-code transactions are rejected (the other `throw`) because their signed parts do not survive the JSON-RPC form. `pending` only fills in for a lookup that the node cannot answer, and an entry is dropped once the node returns the mined transaction. |
+| `src/withDevAccounts.js` | `withDevAccounts` | `await:12, cast:5, catch:1, dep-call:5, export:1, guard:5, member-call:24, new:2, throw:2` | [FUZZ] `src/withDevAccounts.fuzz.spec.ts`; [TEST] `src/withDevAccounts.spec.ts`; [ARG] | Answers account methods for a node that rejects `eth_accounts` as unknown, and forwards everything else by reference. Four casts are the ones `_send` had: they relabel ethers payload types as Tevm request types and back, and change no field. The fifth marks the methods of a full Tevm node as optional, because the constructor only requires `send` and `sendBulk`; a node without `getTxPool` answers the lookup itself. `answer` returns `undefined` for every request that belongs to the node, so no request is both answered and forwarded, and every response it creates copies the request id. `sendTransaction` reads the previous send of the node and stores its own without a suspension point between them, so reading the nonce and broadcasting never interleave; the chain continues after a rejection. Its one `throw` raises the node's own error, and the one `catch` converts any failure into a JSON-RPC error. Blob and set-code transactions are rejected (the other `throw`) because their signed parts do not survive the JSON-RPC form. A pending transaction is read from the node's own pool on each lookup and never stored here, so a mined, replaced, or dropped transaction cannot be reported as pending. An impersonated transaction has no signature and is left to the node. |
 
 ### 3. Contract adapter runtime (`src/contract/Contract.js`)
 

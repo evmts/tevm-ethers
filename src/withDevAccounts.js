@@ -1,12 +1,11 @@
 import { PREFUNDED_ACCOUNTS } from '@tevm/utils'
-import { copyRequest, getBytes, Transaction, toQuantity, VoidSigner } from 'ethers'
+import { copyRequest, getBytes, hexlify, Transaction, toQuantity, VoidSigner } from 'ethers'
 
 /**
  * @typedef {import('ethers').JsonRpcPayload} JsonRpcPayload
  * @typedef {import('ethers').JsonRpcResult | import('ethers').JsonRpcError} JsonRpcResponse
  * @typedef {import('@tevm/actions').TevmJsonRpcRequest | import('@tevm/actions').EthJsonRpcRequest} NodeRequest
  * @typedef {(params: Extract<JsonRpcPayload['params'], readonly unknown[]>) => Promise<unknown>} AccountMethod
- * @typedef {{ lastSend: Promise<unknown>, pending: Map<string, Transaction> }} NodeState
  */
 
 /** JSON-RPC 2.0 "method not found": how a node says that it does not manage accounts. */
@@ -15,24 +14,12 @@ const METHOD_NOT_FOUND = -32601
 const INVALID_PARAMS = -32602
 
 /**
- * State shared by every provider backed by the same Tevm node.
+ * The most recent `eth_sendTransaction` of each node, shared by every provider backed by it. The next send waits for it
+ * to settle, which keeps two sends from reading the same nonce.
  *
- * `lastSend` settles when the most recent `eth_sendTransaction` does, which keeps two sends from reading the same
- * nonce. `pending` holds sent transactions, by hash, until a lookup finds them mined.
- *
- * @type {WeakMap<object, NodeState>}
+ * @type {WeakMap<object, Promise<unknown>>}
  */
-const states = new WeakMap()
-
-/**
- * @param {object} node
- * @returns {NodeState}
- */
-const stateOf = (node) => {
-	const state = states.get(node) ?? { lastSend: Promise.resolve(), pending: new Map() }
-	states.set(node, state)
-	return state
-}
+const lastSends = new WeakMap()
 
 /** @param {unknown} address */
 const findAccount = (address) =>
@@ -80,11 +67,11 @@ const toRpcError = (reason) => {
  * - `eth_signTransaction` fills in the missing fields of a transaction and returns it signed.
  * - `eth_sendTransaction` also broadcasts it, so the result is the hash of the transaction that gets mined. Sends run
  *   one at a time per node, so concurrent sends get consecutive nonces.
- * - `eth_getTransactionByHash` finds such a transaction while it waits in the mempool. A `JsonRpcSigner` looks it up
- *   right after sending, and the node only finds mined transactions.
+ * - `eth_getTransactionByHash` finds a signed transaction that waits in the node's mempool. A `JsonRpcSigner` looks its
+ *   transaction up right after sending, and the node only finds mined ones.
  *
  * Every other request reaches the node unchanged. So does `eth_sendTransaction` from any other sender, and so do all
- * of the methods above when the node answers `eth_accounts` itself.
+ * of the account methods above when the node answers `eth_accounts` itself.
  *
  * @param {import('./TevmProvider.js').TevmProvider} provider The provider whose node is extended.
  */
@@ -113,17 +100,15 @@ export const withDevAccounts = (provider) => {
 
 	/** @type {AccountMethod} */
 	const sendTransaction = ([request]) => {
-		const state = stateOf(provider.tevm)
 		const send = async () => {
 			const transaction = await signTransaction(request)
 			const params = [transaction.serialized]
 			const response = await forward({ jsonrpc: '2.0', id: 1, method: 'eth_sendRawTransaction', params })
 			if ('error' in response) throw response.error
-			state.pending.set(response.result, transaction)
 			return response.result
 		}
-		const sent = state.lastSend.then(send, send)
-		state.lastSend = sent
+		const sent = (lastSends.get(provider.tevm) ?? Promise.resolve()).then(send, send)
+		lastSends.set(provider.tevm, sent)
 		return sent
 	}
 
@@ -150,6 +135,19 @@ export const withDevAccounts = (provider) => {
 		['eth_signTransaction', async ([request]) => (await signTransaction(request)).serialized],
 		['eth_sendTransaction', sendTransaction],
 	])
+
+	/**
+	 * Finds a transaction in the node's mempool. The pool is the only record of what is pending: it drops a transaction
+	 * that is mined, replaced, or removed. An impersonated transaction has no signature to report, so it is not found.
+	 *
+	 * @param {unknown} hash
+	 */
+	const findPendingTransaction = async (hash) => {
+		if (typeof hash !== 'string') return undefined
+		const node = /** @type {Partial<import('@tevm/node').TevmNode>} */ (provider.tevm)
+		const pooled = (await node.getTxPool?.())?.getByHash(hash)
+		return pooled?.v === undefined ? undefined : toPendingTransaction(Transaction.from(hexlify(pooled.serialize())))
+	}
 
 	/** @param {Transaction} transaction */
 	const toPendingTransaction = (transaction) => {
@@ -182,13 +180,8 @@ export const withDevAccounts = (provider) => {
 		const envelope = { id, method, jsonrpc: '2.0' }
 
 		if (method === 'eth_getTransactionByHash') {
-			const { pending } = stateOf(provider.tevm)
-			const transaction = pending.get(params[0])
-			if (!transaction) return undefined
-			const response = await forward(payload)
-			if ('error' in response || !response.result) return { ...envelope, result: toPendingTransaction(transaction) }
-			pending.delete(params[0])
-			return response
+			const result = await findPendingTransaction(params[0])
+			return result && { ...envelope, result }
 		}
 
 		const handler = methods.get(method)
