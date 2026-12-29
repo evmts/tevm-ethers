@@ -6,7 +6,7 @@
 
 # Class: TevmProvider
 
-Defined in: [src/TevmProvider.js:159](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L159)
+Defined in: [src/TevmProvider.js:160](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L160)
 
 An [ethers JsonRpcApiProvider](https://docs.ethers.org/v6/api/providers/jsonrpc/#JsonRpcApiProvider) backed by a Tevm node.
 
@@ -121,7 +121,7 @@ console.log(account.balance) // '0x1a4'
 
 > **new TevmProvider**(`client`): `TevmProvider`
 
-Defined in: [src/TevmProvider.js:240](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L240)
+Defined in: [src/TevmProvider.js:241](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L241)
 
 Wraps an existing Tevm node (or any object exposing one on a `tevm` property) in an ethers provider.
 
@@ -163,7 +163,7 @@ console.log(await provider.getBlockNumber()) // 0
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="tevm"></a> `tevm` | `TevmSendApi` & `TevmActionsApi` | The Tevm action + JSON-RPC API of the underlying node. Every Tevm action handler is available here: `call`, `contract`, `deploy`, `deal`, `mine`, `getAccount`, `setAccount`, `dumpState`, `loadState`, plus `send`/`sendBulk` for raw JSON-RPC. **Example** `import { TevmProvider } from '@tevm/ethers' const provider = await TevmProvider.createMemoryProvider({}) await provider.tevm.setAccount({ address: `0x${'69'.repeat(20)}`, balance: 420n }) const account = await provider.tevm.getAccount({ address: `0x${'69'.repeat(20)}` }) console.log(account.balance) // 420n` **See** [Tevm actions reference](https://node.tevm.sh/api/actions) | [src/TevmProvider.js:218](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L218) |
+| <a id="tevm"></a> `tevm` | `TevmSendApi` & `TevmActionsApi` | The Tevm action + JSON-RPC API of the underlying node. Every Tevm action handler is available here: `call`, `contract`, `deploy`, `deal`, `mine`, `getAccount`, `setAccount`, `dumpState`, `loadState`, plus `send`/`sendBulk` for raw JSON-RPC. **Example** `import { TevmProvider } from '@tevm/ethers' const provider = await TevmProvider.createMemoryProvider({}) await provider.tevm.setAccount({ address: `0x${'69'.repeat(20)}`, balance: 420n }) const account = await provider.tevm.getAccount({ address: `0x${'69'.repeat(20)}` }) console.log(account.balance) // 420n` **See** [Tevm actions reference](https://node.tevm.sh/api/actions) | [src/TevmProvider.js:219](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L219) |
 
 ## Accessors
 
@@ -724,9 +724,13 @@ If a [[Subscriber]] fails and needs to replace itself, this
 
 > **\_send**(`payload`): `Promise`\<(`JsonRpcResult` \| `JsonRpcError`)[]\>
 
-Defined in: [src/TevmProvider.js:309](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L309)
+Defined in: [src/TevmProvider.js:316](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L316)
 
 Sends a JSON-RPC payload (or a batch) to the underlying Tevm node.
+
+Requests for the prefunded development accounts (`eth_accounts`, `eth_sendTransaction` from one of them, message
+and typed-data signing) are answered here, because the node does not manage accounts. So is `eth_getTransactionByHash`
+for a signed transaction in the node's mempool, which the node itself does not find. Everything else is forwarded.
 
 Called by ethers internals; prefer `provider.send(method, params)` in application code.
 
@@ -1291,7 +1295,7 @@ Get the best guess at the recommended [[FeeData]].
 
 > **getLogs**(`filter`): `Promise`\<`Log`[]\>
 
-Defined in: [src/TevmProvider.js:261](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L261)
+Defined in: [src/TevmProvider.js:262](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L262)
 
 Tevm next.149 rejects null topics and its receipt manager checks only the first
 position. Send the longest concrete prefix, then verify every position on the
@@ -1892,7 +1896,7 @@ Alias for [[off]].
 
 > **request**(`request`): `Promise`\<`any`\>
 
-Defined in: [src/TevmProvider.js:282](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L282)
+Defined in: [src/TevmProvider.js:283](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L283)
 
 See [[link-eip-1193]] for details on this method.
 
@@ -2047,7 +2051,7 @@ Waits until the transaction %%hash%% is mined and has %%confirms%%
 
 > `readonly` `static` **createMemoryProvider**(`options?`): `Promise`\<`TevmProvider`\>
 
-Defined in: [src/TevmProvider.js:192](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L192)
+Defined in: [src/TevmProvider.js:193](https://github.com/evmts/tevm-ethers/blob/main/src/TevmProvider.js#L193)
 
 Creates a `TevmProvider` backed by a brand new in-memory Tevm node.
 
@@ -2058,7 +2062,7 @@ The node is created with `createTevmNode(options)` and extended with `tevmAction
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `options?` | `any` | Tevm node options (fork config, mining config, chain common, logging). |
+| `options?` | `TevmNodeOptions`\<\{ `blockExplorers?`: \{\[`key`: `string`\]: `ChainBlockExplorer`; `default`: `ChainBlockExplorer`; \}; `blockTime?`: `number`; `contracts?`: \{\[`key`: `string`\]: `ChainContract` \| \{\[`sourceId`: `number`\]: `ChainContract` \| `undefined`; \} \| `undefined`; `ensRegistry?`: `ChainContract`; `ensUniversalResolver?`: `ChainContract`; `erc6492Verifier?`: `ChainContract`; `multicall3?`: `ChainContract`; \}; `copy`: () => `object`; `custom?`: `Record`\<`string`, `unknown`\>; `ensTlds?`: readonly `string`[]; `ethjsCommon`: `Common`; `experimental_preconfirmationTime?`: `number`; `extendSchema?`: `Record`\<`string`, `unknown`\>; `fees?`: `ChainFees`\<`ChainFormatters` \| `undefined`\>; `formatters?`: `ChainFormatters`; `id`: `number`; `name`: `string`; `nativeCurrency`: `ChainNativeCurrency`; `prepareTransactionRequest?`: `PrepareTransactionRequestFn` \| \[`fn`: `PrepareTransactionRequestFn`, `options`: `object`\]; `rpcUrls`: \{\[`key`: `string`\]: `ChainRpcUrls`; `default`: `ChainRpcUrls`; \}; `serializers?`: `ChainSerializers`\<`ChainFormatters` \| `undefined`, `TransactionSerializable`\>; `sourceId?`: `number`; `testnet?`: `boolean`; `verifyHash?`: `ChainVerifyHashFn`; \}\> | Tevm node options (fork config, mining config, chain common, logging). |
 
 #### Returns
 

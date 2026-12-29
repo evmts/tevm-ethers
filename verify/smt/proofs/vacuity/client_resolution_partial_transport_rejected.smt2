@@ -5,7 +5,7 @@
 ;
 ; Models (source span @ pin):
 ;   src/TevmProvider.js::resolveTevmNode @ e0dbbf263d7ad8b2
-;   src/TevmProvider.js::_send @ cdf6ef2b58581a78
+;   src/TevmProvider.js::_send @ c35416a28bd8b3bf
 ; Unbounded Lean 4 counterpart (verify/lean/TevmEthersVerify):
 ;   ClientResolution.partial_transport_rejected
 ;   ClientResolution.reject_iff_none

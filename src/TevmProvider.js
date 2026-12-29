@@ -1,6 +1,7 @@
 import { tevmActions, tevmSend } from '@tevm/decorators'
 import { createTevmNode } from '@tevm/node'
 import { JsonRpcApiProvider } from 'ethers'
+import { withDevAccounts } from './withDevAccounts.js'
 
 /**
  * Resolves the Tevm JSON-RPC transport a {@link TevmProvider} forwards to.
@@ -283,8 +284,15 @@ export class TevmProvider extends JsonRpcApiProvider {
 		return this.send(method, params)
 	}
 
+	/** The node's JSON-RPC transport, extended with the development accounts. */
+	#transport = withDevAccounts(this)
+
 	/**
 	 * Sends a JSON-RPC payload (or a batch) to the underlying Tevm node.
+	 *
+	 * Requests for the prefunded development accounts (`eth_accounts`, `eth_sendTransaction` from one of them, message
+	 * and typed-data signing) are answered here, because the node does not manage accounts. So is `eth_getTransactionByHash`
+	 * for a signed transaction in the node's mempool, which the node itself does not find. Everything else is forwarded.
 	 *
 	 * Called by ethers internals; prefer `provider.send(method, params)` in application code.
 	 *
@@ -308,22 +316,10 @@ export class TevmProvider extends JsonRpcApiProvider {
 	 */
 	_send = async (payload) => {
 		if (Array.isArray(payload)) {
-			return /** @type {Promise<Array<import('ethers').JsonRpcResult | import('ethers').JsonRpcError>>}*/ (
-				this.tevm.sendBulk(
-					/** @type {Array<import('@tevm/actions').TevmJsonRpcRequest | import('@tevm/actions').EthJsonRpcRequest>}*/ (
-						payload
-					),
-				)
-			)
+			return this.#transport.sendBulk(payload)
 		}
 		try {
-			return /** @type {[import('ethers').JsonRpcResult | import('ethers').JsonRpcError]}*/ ([
-				await this.tevm.send(
-					/** @type {import('@tevm/actions').TevmJsonRpcRequest | import('@tevm/actions').EthJsonRpcRequest}*/ (
-						payload
-					),
-				),
-			])
+			return [await this.#transport.send(payload)]
 		} catch (reason) {
 			return [toJsonRpcError(payload, reason)]
 		}

@@ -63,8 +63,30 @@ closest analogue to `anvil` in automine mode.
 
 ## Signers and wallets
 
-Tevm prefunds a set of well-known accounts with 1000 ETH each. Use them with an ordinary
-`ethers.Wallet`:
+Tevm prefunds ten well-known development accounts with 1000 ETH each. `getSigner` and `listAccounts`
+return them as ethers signers, as they do with Hardhat and Anvil:
+
+```ts twoslash
+// @noErrors
+import { TevmProvider } from '@tevm/ethers'
+import { parseEther } from 'ethers'
+
+const provider = await TevmProvider.createMemoryProvider({ miningConfig: { type: 'auto' } })
+
+const [alice, bob] = await provider.listAccounts()
+const tx = await alice.sendTransaction({ to: bob.address, value: parseEther('1') })
+console.log((await tx.wait())?.status) // 1
+
+const carol = await provider.getSigner(2)
+console.log(await carol.signMessage('hello')) // '0x...'
+```
+
+The signers also work through ethers `BrowserProvider`, which makes a `TevmProvider` a stand-in for an
+injected wallet in tests. Only the development accounts have keys. `getSigner` rejects any other
+address, including one set with `anvil_impersonateAccount`. Their keys are public, so never use these
+accounts on a live network.
+
+An ordinary `ethers.Wallet` works too, with these accounts or any other key:
 
 ```ts twoslash
 // @noErrors
