@@ -57,3 +57,13 @@ test('loggingLevel row keeps every option in its two table cells', async () => {
 test('TevmProvider reference documents the getLogs override', async () => {
 	assert.match(await read('pages/api/tevm-provider.mdx'), /^## `provider\.getLogs\(filter\)`$/m)
 })
+
+test('Contract links to the full generic type heading', async () => {
+	const types = await read('pages/api/types.mdx')
+	const heading = types.match(/^## `(TypesafeEthersContract<[A-Za-z]+>)`$/m)
+	assert.ok(heading, 'Expected the generic contract type in the API reference')
+	const fragment = heading[1].replace(/[<>]/g, '').toLowerCase()
+	const contract = await read('pages/api/contract.mdx')
+	const link = contract.match(/\[`TypesafeEthersContract`\]\(([^)]+)\)/)
+	assert.equal(link?.[1], `/api/types#${fragment}`)
+})
