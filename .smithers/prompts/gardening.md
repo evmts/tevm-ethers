@@ -18,7 +18,7 @@ Act as the autonomous maintainer of `evmts/tevm-ethers` (`@tevm/ethers`, docs at
    - Preserve and extend `src/TevmProvider.spec.ts` (rejecting `null`, `undefined`, and partial transport clients; verifying shared EVM state when wrapping `{ tevm: provider.tevm }`), `pnpm test:e2e`, and `pnpm bench`.
 
 5. **Repo-Specific Gardening Tasks (`evmts/tevm-ethers`)**
-   - Verify `.github/workflows/release.yml` preserves clean npm 11 OIDC Trusted Publishing (`npm@^11.5.1`, `id-token: write`, no `registry-url`, no empty `NPM_TOKEN`/`NODE_AUTH_TOKEN`, full pre-publish gates).
+   - Verify `.github/workflows/release.yml` preserves OIDC Trusted Publishing (`npm` 11.5.1 or later, `id-token: write`, no `registry-url`, no empty `NPM_TOKEN`/`NODE_AUTH_TOKEN`, full pre-publish gates).
    - Track `viem` (`<= 2.46.0` peer/dev pin) and `@tevm/*` (`^1.0.0-next.148`/`149`) upgrades once `evmts/tevm` ships `1.0.0` so peer dependencies align across all split TEVM packages.
 
 6. **Flag Major Issues & Blockers Clearly**

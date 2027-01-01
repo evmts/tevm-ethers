@@ -7,7 +7,7 @@ const depsBuildTest = CiJob.make('deps-build-test', {
 	steps: [
 		{
 			name: 'check-tevm-viem-files',
-			run: 'node -e \'const p = JSON.parse(require("node:fs").readFileSync("package.json", "utf8")); if (!Array.isArray(p.files) || !p.files.includes("!src/**/*.spec.ts")) { console.error("package.json files must exclude spec files"); process.exit(1); } console.log("tevm =", p.peerDependencies?.tevm, "viem =", p.peerDependencies?.viem, "ethers =", p.peerDependencies?.ethers);\'',
+			run: 'node -e \'const p = JSON.parse(require("node:fs").readFileSync("package.json", "utf8")); if (!["!src/**/*.spec.ts", "!src/**/*.bench.ts"].every((glob) => p.files?.includes(glob))) { console.error("package.json files must exclude spec and bench files"); process.exit(1); } console.log("tevm =", p.peerDependencies?.tevm, "viem =", p.peerDependencies?.viem, "ethers =", p.peerDependencies?.ethers);\'',
 			timeoutSeconds: 60,
 		},
 		{

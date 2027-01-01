@@ -6,11 +6,11 @@ verification:
     "*": { baseline: pass }
   lean-audited:
     "*": { baseline: pass }
-  lean-theorems: { baseline: 68, target: 100 }
-  smt-proofs: { baseline: 17, target: 30 }
+  lean-theorems: { baseline: 89, target: 100 }
+  smt-proofs: { baseline: 18, target: 30 }
   smt-pins:
     "*": { baseline: pass }
-  fuzz-properties: { baseline: 21, target: 30 }
+  fuzz-properties: { baseline: 29, target: 30 }
 
 safety:
   safety-audit:
@@ -20,8 +20,8 @@ safety:
     src/contract/BaseContractMethod.ts: { baseline: 3 }
     src/contract/Contract.d.ts: { baseline: 0 }
     src/contract/Contract.js: { baseline: 0 }
-    src/contract/ContractMethodArgs.ts: { baseline: 1 }
-    src/contract/TypesafeEthersContract.ts: { baseline: 2 }
+    src/contract/ContractMethodArgs.ts: { baseline: 0 }
+    src/contract/TypesafeEthersContract.ts: { baseline: 0 }
     src/contract/index.js: { baseline: 0 }
     src/contract/index.ts: { baseline: 0 }
     src/index.js: { baseline: 0 }

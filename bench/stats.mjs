@@ -33,11 +33,21 @@ import { Contract, Interface, TevmProvider } from '../src/index.js'
 const args = process.argv.slice(2)
 const option = (name, fallback) => {
 	const index = args.indexOf(`--${name}`)
-	return index >= 0 ? args[index + 1] : fallback
+	if (index < 0) return fallback
+	const value = args[index + 1]
+	if (value === undefined || value.startsWith('--')) throw new Error(`--${name} needs a value`)
+	return value
 }
-const rounds = Number(option('rounds', process.env.BENCH_ROUNDS ?? 40))
-const warmup = Number(option('warmup', process.env.BENCH_WARMUP ?? 5))
-const coldSamples = Number(option('cold', process.env.BENCH_COLD ?? 12))
+const count = (name, fallback, minimum) => {
+	const value = Number(option(name, fallback))
+	if (!Number.isInteger(value) || value < minimum) {
+		throw new Error(`--${name} must be a whole number, ${minimum} or more`)
+	}
+	return value
+}
+const rounds = count('rounds', process.env.BENCH_ROUNDS ?? 40, 1)
+const warmup = count('warmup', process.env.BENCH_WARMUP ?? 5, 0)
+const coldSamples = count('cold', process.env.BENCH_COLD ?? 12, 1)
 const out = option('out', '')
 
 const address = '0x0000000000000000000000000000000000006001'
