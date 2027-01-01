@@ -99,7 +99,10 @@ function choices(container, groupName) {
 	const buttons = [...group.querySelectorAll('button')]
 	function check(name) {
 		const selected = buttons.filter((button) => button.getAttribute('aria-pressed') === 'true')
-		assert.deepEqual(selected.map((button) => button.textContent), [name])
+		assert.deepEqual(
+			selected.map((button) => button.textContent),
+			[name],
+		)
 	}
 	function select(name) {
 		const button = buttons.find((item) => item.textContent === name)
