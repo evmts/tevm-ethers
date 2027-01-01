@@ -1,0 +1,11 @@
+{
+	"note": "Written before the first candidate measurement. bench.mjs evaluates these and never edits them.",
+	"gridCells": 10000,
+	"gridP95MsMax": 100,
+	"minSpeedupOverBestCurrentStack": 10,
+	"mismatchesMax": 0,
+	"wasmGzipBytesMax": 512000,
+	"forkUpstreamDelayMs": 50,
+	"forkHolders": 500,
+	"forkColdMsMax": 1000
+}

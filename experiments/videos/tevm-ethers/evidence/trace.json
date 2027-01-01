@@ -1,0 +1,63 @@
+{
+	"node": "v26.15.1",
+	"samples": 400,
+	"unit": "microseconds, median of each stage",
+	"getBalance": {
+		"stages": {
+			"queue": 1217.6,
+			"adapter": 3.6,
+			"node": 67.8,
+			"route": 12.9,
+			"total": 1306.9
+		},
+		"payload": {
+			"method": "eth_getBalance",
+			"params": ["0x4242424242424242424242424242424242424242", "latest"],
+			"id": 451,
+			"jsonrpc": "2.0"
+		},
+		"response": [
+			{
+				"id": 451,
+				"jsonrpc": "2.0",
+				"method": "eth_getBalance",
+				"result": "0x2a"
+			}
+		],
+		"value": "42n"
+	},
+	"call": {
+		"stages": {
+			"queue": 1372.2,
+			"adapter": 5.5,
+			"node": 15938.3,
+			"route": 23.3,
+			"total": 18029
+		}
+	},
+	"fault": {
+		"payload": {
+			"method": "eth_getBalance",
+			"params": [],
+			"id": 902,
+			"jsonrpc": "2.0"
+		},
+		"response": [
+			{
+				"id": 902,
+				"method": "eth_getBalance",
+				"jsonrpc": "2.0",
+				"error": {
+					"code": -32000,
+					"message": "getBalanceProcedure received invalid parameters: Block parameter (req.params[1]) is missing or invalid. Expected a hex string or block tag (e.g., \"latest\", \"earliest\")."
+				}
+			}
+		],
+		"rejection": {
+			"code": "UNKNOWN_ERROR",
+			"rpcCode": -32000,
+			"method": "eth_getBalance"
+		},
+		"nextRequest": "0x384"
+	}
+}

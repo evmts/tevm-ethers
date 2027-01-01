@@ -1,0 +1,11 @@
+chainId    0x384
+block      0
+token      Demo Token
+before     0n
+status     1
+after      42n
+event      Approval 42n
+overspend  ERC20InsufficientAllowance [ 42n, 43n ]
+raw code   CALL_EXCEPTION
+blocks     2
+OK: all checks passed

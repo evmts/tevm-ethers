@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.667
+Asking this provider for a chain ID takes about one millisecond.
+
+2
+00:00:04.667 --> 00:00:09.667
+Ask the node underneath directly and it takes about two microseconds.
+
+3
+00:00:10.167 --> 00:00:12.958
+We will follow one getBalance call.
+
+4
+00:00:12.958 --> 00:00:18.917
+ethers queues it, then hands a payload to TevmProvider, which passes it to the node.
+
+5
+00:00:18.917 --> 00:00:23.333
+The result returns in an array, and ethers matches it by id.
+
+6
+00:00:23.833 --> 00:00:28.708
+The constructor limits each batch to one, with no deliberate delay.
+
+7
+00:00:28.708 --> 00:00:33.458
+It also disables caching, so a read always sees the latest state.
+
+8
+00:00:33.958 --> 00:00:39.042
+The queue takes nearly all of it. ethers drains requests from a timer.
+
+9
+00:00:39.042 --> 00:00:43.333
+Even a zero-delay timer in Node waits about a millisecond.
+
+10
+00:00:43.333 --> 00:00:48.792
+Execute contract code and that reverses: the node now does most of the work.
+
+11
+00:00:49.292 --> 00:00:54.375
+In the project's benchmark, simple reads are hundreds of times slower.
+
+12
+00:00:54.375 --> 00:00:59.375
+Calls that execute contract code take about the same time either way.
+
+13
+00:00:59.875 --> 00:01:04.750
+Now send a bad request, with no address. The node's handler throws.
+
+14
+00:01:04.750 --> 00:01:09.750
+The provider catches that and builds an error reply with the same id.
+
+15
+00:01:09.750 --> 00:01:15.125
+ethers can then reject the right promise, and the next request still works.
+
+16
+00:01:15.625 --> 00:01:20.542
+You pay a millisecond on small reads, and very little on real calls.
+
+17
+00:01:20.542 --> 00:01:25.208
+The maintainers measured this and kept ethers' own request loop.
