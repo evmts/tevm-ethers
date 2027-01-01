@@ -1,5 +1,19 @@
 # @tevm/ethers
 
+## 1.1.0
+
+### Minor Changes
+
+- [#8](https://github.com/evmts/tevm-ethers/pull/8) [`b0947ea`](https://github.com/evmts/tevm-ethers/commit/b0947eaea4e28ab1e6033b3ef9b5a8fa014e4529) Thanks [@roninjin10](https://github.com/roninjin10)! - Support `provider.getSigner()` and `provider.listAccounts()`. The ten prefunded development accounts now act as ethers `JsonRpcSigner`s that send transactions, deploy contracts, and sign messages and typed data, as they do with Hardhat and Anvil. They also work through ethers `BrowserProvider` and any library that takes an EIP-1193 provider. `provider.send('eth_sendTransaction', ...)` from one of these accounts now sends a signed transaction and returns the hash of the mined transaction; it previously returned a hash that no transaction had.
+
+### Patch Changes
+
+- [#17](https://github.com/evmts/tevm-ethers/pull/17) [`1738969`](https://github.com/evmts/tevm-ethers/commit/1738969627b1e43c5d8cd87e631fd09292f83a39) Thanks [@roninjin10](https://github.com/roninjin10)! - Preserve thrown RPC error data so ethers can decode reverts. Treat undefined topic entries in JavaScript log filters as wildcards.
+
+- [`8852cb1`](https://github.com/evmts/tevm-ethers/commit/8852cb13a4cb68776b9bd556944768735a9d93d8) Thanks [@roninjin10](https://github.com/roninjin10)! - Export the documented contract helper types in ESM and CommonJS declarations. Expose the ethers Contract and Interface instance types and static methods. Preserve argument checking with overrides, decoded event fields for named queries, and nested array dimensions in method results.
+  
+  Support wildcard queries and respect all indexed event filters in order in TevmProvider.getLogs and Contract.queryFilter.
+
 ## 1.0.0
 
 ### Patch Changes
